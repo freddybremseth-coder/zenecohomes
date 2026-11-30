@@ -220,7 +220,8 @@ export function getEditorialAreaMobileImage(areaName: string): string | null {
 
 export function getEditorialAreaImage(areaName: string): string | null {
   const key = normalizeSearchText(areaName).trim().replace(/\s+/g, " ");
-  return key ? AREA_VISUALS[key] || null : null;
+  const localKey = LOCAL_AREA_IMAGE_KEYS[key];
+  return localKey ? "/area-images/desktop/" + localKey + ".webp" : key ? AREA_VISUALS[key] || null : null;
 }
 
 type Credit = { author: string; license: string; licenseUrl?: string };
