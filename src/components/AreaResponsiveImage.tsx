@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { CSSProperties } from "react";
 
 type Props = {
@@ -13,12 +14,13 @@ export function AreaResponsiveImage({ desktopSrc, mobileSrc, alt, className, sty
   return (
     <picture className={className} style={{ display: "block", width: "100%", height: "100%" }}>
       {mobileSrc && <source media="(max-width: 800px)" srcSet={mobileSrc} />}
-      <img
+      <Image
         src={desktopSrc}
         alt={alt}
-        loading="lazy"
-        decoding="async"
-        style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", ...style }}
+        fill
+        sizes="(max-width: 800px) 100vw, 50vw"
+        style={{ objectFit: "cover", ...style }}
+        unoptimized
       />
     </picture>
   );
