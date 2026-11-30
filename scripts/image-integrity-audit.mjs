@@ -11,6 +11,7 @@ const areaGuide = read("src/lib/areaGuideContent.ts");
 const areaHub = read("src/app/omrader/page.tsx");
 const next = read("next.config.ts");
 const safe = read("src/components/ResilientImage.tsx");
+const responsive = read("src/components/AreaResponsiveImage.tsx");
 const name = read("src/components/ProtectedPlaceName.tsx");
 const css = read("src/app/sitewide-contrast.css");
 const town = read("src/app/omrader/[region]/[sted]/page.tsx");
@@ -34,7 +35,7 @@ assert.ok(!areaGuide.includes("profile.photo_url") && !areaGuide.includes("getPr
 assert.ok(!areaGuide.includes('return "/assets/areas.jpg"'), "Generic image fallback is not a photograph of the town");
 assert.ok(!areaHub.includes("profiles.find((item) => areaMatchesRegion"), "Regional card must not choose the first arbitrary town");
 assert.ok(areaHub.includes("AreaResponsiveImage") && town.includes("AreaResponsiveImage") && region.includes("AreaResponsiveImage"), "Area photography must use the responsive image component");
-assert.ok(areaVisuals.includes("getEditorialAreaMobileImage") && areaVisuals.includes("/area-images/mobile/"), "Dedicated mobile area crops must be available");
+assert.ok(areaVisuals.includes("getEditorialAreaMobileImage") && areaVisuals.includes("/area-images/mobile/") && responsive.includes("<source media="), "Dedicated mobile area crops must be available");
 assert.ok(town.includes("backgroundImage: image") && town.includes("linear-gradient(100deg, #172a34"), "Town hero must override generic global area background");
 assert.ok(region.includes('backgroundImage: "linear-gradient(110deg, #192e3b'), "Region hero must not reuse a generic photographic placeholder");
 assert.ok(existsSync(join(root, "public/assets/areas.jpg")), "Known safe site placeholder missing");
