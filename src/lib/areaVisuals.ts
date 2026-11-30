@@ -175,6 +175,17 @@ const AREA_ALT_TEXT: Record<string, string> = {
   "san miguel de salinas": "Flyfoto av boligområder og landskapet ved San Miguel de Salinas",
   "santa pola": "Castillo-Fortaleza i Santa Pola med byplassen og palmetrær i forgrunnen",
   torrevieja: "Sandstranden i Torrevieja med Middelhavet og kveldssol i bakgrunnen",
+  "altaona golf": "Luftfoto av boligområdet ved Altaona Golf med moderne boliger og golfbane",
+  altaona: "Luftfoto av boligområdet ved Altaona Golf med moderne boliger og golfbane",
+  calasparra: "Utsikt over Calasparra med den historiske arabiske borgen på høyden",
+  "la manga": "Strand og kystbebyggelse ved La Manga på Costa Cálida",
+  "los alcazares": "Kystlinjen ved Los Alcázares med Mar Menor og seilbåter",
+  "los alcázares": "Kystlinjen ved Los Alcázares med Mar Menor og seilbåter",
+  murcia: "Plaza del Cardenal Belluga med katedralen i Murcia",
+  roda: "Luftfoto av moderne boliger ved Roda Golf Resort",
+  "roda golf": "Luftfoto av moderne boliger ved Roda Golf Resort",
+  "santiago de la ribera": "Strand og sand ved Santiago de la Ribera ved Mar Menor",
+  "san pedro del pinatar": "Vindmøllen ved stranden i San Pedro del Pinatar",
 };
 
 export function getEditorialAreaAltText(areaName: string): string {
@@ -183,6 +194,30 @@ export function getEditorialAreaAltText(areaName: string): string {
 }
 
 /** Photo selection is exact: neither substring matching nor a nearby town counts. */
+const LOCAL_AREA_IMAGE_KEYS: Record<string, string> = {
+  "alfas del pi": "lalfas-del-pi",
+  "alfaz del pi": "lalfas-del-pi",
+  "l alfas del pi": "lalfas-del-pi",
+  "l’alfas del pi": "lalfas-del-pi",
+  "altaona golf": "altaona-golf",
+  altaona: "altaona-golf",
+  calasparra: "calasparra",
+  "la manga": "la-manga",
+  "los alcazares": "los-alcazares",
+  "los alcázares": "los-alcazares",
+  murcia: "murcia",
+  roda: "roda",
+  "roda golf": "roda",
+  "san pedro del pinatar": "san-pedro-del-pinatar",
+  "santiago de la ribera": "santiago-de-la-ribera",
+};
+
+export function getEditorialAreaMobileImage(areaName: string): string | null {
+  const key = normalizeSearchText(areaName).trim().replace(/\\s+/g, " ");
+  const localKey = LOCAL_AREA_IMAGE_KEYS[key];
+  return localKey ? "/area-images/mobile/" + localKey + ".webp" : null;
+}
+
 export function getEditorialAreaImage(areaName: string): string | null {
   const key = normalizeSearchText(areaName).trim().replace(/\s+/g, " ");
   return key ? AREA_VISUALS[key] || null : null;
@@ -227,6 +262,14 @@ const PHOTO_CREDITS: Record<string, Credit> = {
 export function getEditorialAreaPhoto(areaName: string) {
   const url = getEditorialAreaImage(areaName);
   if (!url) return null;
+  const key = normalizeSearchText(areaName).trim().replace(/\\s+/g, " ");
+  if (["alfas del pi", "alfaz del pi", "l alfas del pi", "l’alfas del pi"].includes(key)) {
+    return {
+      url,
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Jos%C3%A9_de_l%27Alf%C3%A0s_del_Pi_01.jpg",
+      credit: { author: "19Tarrestnom65", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    };
+  }
   const fileName = Object.keys(VERIFIED_COMMONS).find((file) => commons(file) === url);
   if (!fileName) return null;
   const credit: Credit = PHOTO_CREDITS[fileName] || { author: "Wikimedia Commons", license: "Se kildeside for lisens" };
