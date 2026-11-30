@@ -235,18 +235,18 @@ const LOCAL_AREA_IMAGE_KEYS: Record<string, string> = {
   "roda golf": "roda",
   "san pedro del pinatar": "san-pedro-del-pinatar",
   "santiago de la ribera": "santiago-de-la-ribera",
-  villena: "villena",
-  sax: "sax",
-  busot: "busot",
-  jumilla: "jumilla",
-  monovar: "monovar",
-  "monóvar": "monovar",
+  villena: "villena-mobile",
+  sax: "sax-mobile",
+  busot: "busot-mobile",
+  jumilla: "jumilla-mobile",
+  monovar: "monovar-mobile",
+  "monóvar": "monovar-mobile",
 };
 
 export function getEditorialAreaMobileImage(areaName: string): string | null {
   const key = normalizeSearchText(areaName).trim().replace(/\s+/g, " ");
   const localKey = LOCAL_AREA_IMAGE_KEYS[key];
-  return localKey ? "/area-images/mobile/" + localKey + "-mobile.webp" : null;
+  return localKey ? "/area-images/mobile/" + localKey + ".webp" : null;
 }
 
 export function getEditorialAreaImage(areaName: string): string | null {
