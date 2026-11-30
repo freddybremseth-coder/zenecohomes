@@ -164,20 +164,55 @@ main .proper-name {
   }
 }
 
-/* Resilient image cards are positioned in-place, preserving original layout. */
+/* Editorial area photography uses explicit crop frames. The image component
+   renders a <picture>, so sizing the wrapper and the nested img is essential. */
 .area-profile-card > .area-profile-photo,
 .region-overview-card > .region-overview-image {
   position: relative;
   overflow: hidden;
+  min-width: 0;
   background: #e6e8e2;
 }
 
-.area-profile-card > .area-profile-photo > img,
-.region-overview-card > .region-overview-image > img {
+.area-profile-card > .area-profile-photo {
+  aspect-ratio: 4 / 3;
+}
+
+.region-overview-card > .region-overview-image {
+  aspect-ratio: 16 / 9;
+}
+
+.area-profile-card > .area-profile-photo > picture,
+.region-overview-card > .region-overview-image > picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: inherit;
+}
+
+.area-profile-card > .area-profile-photo img,
+.region-overview-card > .region-overview-image img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+}
+
+.page-hero + .section.split > div > picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-2027);
+}
+
+.page-hero + .section.split > div > picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .resilient-image-placeholder {
