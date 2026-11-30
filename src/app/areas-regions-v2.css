@@ -211,3 +211,109 @@
     text-align: center;
   }
 }
+
+
+/* Region place cards: Costa Blanca Nord's restrained editorial styling,
+   combined with alternating image placement on desktop. Scoped to the four
+   region landing pages; the /omrader overview uses separate components. */
+.region-area-section .area-profile-card,
+.region-area-section .area-profile-card:nth-of-type(3n + 2),
+.region-area-section .area-profile-card:nth-of-type(3n + 3) {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(28px, 5vw, 68px);
+  margin: 0;
+  padding: clamp(18px, 2.2vw, 30px);
+  border: 1px solid var(--ze-line);
+  border-radius: var(--ze-radius-lg);
+  background: var(--ze-white);
+  box-shadow: var(--ze-shadow-soft);
+}
+
+.region-area-section .area-profile-card:nth-of-type(even) > .area-profile-photo {
+  order: 2;
+}
+
+.region-area-section .area-profile-card > .area-profile-photo {
+  min-width: 0;
+  min-height: 360px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: calc(var(--ze-radius-lg) - 4px);
+  background: var(--ze-sand, #f2eee5);
+}
+
+.region-area-section .area-profile-card > .area-profile-photo picture,
+.region-area-section .area-profile-card > .area-profile-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.region-area-section .area-profile-card > .area-profile-photo img {
+  object-fit: cover;
+}
+
+.region-area-section .area-profile-card > section {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(12px, 2vw, 28px) 0;
+}
+
+.region-area-section .area-profile-card > section > span {
+  color: var(--ze-accent-text);
+  font-size: .76rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.region-area-section .area-profile-card > section h3 {
+  margin: 10px 0 16px;
+}
+
+.region-area-section .area-profile-card > section > strong {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--ze-ink);
+  font-size: 1.04rem;
+  line-height: 1.55;
+}
+
+.region-area-section .area-profile-card > section > p {
+  max-width: 62ch;
+  color: var(--ze-muted);
+  line-height: 1.75;
+}
+
+.region-area-section .area-profile-card .area-guide-actions {
+  margin-top: 18px;
+  gap: 12px 22px;
+}
+
+@media (max-width: 900px) {
+  .region-area-section .area-profile-card,
+  .region-area-section .area-profile-card:nth-of-type(3n + 2),
+  .region-area-section .area-profile-card:nth-of-type(3n + 3) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 16px;
+  }
+
+  .region-area-section .area-profile-card:nth-of-type(even) > .area-profile-photo {
+    order: 0;
+  }
+
+  .region-area-section .area-profile-card > .area-profile-photo {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .region-area-section .area-profile-card > section {
+    padding: 8px 4px 12px;
+  }
+}
