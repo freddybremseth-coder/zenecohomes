@@ -207,7 +207,6 @@ const LOCAL_AREA_IMAGE_KEYS: Record<string, string> = {
   "alfas del pi": "lalfàs-del-pi",
   "alfaz del pi": "lalfàs-del-pi",
   "l'alfas del pi": "lalfàs-del-pi",
-  "alfaz del pi": "lalfàs-del-pi",
   "l alfas del pi": "lalfàs-del-pi",
   "l’alfas del pi": "lalfàs-del-pi",
   "altaona golf": "altaona-golf",
