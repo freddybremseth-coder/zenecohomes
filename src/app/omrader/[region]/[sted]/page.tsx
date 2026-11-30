@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
-import { ResilientImage } from "@/components/ResilientImage";
+import { AreaResponsiveImage } from "@/components/AreaResponsiveImage";
 import { AreaPhotoCredit } from "@/components/AreaPhotoCredit";
 import { NoBreakName, ProtectPlaceNames } from "@/components/ProtectedPlaceName";
 import { AreaFactsTabs } from "@/components/AreaFactsTabs";
@@ -12,7 +12,7 @@ import { MeetFreddy } from "@/components/MeetFreddy";
 import { PropertyCard } from "@/components/PropertyCard";
 import { SiteHeader } from "@/components/SiteHeader";
 import { areaExcerpt, areaPresentationImage, placeBookForArea } from "@/lib/areaGuideContent";
-import { getEditorialAreaAltText } from "@/lib/areaVisuals";
+import { getEditorialAreaAltText, getEditorialAreaMobileImage } from "@/lib/areaVisuals";
 import { oneLineAreaText, splitAreaParagraphs } from "@/lib/areaDescriptionText.mjs";
 import { areaBuyerChecklist, verifiedAreaEditorial } from "@/lib/areaVerifiedEditorial";
 import { areaProfileSlug, areaSlug } from "@/lib/areaRoutes";
@@ -170,15 +170,11 @@ export default async function AreaTownPage({
         <div>
           {image ? (
             <>
-              <ResilientImage
-                src={image}
-                fallbackSrc=""
-                unoptimized
+              <AreaResponsiveImage
+                desktopSrc={image}
+                mobileSrc={getEditorialAreaMobileImage(profile.name)}
                 alt={getEditorialAreaAltText(profile.name)}
-                width={1200}
-                height={850}
-                sizes="(max-width: 800px) 100vw, 50vw"
-                style={{ width: "100%", height: "auto", borderRadius: "var(--radius-2027)" }}
+                style={{ height: "auto", borderRadius: "var(--radius-2027)" }}
               />
               <AreaPhotoCredit areaName={profile.name} />
             </>
