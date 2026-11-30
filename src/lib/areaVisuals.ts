@@ -145,7 +145,6 @@ const AREA_VISUALS: Record<string, string> = {
   villena: "/area-images/desktop/villena.webp",
   sax: "/area-images/desktop/sax.webp",
   busot: "/area-images/desktop/busot.webp",
-  pinoso: "/area-images/desktop/pinoso.webp",
   jumilla: "/area-images/desktop/jumilla.webp",
   monovar: "/area-images/desktop/monovar.webp",
   "monóvar": "/area-images/desktop/monovar.webp",
@@ -204,7 +203,6 @@ const AREA_ALT_TEXT: Record<string, string> = {
   villena: "Atalaya-slottet i Villena med de historiske murene og tårnene",
   sax: "Sax-slottet på den karakteristiske klippehøyden over byen",
   busot: "Castillo de Busot, den historiske borgen på høyden ved Busot",
-  pinoso: "Torre del Reloj, det karakteristiske klokketårnet i Pinoso",
   jumilla: "Landsby- og fjellandskap ved Jumilla",
   monovar: "Torre del Reloj i Monóvar",
   "l alfas del pi": "Iglesia de San José i L’Alfàs del Pi med kirketårnet sett fra en av byens gater",
@@ -240,7 +238,6 @@ const LOCAL_AREA_IMAGE_KEYS: Record<string, string> = {
   villena: "villena",
   sax: "sax",
   busot: "busot",
-  pinoso: "pinoso",
   jumilla: "jumilla",
   monovar: "monovar",
   "monóvar": "monovar",
@@ -305,10 +302,6 @@ const LOCAL_PHOTO_CREDITS: Record<string, { sourceUrl: string; credit: Credit }>
   busot: {
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Castillo_de_Busot.jpg",
     credit: { author: "Kasiber", license: "Public domain" },
-  },
-  pinoso: {
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Pinoso-_Torre_del_Reloj.jpg",
-    credit: { author: "Rodriguillo", license: "Public domain" },
   },
   jumilla: {
     sourceUrl: "https://www.pexels.com/photo/mountain-village-countryside-landscape-9969645/",
