@@ -142,12 +142,12 @@ const AREA_VISUALS: Record<string, string> = {
   "roda golf": "/area-images/desktop/roda.webp",
 
   // Inland — locally stored, approved editorial crops
-  villena: "/area-images/desktop/villena.webp",
-  sax: "/area-images/desktop/sax.webp",
-  busot: "/area-images/desktop/busot.webp",
-  jumilla: "/area-images/desktop/jumilla.webp",
-  monovar: "/area-images/desktop/monovar.webp",
-  "monóvar": "/area-images/desktop/monovar.webp",
+  villena: "/area-images/desktop/villena-desktop.webp",
+  sax: "/area-images/desktop/sax-desktop.webp",
+  busot: "/area-images/desktop/busot-desktop.webp",
+  jumilla: "/area-images/desktop/jumilla-desktop.webp",
+  monovar: "/area-images/desktop/monovar-desktop.webp",
+  "monóvar": "/area-images/desktop/monovar-desktop.webp",
   // Categorized by Wikimedia Commons under Playa Honda, Cartagena; Mar Menor sunrise, not a specific street/beach claim.
   "playa honda": commons("Amanecer en el Mar Menor .jpg"),
   // Playa Honda requires a photograph verified as taken in Playa Honda; no La Manga substitute.
@@ -246,7 +246,7 @@ const LOCAL_AREA_IMAGE_KEYS: Record<string, string> = {
 export function getEditorialAreaMobileImage(areaName: string): string | null {
   const key = normalizeSearchText(areaName).trim().replace(/\s+/g, " ");
   const localKey = LOCAL_AREA_IMAGE_KEYS[key];
-  return localKey ? "/area-images/mobile/" + localKey + ".webp" : null;
+  return localKey ? "/area-images/mobile/" + localKey + "-mobile.webp" : null;
 }
 
 export function getEditorialAreaImage(areaName: string): string | null {
