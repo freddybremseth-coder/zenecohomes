@@ -200,9 +200,9 @@ export function getEditorialAreaAltText(areaName: string): string {
 /** Photo selection is exact: neither substring matching nor a nearby town counts. */
 const LOCAL_AREA_IMAGE_KEYS: Record<string, string> = {
   "alfas del pi": "alfas-del-pi",
-  "alfaz del pi": "lalfas-del-pi",
-  "l alfas del pi": "lalfas-del-pi",
-  "l’alfas del pi": "lalfas-del-pi",
+  "alfaz del pi": "alfas-del-pi",
+  "l alfas del pi": "alfas-del-pi",
+  "l’alfas del pi": "alfas-del-pi",
   "altaona golf": "altaona-golf",
   altaona: "altaona-golf",
   calasparra: "calasparra",
@@ -217,7 +217,7 @@ const LOCAL_AREA_IMAGE_KEYS: Record<string, string> = {
 };
 
 export function getEditorialAreaMobileImage(areaName: string): string | null {
-  const key = normalizeSearchText(areaName).trim().replace(/\\s+/g, " ");
+  const key = normalizeSearchText(areaName).trim().replace(/\s+/g, " ");
   const localKey = LOCAL_AREA_IMAGE_KEYS[key];
   return localKey ? "/area-images/mobile/" + localKey + ".webp" : null;
 }
