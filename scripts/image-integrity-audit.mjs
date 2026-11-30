@@ -24,10 +24,10 @@ assert.ok(!areaVisuals.includes("commons.wikimedia.org/wiki/Special:Redirect/fil
 assert.ok(next.includes('hostname: "upload.wikimedia.org"'), "Next.js image optimizer must allow Wikimedia upload host");
 assert.ok(areaVisuals.includes("return key ? AREA_VISUALS[key] || null : null"), "Area photo selector must use strict normalized keys");
 assert.ok(!areaVisuals.includes("target.includes(key)") && !areaVisuals.includes("key.includes(target)"), "Substring matching incorrectly borrows photos from neighboring towns");
-assert.ok(areaVisuals.includes('"alfas del pi": commons("L\'Alfàs del Pi.jpg")'), "Alfàs must not show Albir beach");
+assert.ok(areaVisuals.includes('"alfas del pi": "/area-images/desktop/lalfàs-del-pi.webp"'), "Alfàs must use its approved local church image");
 assert.ok(areaVisuals.includes('teulada: commons("Teulada.jpg")'), "Teulada must not show Moraira");
 assert.ok(areaVisuals.includes('"javea / xabia": commons("Jávea desde el Montgó.jpg")'), "RealtyFlow Jávea / Xàbia alias must show Jávea");
-assert.ok(areaVisuals.includes('"l’alfas del pi": commons("L\'Alfàs del Pi.jpg")'), "Curly apostrophe in L’Alfàs del Pi must show the right municipality");
+assert.ok(areaVisuals.includes('"l’alfas del pi": "/area-images/desktop/lalfàs-del-pi.webp"'), "Curly apostrophe in L’Alfàs del Pi must show the right municipality");
 assert.ok(areaVisuals.includes('"san miguel": "/area-images/desktop/san-miguel.webp"'), "San Miguel de Salinas needs its approved local image");
 assert.ok(areaVisuals.includes('yecla: commons("Yecla. Vista desde el Santuario del Castillo 8.JPG")'), "Yecla must have real local photo");
 assert.ok(!areaGuide.includes("profile.photo_url") && !areaGuide.includes("getPrimaryImage("), "Unverified CMS/property photos must not become town photos");
