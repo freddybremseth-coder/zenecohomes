@@ -504,3 +504,51 @@ main .proper-name {
     box-sizing: border-box;
   }
 }
+
+/* Region place cards: keep the existing Costa Blanca Nord card design.
+   The profile section is a 12-column grid in premium.css; use a vertical
+   stack here so each card spans the full content width. Only alternate the
+   photo side on desktop. */
+.region-area-section.area-profile-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 56px;
+}
+
+.region-area-section.area-profile-grid > .area-profile-card {
+  width: 100%;
+  min-width: 0;
+  grid-column: auto;
+  grid-template-columns: 1.05fr 1fr;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+}
+
+.region-area-section.area-profile-grid > .area-profile-card > section {
+  min-width: 0;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+
+.region-area-section.area-profile-grid > .area-profile-card:nth-of-type(even) > .area-profile-photo {
+  order: 2;
+}
+
+@media (max-width: 860px) {
+  .region-area-section.area-profile-grid {
+    gap: 40px;
+  }
+
+  .region-area-section.area-profile-grid > .area-profile-card,
+  .region-area-section.area-profile-grid > .area-profile-card:nth-of-type(3n + 2),
+  .region-area-section.area-profile-grid > .area-profile-card:nth-of-type(3n + 3) {
+    grid-template-columns: 1fr;
+  }
+
+  .region-area-section.area-profile-grid > .area-profile-card:nth-of-type(even) > .area-profile-photo {
+    order: 0;
+  }
+}
