@@ -80,10 +80,11 @@ const AREA_VISUALS: Record<string, string> = {
   polop: "/area-images/desktop/polop.webp",
   villajoyosa: "/area-images/desktop/villajoyosa.webp",
   "la vila joiosa": "/area-images/desktop/villajoyosa.webp",
-  "alfas del pi": commons("L'Alfàs del Pi.jpg"),
-  "alfaz del pi": commons("L'Alfàs del Pi.jpg"),
-  "l alfas del pi": commons("L'Alfàs del Pi.jpg"),
-  "l’alfas del pi": commons("L'Alfàs del Pi.jpg"),
+  "alfas del pi": "/area-images/desktop/lalfàs-del-pi.webp",
+  "alfaz del pi": "/area-images/desktop/lalfàs-del-pi.webp",
+
+  "l alfas del pi": "/area-images/desktop/lalfàs-del-pi.webp",
+  "l’alfas del pi": "/area-images/desktop/lalfàs-del-pi.webp",
   "l\u0027alfas del pi": commons("L\u0027Alfàs del Pi.jpg"),
 
   // Playa Centro: colorful waterfront houses, promenade and sandy beach.
@@ -128,22 +129,26 @@ const AREA_VISUALS: Record<string, string> = {
   "dehesa de campoamor": commons("Playa de La Glea, en Dehesa de Campoamor.jpg"),
   "gran alacant": commons("Gran Alacant 03.JPG"),
   "la zenia": "/area-images/desktop/la-zenia.webp",
-  calasparra: commons("Plaza del ayuntamiento de Calasparra.jpg"),
+  calasparra: "/area-images/desktop/calasparra.webp",
   "la mata": commons("Playa de la Mata in La Mata, Torrevieja, Alicante, Spain, 2022 January.jpg"),
   "san fulgencio": "/area-images/desktop/san-fulgencio.webp",
-  murcia: commons("Cathedral, Murcia.jpg"),
+  murcia: "/area-images/desktop/murcia.webp",
   "torre pacheco": commons("Windmühle bei Torre Pacheco - 52476806321.jpg"),
   "torre-pacheco": commons("Windmühle bei Torre Pacheco - 52476806321.jpg"),
-  "santiago de la ribera": commons("Santiago de la Ribera.jpg"),
+  "santiago de la ribera": "/area-images/desktop/santiago-de-la-ribera.webp",
+  "altaona golf": "/area-images/desktop/altaona-golf.webp",
+  altaona: "/area-images/desktop/altaona-golf.webp",
+  roda: "/area-images/desktop/roda.webp",
+  "roda golf": "/area-images/desktop/roda.webp",
   // Categorized by Wikimedia Commons under Playa Honda, Cartagena; Mar Menor sunrise, not a specific street/beach claim.
   "playa honda": commons("Amanecer en el Mar Menor .jpg"),
   // Playa Honda requires a photograph verified as taken in Playa Honda; no La Manga substitute.
   "orihuela costa": commons("Beach in Cala Capitán in Cabo Roig in Orihuela Costa, Orihuela, Alicante, Spain, 2022 January - 2.jpg"),
   "santa pola": "/area-images/desktop/santa-pola.webp",
-  "san pedro del pinatar": commons("Mar Menor desde Villananitos.jpg"),
+  "san pedro del pinatar": "/area-images/desktop/san-pedro-del-pinatar.webp",
   "san javier": commons("Iglesia San Francisco Javier.jpg"),
-  "los alcazares": commons("Los Alcazares del mar menor.JPG"),
-  "la manga": commons("Playa natural - La Manga - panorama - panoramio.jpg"),
+  "los alcazares": "/area-images/desktop/los-alcazares.webp",
+  "la manga": "/area-images/desktop/la-manga.webp",
 
   "xalo jalon": commons("Xaló, Marina Alta, País Valencià.JPG"),
   "xalo (jalon)": commons("Xaló, Marina Alta, País Valencià.JPG"),
@@ -175,6 +180,20 @@ const AREA_ALT_TEXT: Record<string, string> = {
   "san miguel de salinas": "Flyfoto av boligområder og landskapet ved San Miguel de Salinas",
   "santa pola": "Castillo-Fortaleza i Santa Pola med byplassen og palmetrær i forgrunnen",
   torrevieja: "Sandstranden i Torrevieja med Middelhavet og kveldssol i bakgrunnen",
+  "altaona golf": "Luftfoto av boligområdet ved Altaona Golf med moderne boliger og golfbane",
+  altaona: "Luftfoto av boligområdet ved Altaona Golf med moderne boliger og golfbane",
+  calasparra: "Utsikt over Calasparra med den historiske arabiske borgen på høyden",
+  "la manga": "Strand og kystbebyggelse ved La Manga på Costa Cálida",
+  "los alcazares": "Kystlinjen ved Los Alcázares med Mar Menor og seilbåter",
+  "los alcázares": "Kystlinjen ved Los Alcázares med Mar Menor og seilbåter",
+  murcia: "Plaza del Cardenal Belluga med katedralen i Murcia",
+  roda: "Luftfoto av moderne boliger ved Roda Golf Resort",
+  "roda golf": "Luftfoto av moderne boliger ved Roda Golf Resort",
+  "santiago de la ribera": "Strand og sand ved Santiago de la Ribera ved Mar Menor",
+  "san pedro del pinatar": "Vindmøllen ved stranden i San Pedro del Pinatar",
+  "alfas del pi": "Iglesia de San José i L’Alfàs del Pi med kirketårnet sett fra en av byens gater",
+  "l alfas del pi": "Iglesia de San José i L’Alfàs del Pi med kirketårnet sett fra en av byens gater",
+  "l’alfas del pi": "Iglesia de San José i L’Alfàs del Pi med kirketårnet sett fra en av byens gater",
 };
 
 export function getEditorialAreaAltText(areaName: string): string {
@@ -183,6 +202,34 @@ export function getEditorialAreaAltText(areaName: string): string {
 }
 
 /** Photo selection is exact: neither substring matching nor a nearby town counts. */
+const LOCAL_AREA_IMAGE_KEYS: Record<string, string> = {
+  "alfas del pi": "lalfàs-del-pi",
+  "l'alfas del pi": "lalfàs-del-pi",
+  "l alfas del pi": "lalfàs-del-pi",
+  "l’alfas del pi": "lalfàs-del-pi",
+  "altaona golf": "altaona-golf",
+  altaona: "altaona-golf",
+  "el raso": "el-raso",
+  guardamar: "guardamar",
+  "guardamar del segura": "guardamar",
+  "la zenia": "la-zenia",
+  calasparra: "calasparra",
+  "la manga": "la-manga",
+  "los alcazares": "los-alcazares",
+  "los alcázares": "los-alcazares",
+  murcia: "murcia",
+  roda: "roda",
+  "roda golf": "roda",
+  "san pedro del pinatar": "san-pedro-del-pinatar",
+  "santiago de la ribera": "santiago-de-la-ribera",
+};
+
+export function getEditorialAreaMobileImage(areaName: string): string | null {
+  const key = normalizeSearchText(areaName).trim().replace(/\s+/g, " ");
+  const localKey = LOCAL_AREA_IMAGE_KEYS[key];
+  return localKey ? "/area-images/mobile/" + localKey + ".webp" : null;
+}
+
 export function getEditorialAreaImage(areaName: string): string | null {
   const key = normalizeSearchText(areaName).trim().replace(/\s+/g, " ");
   return key ? AREA_VISUALS[key] || null : null;
@@ -227,6 +274,14 @@ const PHOTO_CREDITS: Record<string, Credit> = {
 export function getEditorialAreaPhoto(areaName: string) {
   const url = getEditorialAreaImage(areaName);
   if (!url) return null;
+  const key = normalizeSearchText(areaName).trim().replace(/\s+/g, " ");
+  if (["alfas del pi", "alfaz del pi", "l alfas del pi", "l’alfas del pi", "l'alfas del pi"].includes(key)) {
+    return {
+      url,
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Jos%C3%A9_de_l%27Alf%C3%A0s_del_Pi_01.jpg",
+      credit: { author: "19Tarrestnom65", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    };
+  }
   const fileName = Object.keys(VERIFIED_COMMONS).find((file) => commons(file) === url);
   if (!fileName) return null;
   const credit: Credit = PHOTO_CREDITS[fileName] || { author: "Wikimedia Commons", license: "Se kildeside for lisens" };

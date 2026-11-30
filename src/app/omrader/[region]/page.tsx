@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ResilientImage } from "@/components/ResilientImage";
+import { AreaResponsiveImage } from "@/components/AreaResponsiveImage";
 import { AreaPhotoCredit } from "@/components/AreaPhotoCredit";
 import { NoBreakName } from "@/components/ProtectedPlaceName";
 import Link from "next/link";
@@ -10,7 +10,7 @@ import { MeetFreddy } from "@/components/MeetFreddy";
 import { PropertyCard } from "@/components/PropertyCard";
 import { SiteHeader } from "@/components/SiteHeader";
 import { areaExcerpt, areaPresentationImage, placeBookForArea } from "@/lib/areaGuideContent";
-import { getEditorialAreaAltText } from "@/lib/areaVisuals";
+import { getEditorialAreaAltText, getEditorialAreaMobileImage } from "@/lib/areaVisuals";
 import { oneLineAreaText, splitAreaParagraphs } from "@/lib/areaDescriptionText.mjs";
 import { areaProfileSlug } from "@/lib/areaRoutes";
 import { getAreaMapCoordinate } from "@/lib/areaMapLocations";
@@ -403,7 +403,7 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
               <article className="area-profile-card" key={profile.id || profile.name}>
                 <div className="area-profile-photo">
                   {image ? (
-                    <ResilientImage src={image} fallbackSrc="" unoptimized alt={getEditorialAreaAltText(profile.name)} fill sizes="(max-width: 900px) 100vw, 48vw" style={{ objectFit: "cover" }} />
+                    <AreaResponsiveImage desktopSrc={image} mobileSrc={getEditorialAreaMobileImage(profile.name)} alt={getEditorialAreaAltText(profile.name)} style={{ objectFit: "cover" }} />
                   ) : (
                     <div role="status" className="resilient-image-placeholder" style={{ padding: "2rem", height: "100%", display: "grid", placeItems: "center", textAlign: "center" }}>
                       Stedsfoto mangler for {profile.name}
