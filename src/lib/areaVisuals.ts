@@ -80,10 +80,10 @@ const AREA_VISUALS: Record<string, string> = {
   polop: "/area-images/desktop/polop.webp",
   villajoyosa: "/area-images/desktop/villajoyosa.webp",
   "la vila joiosa": "/area-images/desktop/villajoyosa.webp",
-  "alfas del pi": commons("L'Alfàs del Pi.jpg"),
-  "alfaz del pi": commons("L'Alfàs del Pi.jpg"),
-  "l alfas del pi": commons("L'Alfàs del Pi.jpg"),
-  "l’alfas del pi": commons("L'Alfàs del Pi.jpg"),
+  "alfas del pi": "/area-images/desktop/alfas-del-pi.webp",
+  "alfaz del pi": "/area-images/desktop/alfas-del-pi.webp",
+  "l alfas del pi": "/area-images/desktop/alfas-del-pi.webp",
+  "l’alfas del pi": "/area-images/desktop/alfas-del-pi.webp",
   "l\u0027alfas del pi": commons("L\u0027Alfàs del Pi.jpg"),
 
   // Playa Centro: colorful waterfront houses, promenade and sandy beach.
@@ -135,6 +135,10 @@ const AREA_VISUALS: Record<string, string> = {
   "torre pacheco": commons("Windmühle bei Torre Pacheco - 52476806321.jpg"),
   "torre-pacheco": commons("Windmühle bei Torre Pacheco - 52476806321.jpg"),
   "santiago de la ribera": "/area-images/desktop/santiago-de-la-ribera.webp",
+  "altaona golf": "/area-images/desktop/altaona-golf.webp",
+  altaona: "/area-images/desktop/altaona-golf.webp",
+  roda: "/area-images/desktop/roda.webp",
+  "roda golf": "/area-images/desktop/roda.webp",
   // Categorized by Wikimedia Commons under Playa Honda, Cartagena; Mar Menor sunrise, not a specific street/beach claim.
   "playa honda": commons("Amanecer en el Mar Menor .jpg"),
   // Playa Honda requires a photograph verified as taken in Playa Honda; no La Manga substitute.
@@ -225,7 +229,7 @@ export function getEditorialAreaMobileImage(areaName: string): string | null {
 export function getEditorialAreaImage(areaName: string): string | null {
   const key = normalizeSearchText(areaName).trim().replace(/\s+/g, " ");
   const localKey = LOCAL_AREA_IMAGE_KEYS[key];
-  return localKey ? "/area-images/desktop/" + localKey + ".webp" : key ? AREA_VISUALS[key] || null : null;
+  return key ? AREA_VISUALS[key] || null : null;
 }
 
 type Credit = { author: string; license: string; licenseUrl?: string };
