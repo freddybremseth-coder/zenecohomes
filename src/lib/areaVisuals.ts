@@ -80,11 +80,11 @@ const AREA_VISUALS: Record<string, string> = {
   polop: "/area-images/desktop/polop.webp",
   villajoyosa: "/area-images/desktop/villajoyosa.webp",
   "la vila joiosa": "/area-images/desktop/villajoyosa.webp",
-  "alfas del pi": "/area-images/desktop/alfas-del-pi.webp",
-  "alfaz del pi": "/area-images/desktop/alfas-del-pi.webp",
-  "alfaz del pi": "/area-images/desktop/alfas-del-pi.webp",
-  "l alfas del pi": "/area-images/desktop/alfas-del-pi.webp",
-  "l’alfas del pi": "/area-images/desktop/alfas-del-pi.webp",
+  "alfas del pi": "/area-images/desktop/lalfàs-del-pi.webp",
+  "alfaz del pi": "/area-images/desktop/lalfàs-del-pi.webp",
+  "alfaz del pi": "/area-images/desktop/lalfàs-del-pi.webp",
+  "l alfas del pi": "/area-images/desktop/lalfàs-del-pi.webp",
+  "l’alfas del pi": "/area-images/desktop/lalfàs-del-pi.webp",
   "l\u0027alfas del pi": commons("L\u0027Alfàs del Pi.jpg"),
 
   // Playa Centro: colorful waterfront houses, promenade and sandy beach.
@@ -204,12 +204,12 @@ export function getEditorialAreaAltText(areaName: string): string {
 
 /** Photo selection is exact: neither substring matching nor a nearby town counts. */
 const LOCAL_AREA_IMAGE_KEYS: Record<string, string> = {
-  "alfas del pi": "alfas-del-pi",
-  "alfaz del pi": "alfas-del-pi",
-  "l'alfas del pi": "alfas-del-pi",
-  "alfaz del pi": "alfas-del-pi",
-  "l alfas del pi": "alfas-del-pi",
-  "l’alfas del pi": "alfas-del-pi",
+  "alfas del pi": "lalfàs-del-pi",
+  "alfaz del pi": "lalfàs-del-pi",
+  "l'alfas del pi": "lalfàs-del-pi",
+  "alfaz del pi": "lalfàs-del-pi",
+  "l alfas del pi": "lalfàs-del-pi",
+  "l’alfas del pi": "lalfàs-del-pi",
   "altaona golf": "altaona-golf",
   altaona: "altaona-golf",
   calasparra: "calasparra",
