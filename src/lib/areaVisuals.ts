@@ -82,6 +82,7 @@ const AREA_VISUALS: Record<string, string> = {
   "la vila joiosa": "/area-images/desktop/villajoyosa.webp",
   "alfas del pi": "/area-images/desktop/alfas-del-pi.webp",
   "alfaz del pi": "/area-images/desktop/alfas-del-pi.webp",
+  "alfaz del pi": "/area-images/desktop/alfas-del-pi.webp",
   "l alfas del pi": "/area-images/desktop/alfas-del-pi.webp",
   "l’alfas del pi": "/area-images/desktop/alfas-del-pi.webp",
   "l\u0027alfas del pi": commons("L\u0027Alfàs del Pi.jpg"),
@@ -205,6 +206,8 @@ export function getEditorialAreaAltText(areaName: string): string {
 const LOCAL_AREA_IMAGE_KEYS: Record<string, string> = {
   "alfas del pi": "alfas-del-pi",
   "alfaz del pi": "alfas-del-pi",
+  "l'alfas del pi": "alfas-del-pi",
+  "alfaz del pi": "alfas-del-pi",
   "l alfas del pi": "alfas-del-pi",
   "l’alfas del pi": "alfas-del-pi",
   "altaona golf": "altaona-golf",
@@ -272,7 +275,7 @@ export function getEditorialAreaPhoto(areaName: string) {
   const url = getEditorialAreaImage(areaName);
   if (!url) return null;
   const key = normalizeSearchText(areaName).trim().replace(/\\s+/g, " ");
-  if (["alfas del pi", "alfaz del pi", "l alfas del pi", "l’alfas del pi"].includes(key)) {
+  if (["alfas del pi", "alfaz del pi", "l alfas del pi", "l’alfas del pi", "l'alfas del pi"].includes(key)) {
     return {
       url,
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Jos%C3%A9_de_l%27Alf%C3%A0s_del_Pi_01.jpg",
