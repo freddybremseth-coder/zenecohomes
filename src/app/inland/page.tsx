@@ -1,4 +1,5 @@
 import { InlandPhotoSource } from "@/components/InlandPhotoSource";
+import { AreaResponsiveImage } from "@/components/AreaResponsiveImage";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, Check, Leaf, MapPin, ShieldCheck, Sun, Zap } from "lucide-react";
@@ -185,14 +186,16 @@ export default async function InlandPage() {
       <section className="inland-places" aria-label="Områdeprofiler">
         {inlandTowns.map((town, index) => (
           <article className="inland-place" id={town.slug} key={town.slug}>
-            <div className="inland-place-image" style={{ backgroundImage: `url(${town.photo})` }} role="img" aria-label={town.name} />
+            <div className="inland-place-image">
+              <AreaResponsiveImage desktopSrc={town.photo} mobileSrc={town.photoMobile} alt={`Landskapsbilde fra ${town.name}`} />
+            </div>
             <div className="inland-place-copy">
               <div className="inland-place-meta">
                 <span className="inland-place-number">{String(index + 1).padStart(2, "0")}</span>
                 <span>{town.eyebrow}</span>
               </div>
               <h3>{town.name}</h3>
-              <InlandPhotoSource name={town.slug === "hondon-dalene" ? "Hondón de las Nieves (Hondón-dalene)" : town.name} photo={town.photo} />
+              {town.slug !== "pinoso" && <InlandPhotoSource name={town.slug === "hondon-dalene" ? "Hondón de las Nieves (Hondón-dalene)" : town.name} photo={town.photo} />}
               <p>{displayTownIntro(town)}</p>
               <Link className="text-button area-property-link" href={`/omrader/innlandet/${town.slug}`}>
                 <MapPin size={17} /> Utforsk {town.name}
