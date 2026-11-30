@@ -140,6 +140,15 @@ const AREA_VISUALS: Record<string, string> = {
   altaona: "/area-images/desktop/altaona-golf.webp",
   roda: "/area-images/desktop/roda.webp",
   "roda golf": "/area-images/desktop/roda.webp",
+
+  // Inland — locally stored, approved editorial crops
+  villena: "/area-images/desktop/villena.webp",
+  sax: "/area-images/desktop/sax.webp",
+  busot: "/area-images/desktop/busot.webp",
+  pinoso: "/area-images/desktop/pinoso.webp",
+  jumilla: "/area-images/desktop/jumilla.webp",
+  monovar: "/area-images/desktop/monovar.webp",
+  "monóvar": "/area-images/desktop/monovar.webp",
   // Categorized by Wikimedia Commons under Playa Honda, Cartagena; Mar Menor sunrise, not a specific street/beach claim.
   "playa honda": commons("Amanecer en el Mar Menor .jpg"),
   // Playa Honda requires a photograph verified as taken in Playa Honda; no La Manga substitute.
@@ -192,6 +201,12 @@ const AREA_ALT_TEXT: Record<string, string> = {
   "santiago de la ribera": "Strand og sand ved Santiago de la Ribera ved Mar Menor",
   "san pedro del pinatar": "Vindmøllen ved stranden i San Pedro del Pinatar",
   "alfas del pi": "Iglesia de San José i L’Alfàs del Pi med kirketårnet sett fra en av byens gater",
+  villena: "Atalaya-slottet i Villena med de historiske murene og tårnene",
+  sax: "Sax-slottet på den karakteristiske klippehøyden over byen",
+  busot: "Castillo de Busot, den historiske borgen på høyden ved Busot",
+  pinoso: "Torre del Reloj, det karakteristiske klokketårnet i Pinoso",
+  jumilla: "Landsby- og fjellandskap ved Jumilla",
+  monovar: "Torre del Reloj i Monóvar",
   "l alfas del pi": "Iglesia de San José i L’Alfàs del Pi med kirketårnet sett fra en av byens gater",
   "l’alfas del pi": "Iglesia de San José i L’Alfàs del Pi med kirketårnet sett fra en av byens gater",
 };
@@ -222,6 +237,13 @@ const LOCAL_AREA_IMAGE_KEYS: Record<string, string> = {
   "roda golf": "roda",
   "san pedro del pinatar": "san-pedro-del-pinatar",
   "santiago de la ribera": "santiago-de-la-ribera",
+  villena: "villena",
+  sax: "sax",
+  busot: "busot",
+  pinoso: "pinoso",
+  jumilla: "jumilla",
+  monovar: "monovar",
+  "monóvar": "monovar",
 };
 
 export function getEditorialAreaMobileImage(areaName: string): string | null {
@@ -269,6 +291,33 @@ const PHOTO_CREDITS: Record<string, Credit> = {
   "Iglesia San Francisco Javier.jpg": { author: "Nurialsl", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
   "Los Alcazares del mar menor.JPG": { author: "Vordmeils", license: "Public domain" },
   "Playa natural - La Manga - panorama - panoramio.jpg": { author: "INDALOMANIA", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" },
+};
+
+const LOCAL_PHOTO_CREDITS: Record<string, { sourceUrl: string; credit: Credit }> = {
+  villena: {
+    sourceUrl: "https://www.pexels.com/photo/historic-atalaya-castle-in-villena-on-a-sunny-day-33723560/",
+    credit: { author: "Emilio Sánchez Hernández", license: "Pexels License" },
+  },
+  sax: {
+    sourceUrl: "https://www.pexels.com/photo/panoramic-view-of-sax-castle-on-rocky-hill-37662652/",
+    credit: { author: "Emilio Sánchez Hernández", license: "Pexels License" },
+  },
+  busot: {
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Castillo_de_Busot.jpg",
+    credit: { author: "Kasiber", license: "Public domain" },
+  },
+  pinoso: {
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Pinoso-_Torre_del_Reloj.jpg",
+    credit: { author: "Rodriguillo", license: "Public domain" },
+  },
+  jumilla: {
+    sourceUrl: "https://www.pexels.com/photo/mountain-village-countryside-landscape-9969645/",
+    credit: { author: "Pexels contributor", license: "Pexels License" },
+  },
+  monovar: {
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Torre_del_Reloj_de_Mon%C3%B3var_01.jpg",
+    credit: { author: "B25es", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  },
 };
 
 export function getEditorialAreaPhoto(areaName: string) {
