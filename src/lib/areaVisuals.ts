@@ -192,7 +192,6 @@ const AREA_ALT_TEXT: Record<string, string> = {
   "santiago de la ribera": "Strand og sand ved Santiago de la Ribera ved Mar Menor",
   "san pedro del pinatar": "Vindmøllen ved stranden i San Pedro del Pinatar",
   "alfas del pi": "Iglesia de San José i L’Alfàs del Pi med kirketårnet sett fra en av byens gater",
-  "alfaz del pi": "Iglesia de San José i L’Alfàs del Pi med kirketårnet sett fra en av byens gater",
   "l alfas del pi": "Iglesia de San José i L’Alfàs del Pi med kirketårnet sett fra en av byens gater",
   "l’alfas del pi": "Iglesia de San José i L’Alfàs del Pi med kirketårnet sett fra en av byens gater",
 };
@@ -205,7 +204,6 @@ export function getEditorialAreaAltText(areaName: string): string {
 /** Photo selection is exact: neither substring matching nor a nearby town counts. */
 const LOCAL_AREA_IMAGE_KEYS: Record<string, string> = {
   "alfas del pi": "lalfàs-del-pi",
-  "alfaz del pi": "lalfàs-del-pi",
   "l'alfas del pi": "lalfàs-del-pi",
   "l alfas del pi": "lalfàs-del-pi",
   "l’alfas del pi": "lalfàs-del-pi",
@@ -272,7 +270,7 @@ const PHOTO_CREDITS: Record<string, Credit> = {
 export function getEditorialAreaPhoto(areaName: string) {
   const url = getEditorialAreaImage(areaName);
   if (!url) return null;
-  const key = normalizeSearchText(areaName).trim().replace(/\\s+/g, " ");
+  const key = normalizeSearchText(areaName).trim().replace(/\s+/g, " ");
   if (["alfas del pi", "alfaz del pi", "l alfas del pi", "l’alfas del pi", "l'alfas del pi"].includes(key)) {
     return {
       url,
