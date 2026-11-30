@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Image from "next/image";
 import type { CSSProperties } from "react";
 
 type Props = {
