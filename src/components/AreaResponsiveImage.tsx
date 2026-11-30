@@ -20,7 +20,7 @@ export function AreaResponsiveImage({ desktopSrc, mobileSrc, alt, className, sty
         width={1600}
         height={900}
         sizes="(max-width: 800px) 100vw, 50vw"
-        style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", ...style }}
+        style={{ ...style, display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: style?.objectPosition ?? "center" }}
         unoptimized
       />
     </picture>
