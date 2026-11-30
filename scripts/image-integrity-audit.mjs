@@ -33,13 +33,14 @@ assert.ok(areaVisuals.includes('yecla: commons("Yecla. Vista desde el Santuario 
 assert.ok(!areaGuide.includes("profile.photo_url") && !areaGuide.includes("getPrimaryImage("), "Unverified CMS/property photos must not become town photos");
 assert.ok(!areaGuide.includes('return "/assets/areas.jpg"'), "Generic image fallback is not a photograph of the town");
 assert.ok(!areaHub.includes("profiles.find((item) => areaMatchesRegion"), "Regional card must not choose the first arbitrary town");
-assert.ok(areaHub.includes('fallbackSrc=""') && town.includes('fallbackSrc=""') && region.includes('fallbackSrc=""'), "Area images must not silently fall back to an unrelated photo");
+assert.ok(areaHub.includes("AreaResponsiveImage") && town.includes("AreaResponsiveImage") && region.includes("AreaResponsiveImage"), "Area photography must use the responsive image component");
+assert.ok(areaVisuals.includes("getEditorialAreaMobileImage") && areaVisuals.includes("/area-images/mobile/"), "Dedicated mobile area crops must be available");
 assert.ok(town.includes("backgroundImage: image") && town.includes("linear-gradient(100deg, #172a34"), "Town hero must override generic global area background");
 assert.ok(region.includes('backgroundImage: "linear-gradient(110deg, #192e3b'), "Region hero must not reuse a generic photographic placeholder");
 assert.ok(existsSync(join(root, "public/assets/areas.jpg")), "Known safe site placeholder missing");
 assert.ok(safe.includes("onError=") && safe.includes('fallbackSrc = "/assets/areas.jpg"'), "Image fallback missing");
-assert.ok(town.includes("<ResilientImage"), "Town image lacks error fallback");
-assert.ok(region.includes("<ResilientImage"), "Area cards lack error fallback");
+assert.ok(town.includes("<AreaResponsiveImage"), "Town image must use responsive desktop/mobile sources");
+assert.ok(region.includes("<AreaResponsiveImage"), "Area cards must use responsive desktop/mobile sources");
 assert.ok(cards.includes("<ResilientImage"), "Property images lack error fallback");
 assert.ok(article.includes("<ResilientNativeImage"), "Article cover lacks error fallback");
 for (const [language, gallerySource] of [["no", gallery], ["es", galleryEs]]) {
