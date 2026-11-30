@@ -22,6 +22,8 @@ export type InlandTown = {
   /** Søkeord som matcher eiendommer i RealtyFlow/feed mot dette stedet. */
   matchTerms: string[];
   photo: string;
+  /** Eget utsnitt for mobilvisning når det finnes. */
+  photoMobile?: string;
   /** Murcia settes eksplisitt; øvrige steder ligger i Alicante-provinsen. */
   region?: "Alicante" | "Murcia";
 };
@@ -59,7 +61,8 @@ export const inlandTowns: InlandTown[] = [
     highlights: ["Full byservice og helsetjenester", "Villena AV – Alicante ca. 20 min, Madrid litt over 2 timer", "Vinområde med lange tradisjoner"],
     matchTerms: ["villena"],
     photo:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Sierra_de_la_Villa._Villena._Castillo_de_la_Atalaya_1.jpg/960px-Sierra_de_la_Villa._Villena._Castillo_de_la_Atalaya_1.jpg",
+      "/area-images/desktop/villena-desktop.webp",
+    photoMobile: "/area-images/mobile/villena-mobile.webp",
   },
   {
     slug: "sax",
@@ -75,7 +78,8 @@ export const inlandTowns: InlandTown[] = [
     highlights: ["Særpreget borg og levende sentrum", "Togstasjon og enkel adkomst via A-31", "Casas de campo med etablerte tomter"],
     matchTerms: ["sax"],
     photo:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Sax.Castillo.jpg/960px-Sax.Castillo.jpg",
+      "/area-images/desktop/sax-desktop.webp",
+    photoMobile: "/area-images/mobile/sax-mobile.webp",
   },
   {
     slug: "castalla",
@@ -122,7 +126,8 @@ export const inlandTowns: InlandTown[] = [
     ],
     highlights: ["Ca. 7 km fra kysten", "Cabeçó d'Or og Cuevas del Canelobre", "Ca. 19 km nord for Alicante"],
     matchTerms: ["busot", "busott"],
-    photo: "https://upload.wikimedia.org/wikipedia/commons/f/f2/Busot_001.jpg",
+    photo: "/area-images/desktop/busot-desktop.webp",
+    photoMobile: "/area-images/mobile/busot-mobile.webp",
   },
   {
     slug: "pinoso",
@@ -154,7 +159,8 @@ export const inlandTowns: InlandTown[] = [
     highlights: ["DOP Jumilla og Monastrell", "Historisk sentrum og Castillo de Jumilla", "Sierra de Santa Ana og vinruter"],
     matchTerms: ["jumilla", "jumella"],
     photo:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Castillo_de_Jumilla.jpg/1024px-Castillo_de_Jumilla.jpg",
+      "/area-images/desktop/jumilla-desktop.webp",
+    photoMobile: "/area-images/mobile/jumilla-mobile.webp",
     region: "Murcia",
   },
   {
@@ -171,7 +177,8 @@ export const inlandTowns: InlandTown[] = [
     highlights: ["Ca. 42 km til Alicante-Elche flyplass", "Vinmarker og fincaer", "Ekte spansk byliv uten masseturisme"],
     matchTerms: ["monovar", "monóvar", "alguena", "algueña", "salinas"],
     photo:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Monovar.Ermita_de_Santa_B%C3%A1rbara.jpg/960px-Monovar.Ermita_de_Santa_B%C3%A1rbara.jpg",
+      "/area-images/desktop/monovar-desktop.webp",
+    photoMobile: "/area-images/mobile/monovar-mobile.webp",
   },
   {
     slug: "hondon-dalene",

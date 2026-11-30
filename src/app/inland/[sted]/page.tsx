@@ -1,4 +1,5 @@
 import { InlandPhotoSource } from "@/components/InlandPhotoSource";
+import { AreaResponsiveImage } from "@/components/AreaResponsiveImage";
 import Link from "next/link";
 import { ArrowRight, MapPin, ShieldCheck } from "lucide-react";
 import { Footer } from "@/components/Footer";
@@ -70,7 +71,10 @@ export default async function InlandTownPage({ params }: { params: Promise<{ ste
     <main className="inland-theme inland-journal inland-town-page">
       <SiteHeader locale="no" languageLinks={homeLanguageLinks("no")} />
 
-      <section className="hero inland-hero town-hero" style={{ backgroundImage: `url(${town.photo})` }}>
+      <section className="hero inland-hero town-hero">
+        <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: 0 }}>
+          <AreaResponsiveImage desktopSrc={town.photo} mobileSrc={town.photoMobile} alt={`Landskapsbilde fra ${town.name}`} />
+        </div>
         <div className="hero-overlay" />
         <div className="hero-content">
           <p className="eyebrow">Inland Journal · {town.eyebrow}</p>
@@ -86,7 +90,7 @@ export default async function InlandTownPage({ params }: { params: Promise<{ ste
         </div>
       </section>
       <div style={{ padding: "0.45rem 5vw", background: "#f8f6f0" }}>
-        <InlandPhotoSource name={town.slug === "hondon-dalene" ? "Hondón de las Nieves (Hondón-dalene)" : town.name} photo={town.photo} />
+        {town.slug !== "pinoso" && <InlandPhotoSource name={town.slug === "hondon-dalene" ? "Hondón de las Nieves (Hondón-dalene)" : town.name} photo={town.photo} />}
       </div>
 
       <section className="inland-town-story">
