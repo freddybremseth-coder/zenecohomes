@@ -3,9 +3,9 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { AreaExplorerMap, type AreaExplorerLocation } from "@/components/AreaExplorerMap";
 import { Footer } from "@/components/Footer";
-import { ResilientImage } from "@/components/ResilientImage";
+import { AreaResponsiveImage } from "@/components/AreaResponsiveImage";
 
-import { getEditorialAreaAltText, getEditorialAreaImage } from "@/lib/areaVisuals";
+import { getEditorialAreaAltText, getEditorialAreaImage, getEditorialAreaMobileImage } from "@/lib/areaVisuals";
 import { AreaPhotoCredit } from "@/components/AreaPhotoCredit";
 import { SiteHeader } from "@/components/SiteHeader";
 import { homeLanguageLinks } from "@/lib/i18n";
@@ -155,13 +155,10 @@ export default async function AreasPage() {
         {regions.map((region) => (
           <article className="region-overview-card" key={region.key}>
             <div className="region-overview-image">
-              <ResilientImage
-                src={regionImages[region.key] || ""}
-                fallbackSrc=""
-                unoptimized
+              <AreaResponsiveImage
+                desktopSrc={regionImages[region.key] || ""}
+                mobileSrc={getEditorialAreaMobileImage(representativeTowns[region.key])}
                 alt={getEditorialAreaAltText(representativeTowns[region.key])}
-                fill
-                sizes="(max-width: 900px) 100vw, 55vw"
                 style={{ objectFit: "cover" }}
               />
             </div>
