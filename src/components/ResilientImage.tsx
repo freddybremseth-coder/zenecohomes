@@ -11,7 +11,7 @@ import { useEffect, useState, type ImgHTMLAttributes } from "react";
 export function ResilientImage({
   src,
   alt,
-  fallbackSrc = "/_next/image?url=%2Fassets%2Fareas.jpg&w=640&q=50",
+  fallbackSrc = "/assets/areas.jpg",
   className,
   style,
   onError,
