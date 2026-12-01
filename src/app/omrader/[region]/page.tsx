@@ -389,7 +389,7 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
       )}
 
       {regionProfiles.length > 0 && (
-        <section className="section area-profile-grid region-area-section">
+        <section className={`section area-profile-grid region-area-section${region === "innlandet" ? " region-innlandet" : ""}`}>
           <div className="section-heading">
             <p className="eyebrow">Steder</p>
             <h2>Områder i {selected.label}</h2>
