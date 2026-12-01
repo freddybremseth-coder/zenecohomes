@@ -1,10 +1,10 @@
 import { InlandPhotoSource } from "@/components/InlandPhotoSource";
+import Image from "next/image";
 import { AreaResponsiveImage } from "@/components/AreaResponsiveImage";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, Check, Leaf, MapPin, ShieldCheck, Sun, Zap } from "lucide-react";
 import { AreaExplorerMap, type AreaExplorerLocation } from "@/components/AreaExplorerMap";
-import { AreaPhotoCredit } from "@/components/AreaPhotoCredit";
 import { getEditorialAreaImage } from "@/lib/areaVisuals";
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
@@ -75,7 +75,7 @@ function displayTownIntro(town: (typeof inlandTowns)[number]) {
 
 export default async function InlandPage() {
   const properties = await getInlandShowcaseProperties();
-  const inlandHeroImage = getEditorialAreaImage("Biar");
+  const inlandHeroImage = getEditorialAreaImage("Villena");
   const sortedTowns = [...inlandTowns].sort((a, b) => a.name.localeCompare(b.name, "nb"));
   const mapLocations: AreaExplorerLocation[] = sortedTowns.flatMap((town) => {
     const coordinates = getAreaMapCoordinate(town.name);
@@ -129,14 +129,19 @@ export default async function InlandPage() {
 
       <section
         className="hero inland-hero"
-        style={{
-          backgroundImage: inlandHeroImage
-            ? `linear-gradient(180deg, rgba(22, 34, 43, 0.3), rgba(23, 30, 16, 0.82)), url("${inlandHeroImage}")`
-            : "linear-gradient(120deg, #233128, #51664c)",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
+        style={{ background: "linear-gradient(120deg, #233128, #51664c)" }}
       >
+        {inlandHeroImage && (
+          <Image
+            src={inlandHeroImage}
+            alt="Villena med den historiske borgen Castillo de la Atalaya"
+            fill
+            priority
+            sizes="100vw"
+            quality={70}
+            style={{ objectFit: "cover", objectPosition: "center 45%" }}
+          />
+        )}
         <div className="hero-overlay" />
         <div className="hero-content">
           <p className="eyebrow">Alicante & Murcia Inland</p>
@@ -151,11 +156,6 @@ export default async function InlandPage() {
           </div>
         </div>
       </section>
-
-      <div style={{ padding: "0.45rem 5vw", background: "#f8f6f0", color: "#526276" }}>
-        <span style={{ fontSize: "0.77rem" }}>Toppbilde: Biar i Alicante-innlandet, ikke et generisk landskap.</span>
-        <AreaPhotoCredit areaName="Biar" />
-      </div>
 
       <section className="inland-intro" id="steder">
         <div className="inland-intro-copy">
