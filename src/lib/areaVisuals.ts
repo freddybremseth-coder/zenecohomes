@@ -213,7 +213,7 @@ const LOCAL_AREA_IMAGE_KEYS: Record<string, string> = {
   "el raso": "el-raso",
   guardamar: "guardamar",
   "guardamar del segura": "guardamar",
-  villena: "villena",
+  villena: "villena-mobile",
   "la zenia": "la-zenia",
   calasparra: "calasparra",
   "la manga": "la-manga",
