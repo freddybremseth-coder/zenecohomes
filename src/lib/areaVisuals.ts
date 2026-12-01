@@ -114,6 +114,7 @@ const AREA_VISUALS: Record<string, string> = {
   // Real Xaló/Jalón town view. Joanbanjo, CC BY-SA 3.0 (attributed on area pages).
 
   biar: commons("Pueblo y castillo de Biar, Alicante.jpg"),
+  villena: "/area-images/desktop/villena-desktop.webp",
   nucia: commons("Vista de la Nucia des del castell de Polop.JPG"),
   "la nucia": commons("Vista de la Nucia des del castell de Polop.JPG"),
   "la nucia alicante": commons("Vista de la Nucia des del castell de Polop.JPG"),
@@ -212,6 +213,7 @@ const LOCAL_AREA_IMAGE_KEYS: Record<string, string> = {
   "el raso": "el-raso",
   guardamar: "guardamar",
   "guardamar del segura": "guardamar",
+  villena: "villena",
   "la zenia": "la-zenia",
   calasparra: "calasparra",
   "la manga": "la-manga",
