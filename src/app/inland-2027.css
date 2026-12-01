@@ -447,11 +447,11 @@
   }
 
   .inland-place-copy {
-    padding: 30px 24px 36px;
+    padding: 28px 22px 32px;
   }
 
   .inland-place h3 {
-    font-size: clamp(2.6rem, 13vw, 4rem);
+    font-size: clamp(1.9rem, 7.5vw, 2.55rem);
   }
 }
 
@@ -466,12 +466,15 @@
 /* Desktop inland place cards: retain the split image/copy layout while allowing
    each card to grow naturally to fit its full content without internal scrolling. */
 @media (min-width: 901px) {
-  .inland-place,
-  .inland-place:nth-child(even) {
+  .inland-place {
     box-sizing: border-box;
     grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
     height: auto;
     max-height: none;
+  }
+
+  .inland-place:nth-child(even) {
+    grid-template-columns: minmax(320px, .92fr) minmax(0, 1.08fr);
   }
 
   .inland-place-image {
