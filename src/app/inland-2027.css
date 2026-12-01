@@ -249,16 +249,17 @@
 
 .inland-place {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(380px, .8fr);
-  min-height: clamp(500px, 58vw, 720px);
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+  min-height: 470px;
   margin-bottom: clamp(58px, 8vw, 118px);
   background: var(--ze-white);
+  border: 1px solid var(--ze-line);
   box-shadow: var(--ze-shadow-soft);
   overflow: hidden;
 }
 
 .inland-place:nth-child(even) {
-  grid-template-columns: minmax(380px, .8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(320px, .92fr) minmax(0, 1.08fr);
 }
 
 .inland-place:nth-child(even) .inland-place-image {
@@ -297,7 +298,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
   color: var(--ze-sage-text, #657160);
   font-size: .72rem;
   font-weight: 750;
@@ -310,21 +311,21 @@
 }
 
 .inland-place h3 {
-  max-width: 10ch;
-  margin: 0 0 24px;
+  max-width: none;
+  margin: 0 0 18px;
   font-family: var(--display);
-  font-size: clamp(3rem, 5vw, 5.5rem);
+  font-size: clamp(2.05rem, 2.7vw, 3.2rem);
   font-weight: 500;
   letter-spacing: -.035em;
   line-height: .96;
 }
 
 .inland-place p {
-  max-width: 580px;
+  max-width: 58ch;
   margin: 0;
   color: var(--muted);
-  font-size: clamp(1rem, 1.3vw, 1.16rem);
-  line-height: 1.82;
+  font-size: 1.05rem;
+  line-height: 1.8;
 }
 
 .inland-place .area-property-link {
@@ -446,11 +447,11 @@
   }
 
   .inland-place-copy {
-    padding: 30px 24px 36px;
+    padding: 28px 22px 32px;
   }
 
   .inland-place h3 {
-    font-size: clamp(2.6rem, 13vw, 4rem);
+    font-size: clamp(1.9rem, 7.5vw, 2.55rem);
   }
 }
 
@@ -465,12 +466,15 @@
 /* Desktop inland place cards: retain the split image/copy layout while allowing
    each card to grow naturally to fit its full content without internal scrolling. */
 @media (min-width: 901px) {
-  .inland-place,
-  .inland-place:nth-child(even) {
+  .inland-place {
     box-sizing: border-box;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
     height: auto;
     max-height: none;
+  }
+
+  .inland-place:nth-child(even) {
+    grid-template-columns: minmax(320px, .92fr) minmax(0, 1.08fr);
   }
 
   .inland-place-image {
@@ -498,6 +502,6 @@
     min-width: 0;
     min-height: 0;
     overflow: visible;
-    padding: clamp(24px, 2.4vw, 36px);
+    padding: clamp(26px, 3vw, 48px);
   }
 }
