@@ -552,3 +552,12 @@ main .proper-name {
     order: 0;
   }
 }
+
+
+/* Innlandet region cards: let the text panel grow naturally instead of scrolling internally. */
+.region-area-section.region-innlandet > .area-profile-card > section {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  overflow-y: visible !important;
+}
