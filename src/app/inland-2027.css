@@ -462,23 +462,21 @@
 }
 
 
-/* Desktop inland place cards: match the 380px / 50-50 layout used on /omrader.
-   Mobile stacking and image heights remain controlled by the existing breakpoints. */
+/* Desktop inland place cards: retain the split image/copy layout while allowing
+   each card to grow naturally to fit its full content without internal scrolling. */
 @media (min-width: 901px) {
   .inland-place,
   .inland-place:nth-child(even) {
     box-sizing: border-box;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    height: 380px;
-    min-height: 380px;
-    max-height: 380px;
+    height: auto;
+    max-height: none;
   }
 
   .inland-place-image {
     box-sizing: border-box;
     min-width: 0;
     min-height: 0;
-    height: 100%;
     align-self: stretch;
   }
 
@@ -499,7 +497,7 @@
     box-sizing: border-box;
     min-width: 0;
     min-height: 0;
-    overflow: auto;
+    overflow: visible;
     padding: clamp(24px, 2.4vw, 36px);
   }
 }
