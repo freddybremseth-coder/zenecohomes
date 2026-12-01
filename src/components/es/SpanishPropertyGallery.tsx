@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Images, X } from "lucide-react";
-import { ResilientImage, ResilientNativeImage } from "@/components/ResilientImage";
+import { ResilientImage } from "@/components/ResilientImage";
 
 export function SpanishPropertyGallery({ images, title }: { images: string[]; title: string }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -88,10 +88,15 @@ export function SpanishPropertyGallery({ images, title }: { images: string[]; ti
               <ChevronLeft />
             </button>
           )}
-          <ResilientNativeImage
+          <ResilientImage
             className="lightbox-img"
             src={images[open]}
             alt={`${title} – imagen ${open + 1}`}
+            width={1920}
+            height={1080}
+            quality={75}
+            sizes="92vw"
+            style={{ objectFit: "contain", width: "auto", height: "auto" }}
             onClick={(event) => event.stopPropagation()}
           />
           {images.length > 1 && (

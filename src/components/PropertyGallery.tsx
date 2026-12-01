@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Images, X } from "lucide-react";
-import { ResilientImage, ResilientNativeImage } from "@/components/ResilientImage";
+import { ResilientImage } from "@/components/ResilientImage";
 
 /** Premium filmstrip + full-screen lightbox for property imagery. */
 export function PropertyGallery({ images, title, locale = "no" }: { images: string[]; title: string; locale?: "no" | "en" | "de" }) {
@@ -95,10 +95,15 @@ export function PropertyGallery({ images, title, locale = "no" }: { images: stri
               <ChevronLeft />
             </button>
           )}
-          <ResilientNativeImage
+          <ResilientImage
             className="lightbox-img"
             src={images[open]}
             alt={`${title} – ${words.image} ${open + 1}`}
+            width={1920}
+            height={1080}
+            quality={75}
+            sizes="92vw"
+            style={{ objectFit: "contain", width: "auto", height: "auto" }}
             onClick={(e) => e.stopPropagation()}
           />
           {images.length > 1 && (
