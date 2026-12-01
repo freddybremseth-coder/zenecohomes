@@ -268,7 +268,7 @@
 .inland-place-image {
   position: relative;
   width: 100%;
-  aspect-ratio: 1.7 / 1;
+  aspect-ratio: 4 / 3;
   min-height: 0;
   overflow: hidden;
   border-radius: var(--radius-2027);
@@ -401,7 +401,8 @@
 
   .inland-place-image {
     width: 100%;
-    aspect-ratio: 1.7 / 1;
+    aspect-ratio: 4 / 3;
+    min-height: 260px;
   }
 
   .inland-place-copy {
