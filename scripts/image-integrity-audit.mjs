@@ -46,7 +46,8 @@ assert.ok(cards.includes("<ResilientImage"), "Property images lack error fallbac
 assert.ok(article.includes("<ResilientNativeImage"), "Article cover lacks error fallback");
 for (const [language, gallerySource] of [["no", gallery], ["es", galleryEs]]) {
   assert.ok(gallerySource.includes("<ResilientImage"), language + " gallery thumbnails require fallbacks");
-  assert.ok(gallerySource.includes("<ResilientNativeImage"), language + " fullscreen viewer requires a fallback");
+  assert.ok(gallerySource.includes("<ResilientImage"), language + " gallery thumbnails and fullscreen viewer require optimized images with fallbacks");
+  assert.ok(!gallerySource.includes("<ResilientNativeImage"), language + " property gallery must not bypass the Next.js image optimizer");
   assert.ok(!gallerySource.includes("backgroundImage: `url(${image})`"), language + " gallery CSS backgrounds hide errors");
 }
 assert.ok(name.includes('white-space') || css.includes("white-space: nowrap;"), "Proper name typography guard missing");
