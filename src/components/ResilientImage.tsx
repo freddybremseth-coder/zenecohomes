@@ -42,6 +42,7 @@ export function ResilientImage({
     <Image
       {...props}
       src={current}
+      quality={50}
       alt={alt}
       className={className}
       style={style}
@@ -59,13 +60,14 @@ export function ResilientNativeImage({
   src,
   alt,
   className,
-  fallbackSrc = "/assets/areas.jpg",
+  fallbackSrc = "/_next/image?url=%2Fassets%2Fareas.jpg&w=640&q=50",
   ...props
 }: ImgHTMLAttributes<HTMLImageElement> & { fallbackSrc?: string }) {
-  const [current, setCurrent] = useState(src || fallbackSrc);
+  const optimizedSrc = src === "/assets/areas.jpg" ? "/_next/image?url=%2Fassets%2Fareas.jpg&w=1080&q=50" : src;
+  const [current, setCurrent] = useState(optimizedSrc || fallbackSrc);
   const [unavailable, setUnavailable] = useState(false);
   useEffect(() => {
-    setCurrent(src || fallbackSrc);
+    setCurrent((src === "/assets/areas.jpg" ? "/_next/image?url=%2Fassets%2Fareas.jpg&w=1080&q=50" : src) || fallbackSrc);
     setUnavailable(false);
   }, [src, fallbackSrc]);
 

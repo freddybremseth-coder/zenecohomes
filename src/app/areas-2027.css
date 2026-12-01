@@ -14,7 +14,7 @@
 .areas-2027-hero-image {
   position: absolute;
   inset: 0;
-  background: url('/assets/areas.jpg') center 46% / cover no-repeat;
+  background: url('/_next/image?url=%2Fassets%2Fareas.jpg&w=1080&q=50') center 46% / cover no-repeat;
   transform: scale(1.01);
 }
 

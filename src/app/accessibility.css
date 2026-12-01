@@ -4,7 +4,7 @@
   }
 
   .hero {
-    background: #16222b url("/assets/areas.jpg") center / cover no-repeat;
+    background: #16222b url("/_next/image?url=%2Fassets%2Fareas.jpg&w=1080&q=50") center / cover no-repeat;
   }
 
   .hero-video {

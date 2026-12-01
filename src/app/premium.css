@@ -163,7 +163,7 @@
   border-radius: var(--ze-radius-lg);
   background-image:
     linear-gradient(180deg, rgba(23, 32, 39, 0.02), rgba(23, 32, 39, 0.12)),
-    url("/assets/areas.jpg");
+    url("/_next/image?url=%2Fassets%2Fareas.jpg&w=1080&q=50");
   background-position: center;
   background-size: cover;
   transition: transform 0.8s var(--ze-ease);
