@@ -242,24 +242,23 @@
 }
 
 .inland-places {
-  width: min(1380px, calc(100% - 48px));
+  width: min(1220px, calc(100% - 48px));
   margin: 0 auto;
   padding: 20px 0 clamp(90px, 10vw, 150px);
 }
 
+/* Editorial place rows: open layout, compact rounded image, alternating sides. */
 .inland-place {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
-  min-height: 470px;
-  margin-bottom: clamp(58px, 8vw, 118px);
-  background: var(--ze-white);
-  border: 1px solid var(--ze-line);
-  box-shadow: var(--ze-shadow-soft);
-  overflow: hidden;
-}
-
-.inland-place:nth-child(even) {
-  grid-template-columns: minmax(320px, .92fr) minmax(0, 1.08fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(28px, 5vw, 64px);
+  margin-bottom: clamp(54px, 7vw, 96px);
+  min-height: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
 }
 
 .inland-place:nth-child(even) .inland-place-image {
@@ -268,9 +267,13 @@
 
 .inland-place-image {
   position: relative;
-  min-height: 100%;
+  width: 100%;
+  aspect-ratio: 1.7 / 1;
+  min-height: 0;
   overflow: hidden;
-  background: #e6e8e2;
+  border-radius: var(--radius-2027);
+  background: transparent;
+  align-self: start;
 }
 
 .inland-place-image > picture {
@@ -290,15 +293,16 @@
 .inland-place-copy {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: clamp(38px, 5vw, 78px);
+  justify-content: flex-start;
+  min-width: 0;
+  padding: 0;
 }
 
 .inland-place-meta {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-bottom: 18px;
+  margin-bottom: 8px;
   color: var(--ze-sage-text, #657160);
   font-size: .72rem;
   font-weight: 750;
@@ -312,25 +316,25 @@
 
 .inland-place h3 {
   max-width: none;
-  margin: 0 0 18px;
+  margin: 0 0 10px;
   font-family: var(--display);
-  font-size: clamp(2.05rem, 2.7vw, 3.2rem);
+  font-size: clamp(2rem, 2.7vw, 2.7rem);
   font-weight: 500;
   letter-spacing: -.035em;
-  line-height: .96;
+  line-height: .98;
 }
 
 .inland-place p {
   max-width: 58ch;
-  margin: 0;
+  margin: 0 0 12px;
   color: var(--muted);
-  font-size: 1.05rem;
-  line-height: 1.8;
+  font-size: .96rem;
+  line-height: 1.72;
 }
 
 .inland-place .area-property-link {
   width: fit-content;
-  margin-top: 34px;
+  margin-top: 14px;
   color: var(--ze-sea);
 }
 
@@ -385,10 +389,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .inland-place,
-  .inland-place:nth-child(even) {
+  .inland-place {
     grid-template-columns: 1fr;
-    min-height: 0;
+    row-gap: 22px;
+    margin-bottom: 56px;
   }
 
   .inland-place:nth-child(even) .inland-place-image {
@@ -396,7 +400,12 @@
   }
 
   .inland-place-image {
-    min-height: 420px;
+    width: 100%;
+    aspect-ratio: 1.7 / 1;
+  }
+
+  .inland-place-copy {
+    padding: 0;
   }
 }
 
@@ -462,46 +471,3 @@
   }
 }
 
-
-/* Desktop inland place cards: retain the split image/copy layout while allowing
-   each card to grow naturally to fit its full content without internal scrolling. */
-@media (min-width: 901px) {
-  .inland-place {
-    box-sizing: border-box;
-    grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
-    height: auto;
-    max-height: none;
-  }
-
-  .inland-place:nth-child(even) {
-    grid-template-columns: minmax(320px, .92fr) minmax(0, 1.08fr);
-  }
-
-  .inland-place-image {
-    box-sizing: border-box;
-    min-width: 0;
-    min-height: 0;
-    align-self: stretch;
-  }
-
-  .inland-place-image > picture {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  .inland-place-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-  }
-
-  .inland-place-copy {
-    box-sizing: border-box;
-    min-width: 0;
-    min-height: 0;
-    overflow: visible;
-    padding: clamp(26px, 3vw, 48px);
-  }
-}
