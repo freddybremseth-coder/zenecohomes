@@ -17,12 +17,11 @@ export function ResilientImage({
   onError,
   ...props
 }: Omit<ImageProps, "src"> & { src: string; fallbackSrc?: string }) {
-  const optimizedSrc = src === "/assets/areas.jpg" ? "/_next/image?url=%2Fassets%2Fareas.jpg&w=1080&q=50" : src;
-  const [current, setCurrent] = useState(optimizedSrc || fallbackSrc);
+  const [current, setCurrent] = useState(src || fallbackSrc);
   const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
-    setCurrent((src === "/assets/areas.jpg" ? "/_next/image?url=%2Fassets%2Fareas.jpg&w=1080&q=50" : src) || fallbackSrc);
+    setCurrent(src || fallbackSrc);
     setUnavailable(false);
   }, [src, fallbackSrc]);
 
