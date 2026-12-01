@@ -11,7 +11,7 @@
   overflow: hidden;
   background:
     linear-gradient(90deg, rgba(9, 42, 44, 0.92) 0%, rgba(9, 42, 44, 0.72) 46%, rgba(9, 42, 44, 0.24) 100%),
-    url("/assets/areas.jpg") center / cover no-repeat;
+    url("/_next/image?url=%2Fassets%2Fareas.jpg%26w=1080%26q=50") center / cover no-repeat;
 }
 
 .corporate-hero-shade {
