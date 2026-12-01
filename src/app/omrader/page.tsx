@@ -104,7 +104,7 @@ export default async function AreasPage() {
     "costa-blanca-nord": "Alicante",
     "costa-blanca-sor": "Guardamar del Segura",
     "costa-calida": "Los Alcázares",
-    innlandet: "Biar",
+    innlandet: "Villena",
   };
   const regionImages = Object.fromEntries(
     regions.map((region) => [region.key, getEditorialAreaImage(representativeTowns[region.key])]),
@@ -164,12 +164,11 @@ export default async function AreasPage() {
             </div>
             <div className="region-overview-copy">
               <h2>{region.title}</h2>
-              <small style={{ display: "block", color: "#64748b" }}>Fotografiet viser {representativeTowns[region.key]} – et sted i {region.title}.</small>
               <AreaPhotoCredit areaName={representativeTowns[region.key]} />
               <p>{region.text}</p>
               <div className="region-overview-actions">
                 <Link className="contact-button" href={region.href}>
-                  Utforsk {region.title} <ArrowRight size={17} />
+                  Utforsk {region.title}
                 </Link>
                 <Link className="text-button" href={region.propertyHref}>
                   Se boliger i {region.title}
