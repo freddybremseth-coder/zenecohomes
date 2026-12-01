@@ -126,6 +126,7 @@ function GuideCard({ item }: { item: GuideItem }) {
         alt={item.imageAlt}
         width={1200}
         height={760}
+        quality={50}
       />
       <div className="magazine-body">
         <p className="magazine-meta">
