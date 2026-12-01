@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
     root: import.meta.dirname,
   },
   images: {
-    qualities: [70, 75],
+    qualities: [50, 70, 75],
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "realtyflow.chatgenius.pro" },
