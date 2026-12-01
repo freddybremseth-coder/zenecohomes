@@ -470,7 +470,7 @@ select {
   color: white;
   background:
     linear-gradient(160deg, rgba(22, 34, 43, 0.15), rgba(22, 34, 43, 0.88)),
-    url("/_next/image?url=%2Fassets%2Fareas.jpg%26w=1080%26q=50") center/cover;
+    url("/_next/image?url=%2Fassets%2Fareas.jpg&w=1080&q=50") center/cover;
 }
 
 .magazine-cover::before,
@@ -641,7 +641,7 @@ select {
   padding: 90px max(24px, calc((100vw - 1220px) / 2));
   background:
     linear-gradient(180deg, rgba(22, 34, 43, 0.97), rgba(22, 34, 43, 0.9)),
-    url("/_next/image?url=%2Fassets%2Fareas.jpg%26w=1080%26q=50") center/cover;
+    url("/_next/image?url=%2Fassets%2Fareas.jpg&w=1080&q=50") center/cover;
   color: white;
 }
 
@@ -985,7 +985,7 @@ select {
 .image-hero {
   background:
     linear-gradient(90deg, rgba(22, 34, 43, 0.9), rgba(22, 34, 43, 0.45)),
-    url("/_next/image?url=%2Fassets%2Fareas.jpg%26w=1080%26q=50") center/cover;
+    url("/_next/image?url=%2Fassets%2Fareas.jpg&w=1080&q=50") center/cover;
 }
 
 .page-search {
