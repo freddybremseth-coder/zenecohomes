@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import { ArrowRight, Building2, Home, Leaf, MapPin, ShieldCheck, Sparkles } from "lucide-react";
@@ -12,6 +13,7 @@ import { getProperties } from "@/lib/realtyflow";
 import { seoLandingPagesES } from "@/lib/seoLandingPages.es";
 
 const BASE = "https://www.zenecohomes.com";
+const heroPoster = getImageProps({ src: "/assets/areas.jpg", alt: "", width: 1080, height: 720, quality: 50 }).props.src;
 
 export const metadata: Metadata = {
   title: "Obra nueva y vivienda moderna en España | Costa Blanca",
@@ -49,7 +51,7 @@ export default async function SpanishHome() {
       <SiteHeader locale="es" languageLinks={homeLanguageLinks("es")} />
 
       <section id="top" className="hero">
-        <video className="hero-video" autoPlay muted loop playsInline poster="/assets/areas.jpg">
+        <video className="hero-video" autoPlay muted loop playsInline poster={heroPoster}>
           <source src="/assets/hero-video.mp4" type="video/mp4" />
         </video>
         <div className="hero-overlay" />
