@@ -909,3 +909,96 @@
   text-transform: none;
   letter-spacing: 0;
 }
+
+
+/* Corporate board calculator: clear steps, compact result cards and accessible contrast. */
+.corporate-calculator-group {
+  margin: 0 0 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255,255,255,.18);
+}
+.corporate-calculator-group:first-child {
+  padding-top: 4px;
+}
+.corporate-calculator-group summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+.corporate-calculator-group summary::-webkit-details-marker { display: none; }
+.corporate-calculator-group summary::after {
+  content: "+";
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 50%;
+  color: #f0d6a5;
+  font-size: 1.1rem;
+}
+.corporate-calculator-group[open] summary::after { content: "−"; }
+.corporate-calculator-group .corporate-calculator-inputs { margin-top: 18px; }
+.corporate-calculator-group-note {
+  display: block;
+  margin-top: 14px;
+  color: rgba(255,255,255,.82);
+  font-size: .8rem;
+  line-height: 1.5;
+}
+.corporate-calculator-results article small {
+  color: rgba(255,255,255,.82);
+}
+.corporate-form-results-summary {
+  margin: 22px 0;
+  padding: 18px;
+  border-radius: 18px;
+  background: #0c4043;
+  color: #fff;
+}
+.corporate-form-results-summary-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.corporate-form-results-summary-heading strong { color: #fff; }
+.corporate-form-results-summary-heading button {
+  padding: 8px 12px;
+  border: 1px solid rgba(240,214,165,.65);
+  border-radius: 999px;
+  background: transparent;
+  color: #f0d6a5;
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+.corporate-form-results-summary .corporate-calculator-results {
+  margin-top: 0;
+}
+.corporate-calculator-results article { min-width: 0; }
+.corporate-calculator-results article strong {
+  overflow-wrap: anywhere;
+  font-size: clamp(1.05rem, 3.8vw, 1.5rem);
+}
+.corporate-calculator-results .corporate-result-primary { grid-column: 1 / -1; }
+@media (max-width: 620px) {
+  .corporate-calculator-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .corporate-calculator-results article { padding: 14px; }
+  .corporate-calculator-results span { min-height: 0; }
+  .corporate-form-results-summary { padding: 14px; }
+}
+@media (max-width: 350px) {
+  .corporate-calculator-results { grid-template-columns: 1fr; }
+  .corporate-calculator-results .corporate-result-primary { grid-column: auto; }
+  .corporate-form-results-summary-heading { align-items: flex-start; flex-direction: column; }
+}
