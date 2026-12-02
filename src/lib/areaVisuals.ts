@@ -204,6 +204,7 @@ export function getEditorialAreaAltText(areaName: string): string {
 
 /** Photo selection is exact: neither substring matching nor a nearby town counts. */
 const LOCAL_AREA_IMAGE_KEYS: Record<string, string> = {
+  alicante: "alicante",
   "alfas del pi": "lalfàs-del-pi",
   "l'alfas del pi": "lalfàs-del-pi",
   "l alfas del pi": "lalfàs-del-pi",
