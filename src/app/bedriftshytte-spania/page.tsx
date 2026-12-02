@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { PropertyCard } from "@/components/PropertyCard";
@@ -70,7 +71,17 @@ export default async function CorporateHomesPage() {
   return (
     <main className="corporate-page">
       <SiteHeader locale="no" />
-      <section className="image-hero corporate-hero">
+      <section className="image-hero corporate-hero" id="main-content" tabIndex={-1}>
+        <Image
+          className="corporate-hero-image"
+          src="/assets/areas.jpg"
+          alt=""
+          fill
+          priority
+          fetchPriority="high"
+          sizes="100vw"
+          quality={75}
+        />
         <div className="corporate-hero-shade" />
         <div className="corporate-hero-inner">
           <h1>Bedriftshytte i Spania for norske virksomheter</h1>
