@@ -1,4 +1,4 @@
-import { ResilientNativeImage } from "@/components/ResilientImage";
+import { ResilientImage, ResilientNativeImage } from "@/components/ResilientImage";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CalendarDays, Clock } from "lucide-react";
 import type { Article, ArticleTable } from "@/lib/content";
@@ -1000,7 +1000,7 @@ export function ArticleView({ article }: { article: Article }) {
       </section>
 
       <section className={`section article-shell${article.slug.startsWith("utleie-spania-10-prosent-iva") ? " rental-tax-article" : ""}`}>
-        <ResilientNativeImage className="article-cover-image" src={article.image} alt={article.imageAlt} />
+        {article.slug === "slik-presenterer-du-bedriftshytte-for-styret" ? (\n          <ResilientImage className="article-cover-image" src={article.image} alt={article.imageAlt} width={1305} height={816} sizes="(max-width: 768px) calc(100vw - 32px), 1200px" priority />\n        ) : (\n          <ResilientNativeImage className="article-cover-image" src={article.image} alt={article.imageAlt} />\n        )}
 
         <div className="article-layout">
           <article className={`article-main${article.slug === "finansiere-bolig-i-spania" ? " finance-guide-article" : ""}${article.slug === "hvorfor-jeg-radet-nordmenn-til-a-kjope-bolig-i-spania-i-2023" ? " article-2023-link-style" : ""}`}>
