@@ -3358,3 +3358,9 @@
 .magazine-topic-cta { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; color: var(--ze-accent-text, #24504d); font-size: .88rem; font-weight: 700; }
 .magazine-topic-link:hover h3, .magazine-topic-link:hover .magazine-topic-cta { text-decoration: underline; text-underline-offset: 4px; }
 .magazine-topic-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+
+/* Områdeoversikt: bruk standard travertine/gull på mørk flate for lesbar kontrast. */
+.areas-hub-v2 .area-decision > div:last-child > .eyebrow {
+  color: var(--ze-travertine);
+}
