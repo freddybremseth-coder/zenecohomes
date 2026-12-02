@@ -52,6 +52,7 @@ export function AreaExplorerMap({
       }).addTo(map);
 
       const bounds = L.latLngBounds([]);
+      const markers: { marker: any; label: string }[] = [];
       locations.forEach((location) => {
         const markerIcon = L.divIcon({
           className: "zeneco-map-marker-wrap",
@@ -59,8 +60,13 @@ export function AreaExplorerMap({
           iconSize: [30, 38],
           iconAnchor: [15, 34],
         });
-        const marker = L.marker([location.lat, location.lng], { icon: markerIcon }).addTo(map);
-        marker.getElement()?.setAttribute("aria-label", `Vis ${location.name} på kartet`);
+        const accessibleLabel = `Vis ${location.name} på kartet`;
+        const marker = L.marker([location.lat, location.lng], {
+          icon: markerIcon,
+          title: accessibleLabel,
+          alt: accessibleLabel,
+        }).addTo(map);
+        markers.push({ marker, label: accessibleLabel });
         marker.bindTooltip(location.name, { direction: "top", offset: [0, -28] });
         marker.on("click", () => setSelectedId(location.id));
         bounds.extend([location.lat, location.lng]);
@@ -68,6 +74,12 @@ export function AreaExplorerMap({
 
       if (locations.length === 1) map.setView([locations[0].lat, locations[0].lng], 11);
       else map.fitBounds(bounds, { padding: [42, 42], maxZoom: 10 });
+
+      map.whenReady(() => {
+        markers.forEach(({ marker, label }) => {
+          marker.getElement()?.setAttribute("aria-label", label);
+        });
+      });
     });
 
     return () => {
