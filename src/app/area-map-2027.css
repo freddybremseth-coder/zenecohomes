@@ -229,3 +229,11 @@
     transition: none !important;
   }
 }
+
+/* Area guide map controls: meet the minimum comfortable touch target size. */
+.area-guide-map .leaflet-control-zoom a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  font-size: 24px;
+}
