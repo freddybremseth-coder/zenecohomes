@@ -60,6 +60,7 @@ export function AreaExplorerMap({
           iconAnchor: [15, 34],
         });
         const marker = L.marker([location.lat, location.lng], { icon: markerIcon }).addTo(map);
+        marker.getElement()?.setAttribute("aria-label", `Vis ${location.name} på kartet`);
         marker.bindTooltip(location.name, { direction: "top", offset: [0, -28] });
         marker.on("click", () => setSelectedId(location.id));
         bounds.extend([location.lat, location.lng]);
