@@ -138,7 +138,7 @@ export default async function AreasPage() {
   };
 
   return (
-    <main className="areas-page areas-hub-v2">
+    <main id="main-content" className="areas-page areas-hub-v2">
       <SiteHeader languageLinks={homeLanguageLinks("no")} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
@@ -152,13 +152,14 @@ export default async function AreasPage() {
       </section>
 
       <section className="section region-overview-list">
-        {regions.map((region) => (
+        {regions.map((region, index) => (
           <article className="region-overview-card" key={region.key}>
             <div className="region-overview-image">
               <AreaResponsiveImage
                 desktopSrc={regionImages[region.key] || ""}
                 mobileSrc={getEditorialAreaMobileImage(representativeTowns[region.key])}
                 alt={getEditorialAreaAltText(representativeTowns[region.key])}
+                priority={index === 0}
                 style={{ objectFit: "cover" }}
               />
             </div>
