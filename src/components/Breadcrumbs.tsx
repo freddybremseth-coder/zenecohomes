@@ -102,8 +102,27 @@ export function Breadcrumbs({ locale = "no", currentLabel }: { locale?: SiteLoca
   const localePrefix = locale === "no" ? "" : `/${locale}`;
 
   const isCorporateSection = segments[0] === "bedriftshytte-spania";
+  const isAreaSection = segments[0] === "omrader" && segments.length >= 2;
+  const areaLabels: Record<string, string> = {
+    "costa-blanca-nord": "Costa Blanca Nord",
+    "costa-blanca-sor": "Costa Blanca Sør",
+    "costa-calida": "Costa Cálida",
+    "costa-de-almeria": "Costa de Almería",
+    innlandet: "Innlandet",
+  };
 
-  const items = isCorporateSection
+  const items = isAreaSection
+    ? [
+        { label: homeLabel[locale], href: localePrefix || "/" },
+        { label: labels[locale].omrader || "Områder", href: `${localePrefix}/omrader` },
+        ...segments.slice(1).map((segment, index, areaSegments) => ({
+          label: index === 0
+            ? areaLabels[segment] || humanize(segment, locale, index + 1, segments)
+            : humanize(segment, locale, index + 1, segments),
+          href: `${localePrefix}/omrader/${areaSegments.slice(0, index + 1).join("/")}`,
+        })),
+      ]
+    : isCorporateSection
     ? [
         { label: homeLabel[locale], href: localePrefix || "/" },
         { label: "Bedriftshytte i Spania", href: `${localePrefix}/bedriftshytte-spania` },
