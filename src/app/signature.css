@@ -3393,3 +3393,31 @@
   position: relative;
   z-index: 2;
 }
+
+/* Area guide hero: expose the LCP image in HTML and preserve the existing
+   crop, dark overlay, and content stacking without changing other hero pages. */
+.area-guide-hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--dark);
+}
+
+.area-guide-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(22, 34, 43, 0.9), rgba(22, 34, 43, 0.45));
+  pointer-events: none;
+}
+
+.area-guide-hero-image {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+.area-guide-hero .cornerstone-hero-layout {
+  position: relative;
+  z-index: 2;
+}
