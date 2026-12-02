@@ -56,10 +56,10 @@ function Airport({title,rows}:{title:string;rows:string[][]}) {
  return <section className="my-7"><h4 className="font-semibold text-xl mb-3">{title}</h4><StandardTable headers={["Område","Omtrentlig kjøretid"]} rows={rows}/></section>;
 }
 export function SpainAreaGuide(){
- return <section className="section cornerstone-section"><article className="article-main prose max-w-none area-guide-article">
+ return <section id="main-content" tabIndex={-1} className="section cornerstone-section"><article className="article-main prose max-w-none area-guide-article">
  <p>Hvor i Spania du bør kjøpe eiendom avhenger av både prisnivå, klima og hvordan du ønsker å bruke boligen i hverdagen. Jeg har sett mange boligkjøpere starte med en klar idé om hvor de skal bo, for så å endre mening over tid når de besøker områdene.</p>
  <p>I denne guiden ser vi ikke bare nærmere på de ulike stedene i Spania, men vi skal også prøve å finne ut hvilke områder som passer best til det livet du ser for deg. Når du har funnet områder som kan passe dine ønsker, er neste steg å se nærmere på selve boligkjøpet. I vår guide til <Link href="/guide/kjope-bolig-i-spania" className="underline">kjøpe bolig i Spania</Link> får du oversikt over prosessen fra de første vurderingene til overtakelse.</p>
- <h3 className="area-preference-heading">Hvilket område passer best for deg?</h3><PreferenceTable rows={preferences}/><p><Link href="/omrader" className="underline">Se områdene ZenEcoHomes jobber i →</Link></p>
+ <h2 className="area-preference-heading">Hvilket område passer best for deg?</h2><PreferenceTable rows={preferences}/><p><Link href="/omrader" className="underline">Se områdene ZenEcoHomes jobber i →</Link></p>
  <h2 id="oversikt">Oversikt over de ulike områdene i Spania</h2>
  <p>Spania består av 17 autonome regioner, og det er store geografiske forskjeller mellom Middelhavskysten, Atlanterhavskysten, innlandet og øygruppene. For boligkjøpere merkes dette blant annet på klima, boligpriser, reisevei og hvor turistpreget et område egentlig er.</p>
  <p>Mange nordmenn ser først mot kjente kystområder som Costa Blanca, Costa del Sol og Costa Cálida, men det finnes også mange spennende områder lenger nord, i innlandet og utenfor fastlandet.</p><SpainRegionsMap/>

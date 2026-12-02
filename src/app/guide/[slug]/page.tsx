@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { SpainAreaGuide } from "@/components/SpainAreaGuide";
 import { notFound } from "next/navigation";
 
@@ -38,7 +39,8 @@ export default async function GuideArticlePage({ params }: PageProps) {
       <SiteHeader languageLinks={homeLanguageLinks("no")} />
       {slug === "omradeguide-eiendomskjop-i-spania" ? (
         <div className="cornerstone-guide">
-          <section className="page-hero compact-hero image-hero cornerstone-hero">
+          <section className="page-hero compact-hero image-hero cornerstone-hero area-guide-hero">
+            <Image className="area-guide-hero-image" src="/assets/areas.jpg" alt="" fill priority quality={50} sizes="100vw" aria-hidden="true" />
             <div className="cornerstone-hero-layout">
               <div className="cornerstone-hero-copy">
                 <p className="eyebrow">Områdeguide · Oppdatert 15. september 2026</p>
