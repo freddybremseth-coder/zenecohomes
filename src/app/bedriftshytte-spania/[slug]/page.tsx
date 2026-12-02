@@ -28,7 +28,7 @@ export default async function CorporateArticlePage({ params }: PageProps) {
   if (!article || articleSilo(article) !== "corporate") notFound();
 
   return (
-    <main className="corporate-page">
+    <main id="main-content" tabIndex={-1} className="corporate-page">
       <SiteHeader locale="no" languageLinks={homeLanguageLinks("no")} breadcrumbCurrentLabel={article.title} />
       <ArticleView article={article} />
       <Footer />

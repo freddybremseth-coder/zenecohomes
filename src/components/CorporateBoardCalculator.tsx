@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { CorporateLeadForm } from "@/components/CorporateLeadForm";
+
+type CalculatorStep = "inputs" | "results" | "form";
 
 const eur = new Intl.NumberFormat("nb-NO", {
   style: "currency",
@@ -28,11 +30,21 @@ export function CorporateBoardCalculator() {
   const [nights, N] = useState(3);
   const [hotel, HT] = useState(150);
   const [sellingCosts, SC] = useState(3);
-  const [showForm, setShowForm] = useState(false);
+  const [step, setStep] = useState<CalculatorStep>("inputs");
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const previousStep = useRef<CalculatorStep>("inputs");
 
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("request") === "1") setShowForm(true);
+    if (new URLSearchParams(window.location.search).get("request") === "1") setStep("form");
   }, []);
+
+  useEffect(() => {
+    if (previousStep.current !== step) {
+      headingRef.current?.focus();
+      headingRef.current?.scrollIntoView({ block: "start", behavior: "auto" });
+      previousStep.current = step;
+    }
+  }, [step]);
 
   const calc = useMemo(() => {
     const total = price * (1 + purchasePct / 100);
@@ -126,78 +138,72 @@ export function CorporateBoardCalculator() {
       // The form can still be completed if session storage is unavailable.
     }
     window.dispatchEvent(new CustomEvent("zeneco:corporate-calculator", { detail }));
-    setShowForm(true);
+    setStep("form");
   }
+
+  const resultItems = [
+    { label: "Deres samlede investering", value: eur.format(calc.invested), detail: "Inkludert fordelte kjøpskostnader", primary: true },
+    { label: "Deres egenkapital / lånebeløp", value: eur.format(calc.down) + " / " + eur.format(calc.loan) },
+    { label: "Estimert månedlig lånebetaling", value: eur.format(calc.payment), detail: "Renter og avdrag etter annuitetsmodell" },
+    { label: "Årlig kontantutbetaling til drift og lån", value: eur.format(calc.cashflow) },
+    { label: "Kontantutbetaling per bruksuke", value: calc.perWeek == null ? "–" : eur.format(calc.perWeek) },
+    { label: "Alternativ hotellkostnad per år", value: eur.format(calc.hotelAlt), detail: "Kun de spesifiserte bedriftsoppholdene, ikke ferieuker for ansatte." },
+    { label: "Deres scenarioverdi ved salg", value: eur.format(calc.finalValue) },
+    { label: "Scenario: netto salg etter kostnader og restlån", value: eur.format(calc.proceeds) },
+  ];
+
+  const resultCards = (
+    <div className="corporate-calculator-results" aria-live="polite">
+      {resultItems.map((item) => (
+        <article key={item.label} className={item.primary ? "corporate-result-primary" : undefined}>
+          <span>{item.label}</span>
+          <strong>{item.value}</strong>
+          {item.detail && <small>{item.detail}</small>}
+        </article>
+      ))}
+    </div>
+  );
 
   return (
     <section className="article-section" id="styrekalkulator">
-      {showForm ? (
+      {step === "form" ? (
         <>
           <button
             type="button"
             className="corporate-calculator-toggle"
-            onClick={() => setShowForm(false)}
+            onClick={() => setStep("results")}
           >
-            <ArrowLeft size={17} /> Tilbake til kalkulatoren
+            <ArrowLeft size={17} /> Tilbake til resultatene
           </button>
           <p className="eyebrow">Neste steg</p>
-          <h2>Få en utvidet økonomisk oversikt på e-post</h2>
+          <h2 ref={headingRef} tabIndex={-1}>Få en utvidet økonomisk oversikt på e-post</h2>
           <p>
             Fyll ut kontaktinformasjonen, så sender vi dere et beslutningsnotat basert på
             forutsetningene og beregningene fra kalkulatoren.
           </p>
+          <div className="corporate-form-results-summary">
+            <div className="corporate-form-results-summary-heading">
+              <strong>Oppsummering av beregningen</strong>
+              <button type="button" onClick={() => setStep("inputs")}>Endre tallene</button>
+            </div>
+            {resultCards}
+          </div>
           <CorporateLeadForm />
         </>
-      ) : (
+      ) : step === "results" ? (
         <>
-          <p className="eyebrow">Beslutningsverktøy</p>
-          <h2>Utvidet kalkulator for styret</h2>
-          <p>Test finansiering, delt eierskap, drift, bruk, hotellalternativ og mulig verdiutvikling. Alle tall er justerbare og veiledende.</p>
+          <button
+            type="button"
+            className="corporate-calculator-toggle"
+            onClick={() => setStep("inputs")}
+          >
+            <ArrowLeft size={17} /> Tilbake til tallene
+          </button>
+          <p className="eyebrow">Beslutningsverktøy · Resultat</p>
+          <h2 ref={headingRef} tabIndex={-1}>Deres beregnede scenario</h2>
+          <p>Resultatene bygger på tallene dere har lagt inn. Gå tilbake for å justere forutsetningene – beregningen oppdateres automatisk.</p>
           <div className="corporate-calculator">
-            <h3>Investering og eierskap</h3>
-            <div className="corporate-calculator-inputs">
-              {field("Kjøpesum (€)", price, P)}
-              {field("Kjøpskostnader (%)", purchasePct, PC, 30, 0.5)}
-              {field("Antall eiervirksomheter", owners, (value) => {
-                O(Math.max(1, Math.round(value)));
-                if (value <= 1) S(100);
-                else S(Math.min(share, 100));
-              }, 20)}
-              {owners > 1 && field("Deres eierandel (%)", share, S, 100, 1)}
-            </div>
-            <small>Eierandelen brukes på investering, driftskostnader og salgsverdi. Antall medeiere bestemmer ikke automatisk eierandelen.</small>
-
-            <h3>Finansiering og drift</h3>
-            <div className="corporate-calculator-inputs">
-              {field("Egenkapital (%)", equity, E, 100)}
-              {field("Lånerente (%)", interest, I, 25, 0.25)}
-              {field("Nedbetalingstid (år)", years, (value) => Y(Math.max(1, value)), 40)}
-              {field("Eiertid (år)", holding, (value) => H(Math.max(1, value)), 30)}
-              {field("Årlig drift for hele boligen (€)", operations, D)}
-              {field("Deres disponible bruksuker", weeks, W, 52)}
-            </div>
-
-            <h3>Alternativ overnatting og salgsscenario</h3>
-            <div className="corporate-calculator-inputs">
-              {field("Bedriftsopphold per år", trips, T)}
-              {field("Personer per bedriftsopphold", people, PE)}
-              {field("Netter per opphold", nights, N)}
-              {field("Hotellpris per person/natt (€)", hotel, HT)}
-              {field("Årlig verdiendring (%)", appreciation, A, 15, 0.5)}
-              {field("Salgskostnader (%)", sellingCosts, SC, 20, 0.5)}
-            </div>
-
-            <div className="corporate-calculator-results" aria-live="polite">
-              <article><span>Deres samlede investering</span><strong>{eur.format(calc.invested)}</strong><small>Inkludert fordelte kjøpskostnader</small></article>
-              <article><span>Deres egenkapital / lånebeløp</span><strong>{eur.format(calc.down)} / {eur.format(calc.loan)}</strong></article>
-              <article><span>Estimert månedlig lånebetaling</span><strong>{eur.format(calc.payment)}</strong><small>Renter og avdrag etter annuitetsmodell</small></article>
-              <article><span>Årlig kontantutbetaling til drift og lån</span><strong>{eur.format(calc.cashflow)}</strong></article>
-              <article><span>Kontantutbetaling per bruksuke</span><strong>{calc.perWeek == null ? "–" : eur.format(calc.perWeek)}</strong></article>
-              <article><span>Alternativ hotellkostnad per år</span><strong>{eur.format(calc.hotelAlt)}</strong><small>Kun de spesifiserte bedriftsoppholdene, ikke ferieuker for ansatte.</small></article>
-              <article><span>Deres scenarioverdi ved salg</span><strong>{eur.format(calc.finalValue)}</strong></article>
-              <article><span>Scenario: netto salg etter kostnader og restlån</span><strong>{eur.format(calc.proceeds)}</strong></article>
-            </div>
-
+            {resultCards}
             <p className="corporate-calculator-note">
               Kontantutbetalinger er ikke lik regnskapsmessige kostnader. Hotellalternativet er ikke en garantert
               besparelse. Verdiutvikling er scenario, ikke prognose. Skatt, valuta, inflasjon, ekstra vedlikehold
@@ -205,6 +211,56 @@ export function CorporateBoardCalculator() {
             </p>
             <button type="button" className="corporate-calculator-cta" onClick={report}>
               Få beslutningsnotat tilsendt <ArrowRight size={17} />
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <p className="eyebrow">Beslutningsverktøy</p>
+          <h2 ref={headingRef} tabIndex={-1}>Utvidet kalkulator for styret</h2>
+          <p>Test finansiering, delt eierskap, drift, bruk, hotellalternativ og mulig verdiutvikling. Alle tall er justerbare og veiledende.</p>
+          <div className="corporate-calculator">
+            <details className="corporate-calculator-group" open>
+              <summary>Investering og eierskap</summary>
+              <div className="corporate-calculator-inputs">
+                {field("Kjøpesum (€)", price, P)}
+                {field("Kjøpskostnader (%)", purchasePct, PC, 30, 0.5)}
+                {field("Antall eiervirksomheter", owners, (value) => {
+                  O(Math.max(1, Math.round(value)));
+                  if (value <= 1) S(100);
+                  else S(Math.min(share, 100));
+                }, 20)}
+                {owners > 1 && field("Deres eierandel (%)", share, S, 100, 1)}
+              </div>
+              <small className="corporate-calculator-group-note">Eierandelen brukes på investering, driftskostnader og salgsverdi. Antall medeiere bestemmer ikke automatisk eierandelen.</small>
+            </details>
+
+            <details className="corporate-calculator-group">
+              <summary>Finansiering og drift</summary>
+              <div className="corporate-calculator-inputs">
+                {field("Egenkapital (%)", equity, E, 100)}
+                {field("Lånerente (%)", interest, I, 25, 0.25)}
+                {field("Nedbetalingstid (år)", years, (value) => Y(Math.max(1, value)), 40)}
+                {field("Eiertid (år)", holding, (value) => H(Math.max(1, value)), 30)}
+                {field("Årlig drift for hele boligen (€)", operations, D)}
+                {field("Deres disponible bruksuker", weeks, W, 52)}
+              </div>
+            </details>
+
+            <details className="corporate-calculator-group">
+              <summary>Alternativ overnatting og salgsscenario</summary>
+              <div className="corporate-calculator-inputs">
+                {field("Bedriftsopphold per år", trips, T)}
+                {field("Personer per bedriftsopphold", people, PE)}
+                {field("Netter per opphold", nights, N)}
+                {field("Hotellpris per person/natt (€)", hotel, HT)}
+                {field("Årlig verdiendring (%)", appreciation, A, 15, 0.5)}
+                {field("Salgskostnader (%)", sellingCosts, SC, 20, 0.5)}
+              </div>
+            </details>
+
+            <button type="button" className="corporate-calculator-cta" onClick={() => setStep("results")}>
+              Se resultatene <ArrowRight size={17} />
             </button>
           </div>
         </>

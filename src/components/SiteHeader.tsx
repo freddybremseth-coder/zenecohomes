@@ -119,10 +119,10 @@ export function SiteHeader({
       <header ref={headerRef} className={headerClass}>
       <a className="skip-link" href="#main-content" onClick={(event) => {
         const main = headerRef.current?.parentElement;
-        const explicitTarget = main?.querySelector<HTMLElement>("#main-content");
-        const target = explicitTarget && explicitTarget !== main
-          ? explicitTarget
-          : main?.querySelector<HTMLElement>("section");
+        const explicitTarget = main?.id === "main-content"
+          ? main
+          : main?.querySelector<HTMLElement>("#main-content");
+        const target = explicitTarget ?? main?.querySelector<HTMLElement>("section");
         if (target) {
           event.preventDefault();
           target.tabIndex = -1;
