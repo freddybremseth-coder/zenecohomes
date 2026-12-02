@@ -9,15 +9,22 @@
   align-items: end;
   position: relative;
   overflow: hidden;
-  background:
-    linear-gradient(90deg, rgba(9, 42, 44, 0.92) 0%, rgba(9, 42, 44, 0.72) 46%, rgba(9, 42, 44, 0.24) 100%),
-    url("/_next/image?url=%2Fassets%2Fareas.jpg&w=1080&q=50") center / cover no-repeat;
+  background: #092a2c;
+}
+
+.corporate-hero-image {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center;
 }
 
 .corporate-hero-shade {
   position: absolute;
+  z-index: 1;
   inset: 0;
-  background: linear-gradient(180deg, rgba(6, 28, 30, 0.05), rgba(6, 28, 30, 0.45));
+  background:
+    linear-gradient(90deg, rgba(9, 42, 44, 0.92) 0%, rgba(9, 42, 44, 0.72) 46%, rgba(9, 42, 44, 0.24) 100%),
+    linear-gradient(180deg, rgba(6, 28, 30, 0.05), rgba(6, 28, 30, 0.45));
 }
 
 .corporate-hero-inner {
