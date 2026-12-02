@@ -167,29 +167,7 @@ export function CorporateBoardCalculator() {
   return (
     <section className="article-section" id="styrekalkulator">
       {step === "form" ? (
-        <>
-          <button
-            type="button"
-            className="corporate-calculator-toggle"
-            onClick={() => setStep("results")}
-          >
-            <ArrowLeft size={17} /> Tilbake til resultatene
-          </button>
-          <p className="eyebrow">Neste steg</p>
-          <h2 ref={headingRef} tabIndex={-1}>Få en utvidet økonomisk oversikt på e-post</h2>
-          <p>
-            Fyll ut kontaktinformasjonen, så sender vi dere et beslutningsnotat basert på
-            forutsetningene og beregningene fra kalkulatoren.
-          </p>
-          <div className="corporate-form-results-summary">
-            <div className="corporate-form-results-summary-heading">
-              <strong>Oppsummering av beregningen</strong>
-              <button type="button" onClick={() => setStep("inputs")}>Endre tallene</button>
-            </div>
-            {resultCards}
-          </div>
-          <CorporateLeadForm />
-        </>
+        <CorporateLeadForm />
       ) : step === "results" ? (
         <>
           <button
