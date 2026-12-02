@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Footer } from "@/components/Footer";
@@ -112,14 +113,24 @@ export default async function BuyInSpainGuidePage() {
   };
 
   return (
-    <main className="cornerstone-guide">
+    <main id="main-content" className="cornerstone-guide">
       <SiteHeader languageLinks={languageLinks} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <section className="page-hero compact-hero image-hero cornerstone-hero">
+      <section className="page-hero compact-hero image-hero cornerstone-hero buying-guide-hero">
+        <Image
+          className="buying-guide-hero-image"
+          src="/assets/areas.jpg"
+          alt=""
+          fill
+          priority
+          quality={50}
+          sizes="100vw"
+          aria-hidden="true"
+        />
         <div className="cornerstone-hero-layout">
           <div className="cornerstone-hero-copy">
             <p className="eyebrow">
