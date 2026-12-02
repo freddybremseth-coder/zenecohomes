@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Fraunces, Inter, Playfair_Display } from "next/font/google";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import { LazyZenecoChatbot } from "@/components/LazyZenecoChatbot";
 import { SearchDiscoveryTracker } from "@/components/SearchDiscoveryTracker";
@@ -33,6 +33,13 @@ import "./sitewide-contrast.css";
 const zenecoSans = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+const zenecoPlayfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-playfair",
   display: "swap",
 });
 
@@ -140,7 +147,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html lang="nb" className={`${zenecoSans.variable} ${zenecoDisplay.variable}`}>
+    <html lang="nb" className={`${zenecoSans.variable} ${zenecoDisplay.variable} ${zenecoPlayfair.variable}`}>
       <head>
         {/* Safe client-side language correction; shared root must remain static for cached property routes. */}
         <script dangerouslySetInnerHTML={{ __html: `var s=location.pathname.split('/')[1];document.documentElement.lang=s==='de'?'de':s==='en'?'en':s==='es'?'es':'nb';` }} />
