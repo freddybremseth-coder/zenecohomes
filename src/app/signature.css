@@ -3364,3 +3364,32 @@
 .areas-hub-v2 .area-decision > div:last-child > .eyebrow {
   color: var(--ze-travertine);
 }
+
+
+/* Buying guide LCP: preserve the existing hero image and overlay while exposing
+   the image in the HTML so the browser can discover and prioritize it early. */
+.buying-guide-hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--dark);
+}
+
+.buying-guide-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(22, 34, 43, 0.9), rgba(22, 34, 43, 0.45));
+  pointer-events: none;
+}
+
+.buying-guide-hero-image {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+.buying-guide-hero .cornerstone-hero-layout {
+  position: relative;
+  z-index: 2;
+}
