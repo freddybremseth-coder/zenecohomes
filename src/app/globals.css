@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap");
-
 :root {
   --dark: #16222b;
   --gold: #c5a059;
@@ -417,7 +415,7 @@ select {
 .property-body h3 {
   margin: 0 0 16px;
   color: var(--dark);
-  font-family: "Playfair Display", serif;
+  font-family: var(--font-playfair), serif;
   font-size: 1.35rem;
   line-height: 1.25;
 }
