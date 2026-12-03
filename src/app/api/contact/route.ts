@@ -3,6 +3,11 @@ import { getInlandTown } from "@/lib/inland";
 import { sendLead } from "@/lib/realtyflow";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
+const CONTACT_PURPOSES: Record<string, string> = {
+  buy: "Kjøpe bolig", sell: "Selge bolig", build: "Bygge bolig",
+  view: "Visning", advice: "Boligprat", partner: "Samarbeid", other: "Annet",
+};
+
 const CARE_ORIGIN = "https://care.zenecohomes.com";
 
 function careCorsHeaders(request: Request): HeadersInit {
@@ -293,6 +298,15 @@ export async function POST(request: Request) {
   try {
     const body = (await request.json()) as Record<string, unknown>;
 
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return contactJson(request, { accepted: false, error: "Ugyldig skjema" }, { status: 400 });
+    }
+    const generalContact = body.source === "zenecohomes-kontakt-oss";
+    const purpose = contactString(body, "contact_purpose");
+    if (generalContact && (!Object.prototype.hasOwnProperty.call(CONTACT_PURPOSES, purpose) || contactString(body, "message").length < 10)) {
+      return contactJson(request, { accepted: false, error: "Velg formål og beskriv henvendelsen." }, { status: 400 });
+    }
+
     const spamReason = contactSpamReason(body);
     if (spamReason) {
       console.warn("[contact] blocked suspected spam:", spamReason);
@@ -309,7 +323,7 @@ export async function POST(request: Request) {
     }
 
     const isBuyerMatch = body.source === "zenecohomes-buyer-match";
-    if (!body.email || (!body.name && !isBuyerMatch)) {
+    if (!email || (!contactString(body, "name") && !isBuyerMatch)) {
       return contactJson(request, { error: isBuyerMatch ? "E-post er påkrevd" : "Navn og e-post er påkrevd" }, { status: 400 });
     }
 
@@ -340,7 +354,7 @@ export async function POST(request: Request) {
       lifestyle: body.lifestyle ? String(body.lifestyle) : undefined,
       airport: body.airport ? String(body.airport) : undefined,
       rental: body.rental ? String(body.rental) : undefined,
-      message: body.message ? String(body.message) : undefined,
+      message: generalContact ? `Formål: ${CONTACT_PURPOSES[purpose]}\n\n${contactString(body, "message")}` : body.message ? String(body.message) : undefined,
       source: body.source ? String(body.source) : "zenecohomes-next",
       property_ref: body.property_ref ? String(body.property_ref) : undefined,
       property_title: body.property_title ? String(body.property_title) : undefined,
