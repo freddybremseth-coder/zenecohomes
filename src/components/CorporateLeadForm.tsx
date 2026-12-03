@@ -50,7 +50,7 @@ const euro = new Intl.NumberFormat("nb-NO", {
   maximumFractionDigits: 0,
 });
 
-export function CorporateLeadForm() {
+export function CorporateLeadForm({ onBack }: { onBack?: () => void }) {
   const [status, setStatus] = useState<Status>("idle");
   const [calculatorContext, setCalculatorContext] = useState<CalculatorContext | null>(null);
   const [userCount, setUserCount] = useState("");
@@ -299,6 +299,12 @@ export function CorporateLeadForm() {
         <Send size={18} />
         {status === "sending" ? "Sender …" : "Få beslutningsnotatet tilsendt"}
       </button>
+
+      {onBack && (
+        <button type="button" className="corporate-form-back" onClick={onBack}>
+          <FileText size={17} /> Tilbake
+        </button>
+      )}
 
       <p className="corporate-form-privacy">
         Opplysningene brukes til å lage et første beslutningsgrunnlag og følge opp henvendelsen. Ingen generell boligspam.
