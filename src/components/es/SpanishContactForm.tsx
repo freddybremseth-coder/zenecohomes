@@ -1,5 +1,7 @@
 "use client";
 
+import { submitProtectedContact } from "@/lib/contact-turnstile-client";
+
 import { FormEvent, useRef, useState } from "react";
 import { Send } from "lucide-react";
 import { trackConfirmedFormSubmission } from "@/lib/form-conversion";
@@ -26,7 +28,7 @@ export function SpanishContactForm({
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
     try {
-      const response = await fetch("/api/contact", {
+      const response = await submitProtectedContact("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
