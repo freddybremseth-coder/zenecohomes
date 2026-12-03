@@ -120,7 +120,7 @@ export default async function BuyInSpainGuidePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <section className="page-hero compact-hero image-hero cornerstone-hero buying-guide-hero">
+      <section className="page-hero compact-hero image-hero cornerstone-hero cornerstone-hero-single-column buying-guide-hero">
         <Image
           className="buying-guide-hero-image"
           src="/assets/areas.jpg"
