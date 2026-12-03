@@ -3,7 +3,7 @@
 import { trackConfirmedFormSubmission } from "@/lib/form-conversion";
 
 import { useEffect, useRef, useState } from "react";
-import { FileText, Send } from "lucide-react";
+import { ArrowLeft, FileText, Send } from "lucide-react";
 
 type Status = "idle" | "sending" | "sent" | "received" | "error";
 
@@ -302,7 +302,7 @@ export function CorporateLeadForm({ onBack }: { onBack?: () => void }) {
 
       {onBack && (
         <button type="button" className="corporate-form-back" onClick={onBack}>
-          <FileText size={17} /> Tilbake
+          <ArrowLeft size={17} /> Tilbake
         </button>
       )}
 
