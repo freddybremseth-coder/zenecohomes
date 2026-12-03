@@ -462,7 +462,7 @@
 }
 
 .guide-section-heading h2 {
-  max-width: 13ch;
+  max-width: 100%;
 }
 
 .guide-start-grid {
@@ -715,7 +715,7 @@
 }
 
 .cornerstone-guide .section-heading h2 {
-  max-width: 15ch;
+  max-width: 100%;
 }
 
 .cornerstone-guide .section-heading > p:not(.eyebrow) {
@@ -2019,7 +2019,7 @@
 }
 
 .article-hero h1 {
-  max-width: 15ch;
+  max-width: 760px;
 }
 
 .article-hero > p:not(.eyebrow) {
@@ -2094,7 +2094,7 @@
 .article-section h2,
 .article-next-steps h2,
 .article-faq h2 {
-  max-width: 16ch;
+  max-width: none;
   margin: 0 0 18px;
   color: var(--ze-ink);
   font-family: var(--display);
