@@ -3,6 +3,7 @@ import { Fraunces, Inter, Playfair_Display } from "next/font/google";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import { LazyZenecoChatbot } from "@/components/LazyZenecoChatbot";
 import { SearchDiscoveryTracker } from "@/components/SearchDiscoveryTracker";
+import "leaflet/dist/leaflet.css";
 import "./globals.css";
 import "./accessibility.css";
 import "./quality.css";
