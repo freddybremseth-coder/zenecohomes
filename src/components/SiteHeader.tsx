@@ -117,7 +117,7 @@ export function SiteHeader({
   return (
     <>
       <header ref={headerRef} className={headerClass}>
-      <a className="skip-link" href="#main-content" onClick={(event) => {
+      <a className="skip-link" href="#main-content" tabIndex={0} onClick={(event) => {
         const main = headerRef.current?.parentElement;
         const explicitTarget = main?.id === "main-content"
           ? main
