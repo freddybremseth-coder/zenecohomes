@@ -25,6 +25,8 @@ const REGION_NAMES: Record<string, Record<Locale, string>> = {
 };
 
 const TYPE_NAMES: Record<string, Record<Locale, string>> = {
+  hus: { no: "Hus og villaer", de: "Häuser und Villen", en: "Houses and villas" },
+  leiligheter: { no: "Alle leiligheter", de: "Alle Wohnungen", en: "All apartments" },
   villa: { no: "Villa", de: "Villa", en: "Villa" },
   leilighet: { no: "Leilighet", de: "Wohnung", en: "Apartment" },
   penthouse: { no: "Penthouse", de: "Penthouse", en: "Penthouse" },

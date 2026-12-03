@@ -1,4 +1,3 @@
-import { EnergyBenefits } from "@/components/EnergyBenefits";
 import Link from "next/link";
 import { PurchaseBudgetCalculator } from "@/components/PurchaseBudgetCalculator";
 import { BuyerMatchQuiz } from "@/components/BuyerMatchQuiz";
@@ -49,9 +48,9 @@ export async function generateMetadata({
   ].some((key) => Boolean(params[key]));
 
   return {
-    title: "Boliger til salgs i Spania | Costa Blanca og Cálida",
+    title: "Hus og leiligheter til salgs i Spania | Zen Eco Homes",
     description:
-      "Se boliger til salgs i Spania: villaer, leiligheter og nybygg på Costa Blanca og Costa Cálida, med norsk rådgivning om område og kjøpsprosess.",
+      "Finn hus til salgs i Spania. Vi har et bredt utvalg av villaer, leiligheter og andre eiendommer langs Middelhavskysten og i det spanske innlandet.",
     ...(isFiltered ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: "/eiendommer",
@@ -63,9 +62,9 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: "Boliger til salgs i Spania | Zen Eco Homes",
+      title: "Hus og leiligheter til salgs i Spania | Zen Eco Homes",
       description:
-        "Søk blant nybygg, villaer og leiligheter på Costa Blanca Nord, Costa Blanca Sør og Costa Cálida med norsk rådgivning.",
+        "Finn hus til salgs i Spania. Vi har et bredt utvalg av villaer, leiligheter og andre eiendommer langs Middelhavskysten og i det spanske innlandet.",
       url: "https://www.zenecohomes.com/eiendommer",
       type: "website",
     },
@@ -204,9 +203,9 @@ export default async function PropertiesPage({
         "@type": "CollectionPage",
         "@id": "https://www.zenecohomes.com/eiendommer#collection",
         url: "https://www.zenecohomes.com/eiendommer",
-        name: "Boliger og nybygg til salgs i Spania",
+        name: "Hus og leiligheter til salgs i Spania",
         description:
-          "Villaer, leiligheter, rekkehus og moderne nybygg til salgs i Spania, med norsk rådgivning.",
+          "Finn hus til salgs i Spania. Vi har et bredt utvalg av villaer, leiligheter og andre eiendommer langs Middelhavskysten og i det spanske innlandet.",
         isPartOf: { "@id": "https://www.zenecohomes.com/#website" },
         mainEntity: {
           "@type": "ItemList",
@@ -231,10 +230,9 @@ export default async function PropertiesPage({
 
       <section className="page-hero compact-hero search-hero">
         <p className="eyebrow">Boligsøk i Spania</p>
-        <h1>Boliger og nybygg til salgs i Spania</h1>
+        <h1>Hus og leiligheter til salgs i Spania</h1>
         <p>
-          Utforsk villaer, leiligheter, rekkehus og moderne nybygg til salgs i Spania. Vil du slippe å sjekke siden
-          hver dag? Opprett et boligvarsel, så får du tilsendt nye boliger fra ditt søk.
+          Utforsk vårt brede utvalg av hus og leiligheter til salgs i Spania. Vi tilbyr alt fra frittstående villaer med privat basseng til moderne leiligheter og rekkehus. Vil du slippe å sjekke boligoversikten hver dag? Opprett et boligvarsel og få tilsendt nye boliger som samsvarer med søkekriteriene dine.
         </p>
         <div className="quick-filters">
           <a className={!region && !area ? "active" : ""} href="/eiendommer">Alle</a>
@@ -258,6 +256,8 @@ export default async function PropertiesPage({
             <select name="type" defaultValue={params.type || ""}>
               <option value="">Alle typer</option>
               <option>Villa</option>
+              <option value="hus">Hus og villaer</option>
+              <option value="leiligheter">Alle leiligheter</option>
               <option>Leilighet</option>
               <option>Rekkehus</option>
               <option>Penthouse</option>
@@ -318,7 +318,7 @@ export default async function PropertiesPage({
           <div>
             <p className="eyebrow">{isQuizMatch ? "Din boligmatch" : "Boliger"}</p>
             <h2>
-              {sorted.length} {isQuizMatch ? "boliger matcher svarene dine" : `boliger${area ? ` i ${area}` : ""}`}
+              {sorted.length} {isQuizMatch ? "boliger matcher svarene dine" : `boliger til salgs i ${area || "Spania"}`}
             </h2>
             <span>
               {isQuizMatch
@@ -391,16 +391,42 @@ export default async function PropertiesPage({
             )}
           </>
         )}
+        {!Object.values(params).some(Boolean) && (
+          <div className="property-type-intros">
+            <article>
+              <h3>Hus og villaer til salgs i Spania</h3>
+              <p>Drømmer du om et hus i Spania med privat basseng, stor terrasse og egen hage? Vi tilbyr frittstående hus, villaer og rekkehus både langs Middelhavskysten og i det spanske innlandet.</p>
+              <p>Langs kysten finner du boliger med kort vei til strender, restauranter og golfbaner, mens innlandet byr på roligere omgivelser og muligheter for større tomter. Enten du ser etter en feriebolig eller et permanent hjem, har vi hus i ulike størrelser og prisklasser.</p>
+              <p>En stor del av boligtilbudet vårt består av moderne nybygg. Les mer om fordelene ved nyoppførte boliger i vår <Link href="/guide/nybygg-i-spania">guide til nybygg i Spania</Link>.</p>
+              <Link className="contact-button" href="/eiendommer?type=hus#boliger">Se alle hus og villaer</Link>
+            </article>
+            <article>
+              <h3>Leiligheter til salgs i Spania</h3>
+              <p>En leilighet i Spania kan være et godt alternativ for deg som ønsker en lettstelt feriebolig med nærhet til strand, byliv og lokale fasiliteter. Vi har et bredt utvalg av leiligheter til salgs, fra mindre ferieleiligheter til eksklusive toppleiligheter med store terrasser og havutsikt.</p>
+              <p>Mange av leilighetene ligger i moderne boligkomplekser med felles basseng, grøntområder og andre fasiliteter. Utforsk utvalget og finn en leilighet som passer din livsstil og ditt budsjett.</p>
+              <Link className="contact-button" href="/eiendommer?type=leiligheter#boliger">Se alle leiligheter</Link>
+            </article>
+          </div>
+        )}
       </section>
 
-      <BuyerMatchQuiz />
-      <section className="section properties-budget-calculator"><PurchaseBudgetCalculator /></section>
-      <EnergyBenefits />
+      <BuyerMatchQuiz
+        heading="Vi hjelper deg å finne frem blant boligene som er til salgs i Spania"
+        introduction="Med vår boligmatch blir det enklere å snevre inn utvalget av hus og leiligheter i Spania. Svar på noen enkle spørsmål om boligønsker, beliggenhet og budsjett, og få tilsendt aktuelle boliger som passer dine behov."
+        showTeamLink
+      />
+      <section className="section properties-budget-calculator">
+        <div className="section-heading">
+          <h2>Hva koster egentlig et hus i Spania?</h2>
+          <p>Prisen som oppgis i boligannonsene, forteller ikke hele historien. Med vår kalkulator kan du beregne hvor mye du har råd til å bruke på selve boligen når kjøpsomkostningene er tatt med. Slik blir det enklere å finne boliger innenfor ditt totale budsjett.</p>
+        </div>
+        <PurchaseBudgetCalculator />
+      </section>
 
       <section className="section property-next-steps">
         <div className="section-heading">
           <p className="eyebrow">Videre i boligjakten</p>
-          <h2>Nyttige neste steg</h2>
+          <h2>Fra boligjakt til visning</h2>
           <p>Bruk disse sidene for å avklare område, kjøpsprosess og visning før du bruker tid på feil boliger.</p>
         </div>
         <div className="property-next-grid">
