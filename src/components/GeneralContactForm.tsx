@@ -22,6 +22,7 @@ export function GeneralContactForm() {
           ...fields,
           source: "zenecohomes-kontakt-oss",
           request_type: "kontakt",
+          contact_purpose: fields.contact_purpose,
           locale: "no",
           page_url: window.location.href,
           form_started_at: startedAt.current,
@@ -51,6 +52,19 @@ export function GeneralContactForm() {
         <label>Website<input name="contact_website" autoComplete="off" tabIndex={-1} /></label>
       </div>
       <label>
+        Hva gjelder henvendelsen?
+        <select name="contact_purpose" defaultValue="" required>
+          <option value="" disabled>Velg hva du ønsker hjelp med</option>
+          <option value="buy">Kjøpe bolig i Spania</option>
+          <option value="sell">Selge bolig</option>
+          <option value="build">Bygge bolig</option>
+          <option value="view">Bestille visning</option>
+          <option value="advice">Boligprat og rådgivning</option>
+          <option value="partner">Samarbeid</option>
+          <option value="other">Annet</option>
+        </select>
+      </label>
+      <label>
         Navn
         <input name="name" autoComplete="name" maxLength={180} required />
       </label>
@@ -64,7 +78,7 @@ export function GeneralContactForm() {
       </label>
       <label>
         Melding
-        <textarea name="message" rows={6} maxLength={6000} required />
+        <textarea name="message" rows={6} minLength={10} maxLength={6000} required />
       </label>
       <button className="submit-button" type="submit" disabled={status === "sending"}>
         {status === "sending" ? "Sender …" : "Send"}
