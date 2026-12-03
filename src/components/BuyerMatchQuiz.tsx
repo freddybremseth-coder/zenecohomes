@@ -84,7 +84,11 @@ function buildMatchHref(data: Answers) {
   return `/eiendommer?${query.toString()}#boliger`;
 }
 
-export function BuyerMatchQuiz() {
+export function BuyerMatchQuiz({
+  heading = "Finn boliger som passer deg",
+  introduction = "Svar på ett spørsmål om gangen. Til slutt sender du e-postadressen din, så kan vi følge opp med aktuelle boliger.",
+  showTeamLink = false,
+}: { heading?: string; introduction?: string; showTeamLink?: boolean } = {}) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
@@ -151,8 +155,8 @@ export function BuyerMatchQuiz() {
     <section className="section buyer-match buyer-match-steps" id="boligmatch">
       <div className="section-heading">
         <p className="eyebrow">Boligmatch</p>
-        <h2>Finn boliger som passer deg</h2>
-        <p>Svar på ett spørsmål om gangen. Til slutt sender du e-postadressen din, så kan vi følge opp med aktuelle boliger.</p>
+        <h2>{heading}</h2>
+        <p>{introduction}</p>
       </div>
 
       <div className="quiz-step-card">
@@ -224,6 +228,9 @@ export function BuyerMatchQuiz() {
           ) : null}
         </div>
       </div>
+      {showTeamLink && (
+        <p className="property-team-link">Ønsker du å vite mer om hvem som hjelper deg i boligjakten? <a href="/om-oss">Bli bedre kjent med teamet i ZenEcoHomes</a>.</p>
+      )}
     </section>
   );
 }
