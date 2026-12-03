@@ -9,7 +9,9 @@ export type BookReferralPlacement = "property_detail" | "region_profile" | "regi
 
 /** Only fixed campaign labels; no customer, property, or session identifiers. */
 export function bookUrl(slug: string, placement?: BookReferralPlacement) {
-  const url = `${BOOKS_BASE}/book/${slug}`;
+  // English editions have canonical /en/book routes, including the general guide.
+  const localePrefix = slug === "guide-costa-blanca" || slug.endsWith("-en") ? "/en" : "";
+  const url = `${BOOKS_BASE}${localePrefix}/book/${slug}`;
   if (!placement) return url;
   const params = new URLSearchParams({
     utm_source: "zenecohomes",
