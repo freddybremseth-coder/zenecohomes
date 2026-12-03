@@ -9,7 +9,7 @@ import { Footer } from "@/components/Footer";
 import { MeetFreddy } from "@/components/MeetFreddy";
 import { PropertyCard } from "@/components/PropertyCard";
 import { SiteHeader } from "@/components/SiteHeader";
-import { areaExcerpt, areaPresentationImage, placeBookForArea } from "@/lib/areaGuideContent";
+import { areaPresentationImage, placeBookForArea } from "@/lib/areaGuideContent";
 import { getEditorialAreaAltText, getEditorialAreaMobileImage } from "@/lib/areaVisuals";
 import { oneLineAreaText, splitAreaParagraphs } from "@/lib/areaDescriptionText.mjs";
 import { areaProfileSlug } from "@/lib/areaRoutes";
@@ -393,12 +393,11 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
           <div className="section-heading">
             <p className="eyebrow">Steder</p>
             <h2>Områder i {selected.label}</h2>
-            <p>Les om stedet her først. Der vi har en Let Me Guide You-bok, viser vi også et utdrag fra selve områdeguiden.</p>
+            <p>Les om stedet her først.</p>
           </div>
           {regionProfiles.map((profile) => {
             const image = areaPresentationImage(profile, properties);
             const book = placeBookForArea(profile.name);
-            const excerpt = areaExcerpt(profile.name);
             return (
               <article className="area-profile-card" key={profile.id || profile.name}>
                 <div className="area-profile-photo">
@@ -426,12 +425,6 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
                         <p key={`region-description-${index}`}>{paragraph}</p>
                       ))}
                     </>
-                  )}
-                  {book && excerpt.length > 0 && (
-                    <div className="area-guide-reading">
-                      <p className="eyebrow"><BookOpen size={14} /> Fra Let Me Guide You: {book.title}</p>
-                      {excerpt.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                    </div>
                   )}
                   <div className="area-guide-actions">
                     <Link className="text-button" href={`/omrader/${region}/${areaProfileSlug(profile)}`}>
