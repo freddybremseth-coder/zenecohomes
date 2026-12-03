@@ -323,6 +323,9 @@ export function getPropertyMapQuery(property: Property): string {
 // Boligtype-grupper: en etikett (f.eks. "Leilighet") matcher flere rå typer i dataene
 // (blandet norsk/engelsk: "Leilighet", "Ground floor apartment", "Apartment", "studio" …).
 const TYPE_BUCKETS: Record<string, string[]> = {
+  // Additive groups used by the Norwegian listing and its saved searches.
+  hus: ["hus", "house", "villa", "rekkehus", "semidetached", "semi detached", "quad", "townhouse", "bungalow"],
+  leiligheter: ["leilighet", "apartment", "studio", "penthouse"],
   villa: ["villa"],
   leilighet: ["leilighet", "apartment", "studio"],
   penthouse: ["penthouse"],
