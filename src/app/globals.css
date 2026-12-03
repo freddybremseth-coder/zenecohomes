@@ -7281,3 +7281,24 @@ footer {
     box-sizing: border-box;
   }
 }
+
+/* Region cards: keep the city-guide actions aligned and evenly spaced. */
+.area-guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 28px;
+  row-gap: 12px;
+}
+
+.area-guide-actions > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0;
+  box-sizing: border-box;
+}
+
+.area-guide-actions .area-property-link {
+  margin-top: 0;
+}
