@@ -30,9 +30,11 @@ function Stat({
   return (
     <div className="area-fact-stat">
       <dt>{label}</dt>
-      <dd>{value}</dd>
-      {footnote && <p>{footnote}</p>}
-      {source && <Source source={source} />}
+      <dd>
+        {value}
+        {footnote && <p>{footnote}</p>}
+        {source && <Source source={source} />}
+      </dd>
     </div>
   );
 }
