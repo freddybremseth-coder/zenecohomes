@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { verifyContactChallenge } from "@/lib/contact-turnstile-server";
 import { getInlandTown } from "@/lib/inland";
 import { sendLead } from "@/lib/realtyflow";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
@@ -310,7 +311,7 @@ export async function POST(request: Request) {
     const spamReason = contactSpamReason(body);
     if (spamReason) {
       console.warn("[contact] blocked suspected spam:", spamReason);
-      return contactJson(request, { ok: false, accepted: false });
+      return contactJson(request, { ok: false, accepted: false }, { status: 400 });
     }
 
     if (isContactRateLimited(request)) {
@@ -329,6 +330,12 @@ export async function POST(request: Request) {
 
     if (body.request_type === "kontakt_bedrift" && (!contactString(body, "organization_name") || !contactString(body, "phone"))) {
       return contactJson(request, { error: "Bedriftsnavn og telefonnummer er påkrevd" }, { status: 400 });
+    }
+
+    const verification = await verifyContactChallenge(body.turnstile_token);
+    if (verification !== "ok") {
+      return contactJson(request, { accepted: false, code: "contact_security_failed" },
+        { status: verification === "unavailable" ? 503 : 400 });
     }
 
     const inlandContext = getInlandLeadContext(body);
