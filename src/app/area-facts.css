@@ -130,7 +130,7 @@
   line-height: 1.15;
   overflow-wrap: normal;
 }
-.area-fact-stat > p {
+.area-fact-stat dd > p {
   font-size: .81rem;
   margin: 12px 0 0;
   color: var(--ze-muted, #596976);
