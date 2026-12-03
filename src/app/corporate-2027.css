@@ -37,7 +37,7 @@
 }
 
 .corporate-hero-inner h1 {
-  max-width: 900px;
+  max-width: 1050px;
   margin: 12px 0 20px;
   font-family: var(--font-display), Georgia, serif;
   font-size: clamp(3rem, 7vw, 6.1rem);
