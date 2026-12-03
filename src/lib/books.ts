@@ -5,7 +5,20 @@
 export const BOOKS_BASE = "https://books.freddybremseth.com";
 
 /** Lenke til en bok, f.eks. bookUrl("guide-finestrat-no"). */
-export const bookUrl = (slug: string) => `${BOOKS_BASE}/book/${slug}`;
+export type BookReferralPlacement = "property_detail" | "region_profile" | "region_showcase";
+
+/** Only fixed campaign labels; no customer, property, or session identifiers. */
+export function bookUrl(slug: string, placement?: BookReferralPlacement) {
+  const url = `${BOOKS_BASE}/book/${slug}`;
+  if (!placement) return url;
+  const params = new URLSearchParams({
+    utm_source: "zenecohomes",
+    utm_medium: "referral",
+    utm_campaign: "costa_blanca_books",
+    utm_content: placement,
+  });
+  return `${url}?${params.toString()}`;
+}
 
 type BookLocale = "no" | "de" | "en";
 
@@ -202,14 +215,14 @@ export function bookForProperty(haystack: string, locale: BookLocale): Localized
   if (match) {
     return {
       title: match.title,
-      url: bookUrl(slugForLocale(match, locale)),
+      url: bookUrl(slugForLocale(match, locale), "property_detail"),
       blurb: locale === "no" ? match.blurb : match.blurbEn,
       cover: match.cover,
     };
   }
   return {
     title: generalGuideBook.title,
-    url: bookUrl(generalGuideBook.slug),
+    url: bookUrl(generalGuideBook.slug, "property_detail"),
     blurb: locale === "no" ? generalGuideBook.blurb : generalGuideBook.blurbEn,
     cover: generalGuideBook.cover,
   };
