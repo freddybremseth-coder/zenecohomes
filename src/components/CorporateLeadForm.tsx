@@ -1,5 +1,7 @@
 "use client";
 
+import { submitProtectedContact } from "@/lib/contact-turnstile-client";
+
 import { trackConfirmedFormSubmission } from "@/lib/form-conversion";
 
 import { useEffect, useRef, useState } from "react";
@@ -137,7 +139,7 @@ export function CorporateLeadForm({ onBack }: { onBack?: () => void }) {
         || window.crypto?.randomUUID?.()
         || `corporate-decision-note-${Date.now()}`;
       submissionIdRef.current = submissionId;
-      const response = await fetch("/api/contact", {
+      const response = await submitProtectedContact("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -1,5 +1,7 @@
 "use client";
 
+import { submitProtectedContact } from "@/lib/contact-turnstile-client";
+
 import { trackConfirmedFormSubmission } from "@/lib/form-conversion";
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
@@ -344,7 +346,7 @@ export function ZenecoChatbot() {
     setSendingLead(true);
     const nextLead = { ...lead, email };
     try {
-      const response = await fetch("/api/contact", {
+      const response = await submitProtectedContact("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

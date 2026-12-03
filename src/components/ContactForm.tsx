@@ -1,5 +1,7 @@
 "use client";
 
+import { submitProtectedContact } from "@/lib/contact-turnstile-client";
+
 import { trackConfirmedFormSubmission } from "@/lib/form-conversion";
 
 import { useRef, useState } from "react";
@@ -209,7 +211,7 @@ export function ContactForm({
     setStatus("sending");
     const data = Object.fromEntries(new FormData(form).entries());
     const params = new URLSearchParams(window.location.search);
-    const res = await fetch("/api/contact", {
+    const res = await submitProtectedContact("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
