@@ -414,8 +414,14 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
                   <span>{profile.region || selected.label}</span>
                   <h3><NoBreakName name={profile.name} /></h3>
                   <AreaPhotoCredit areaName={profile.name} />
-                  {profile.hero_blurb && <strong>{oneLineAreaText(profile.hero_blurb)}</strong>}
-                  {splitAreaParagraphs(profile.description).map((paragraph, index) => <p key={`region-description-${index}`}>{paragraph}</p>)}
+                  {region === "innlandet" ? (
+                    <>
+                      {profile.hero_blurb && <strong>{oneLineAreaText(profile.hero_blurb)}</strong>}
+                      {splitAreaParagraphs(profile.description).map((paragraph, index) => <p key={`region-description-${index}`}>{paragraph}</p>)}
+                    </>
+                  ) : (
+                    <strong>{oneLineAreaText(profile.hero_blurb) || splitAreaParagraphs(profile.description)[0]}</strong>
+                  )}
                   {book && excerpt.length > 0 && (
                     <div className="area-guide-reading">
                       <p className="eyebrow"><BookOpen size={14} /> Fra Let Me Guide You: {book.title}</p>
