@@ -108,7 +108,7 @@ export default async function AreaTownPage({
   const areaFacts = getTownAreaFacts(profile.name);
 
   return (
-    <main>
+    <main id="main-content">
       <SiteHeader languageLinks={homeLanguageLinks("no")} />
       <section
         className="page-hero compact-hero image-hero"
