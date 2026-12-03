@@ -321,7 +321,7 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
   };
 
   return (
-    <main>
+    <main id="main-content">
       <SiteHeader languageLinks={homeLanguageLinks("no")} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }} />
       <section className="page-hero compact-hero image-hero" style={{ backgroundImage: "linear-gradient(110deg, #192e3b, #36576a)" }}>
