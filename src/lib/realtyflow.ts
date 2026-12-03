@@ -336,8 +336,11 @@ const TYPE_BUCKETS: Record<string, string[]> = {
 /** Matcher en bolig mot en type-etikett via type-gruppene (konsistent på tvers av søkeflater). */
 export function propertyMatchesType(property: Property, typeLabel?: string): boolean {
   if (!typeLabel) return true;
-  const terms = TYPE_BUCKETS[normalizeSearchText(typeLabel)] || [normalizeSearchText(typeLabel)];
+  const label = normalizeSearchText(typeLabel);
+  const terms = TYPE_BUCKETS[label] || [label];
   const t = normalizeSearchText(String(property.property_type || property.type || ""));
+  // The grouped house filter must not match apartment types such as Penthouse.
+  if (label === "hus" && TYPE_BUCKETS.leiligheter.some((term) => t.includes(term))) return false;
   return terms.some((term) => t.includes(term));
 }
 
