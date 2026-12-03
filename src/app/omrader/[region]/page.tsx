@@ -420,7 +420,12 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
                       {splitAreaParagraphs(profile.description).map((paragraph, index) => <p key={`region-description-${index}`}>{paragraph}</p>)}
                     </>
                   ) : (
-                    <strong>{oneLineAreaText(profile.hero_blurb) || splitAreaParagraphs(profile.description)[0]}</strong>
+                    <>
+                      {profile.hero_blurb && <strong>{oneLineAreaText(profile.hero_blurb)}</strong>}
+                      {splitAreaParagraphs(profile.description).slice(0, 1).map((paragraph, index) => (
+                        <p key={`region-description-${index}`}>{paragraph}</p>
+                      ))}
+                    </>
                   )}
                   {book && excerpt.length > 0 && (
                     <div className="area-guide-reading">
