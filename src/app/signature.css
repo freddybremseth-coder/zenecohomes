@@ -3421,3 +3421,31 @@
   position: relative;
   z-index: 2;
 }
+
+
+/* Corporate board article: align section headings and tables with body copy. */
+.corporate-board-article .article-section h2 {
+  width: 100%;
+  max-width: none;
+  hyphens: none;
+}
+.corporate-board-article .article-table-wrap,
+.corporate-board-article .article-table-scroll {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.corporate-board-article .article-table-wrap .article-table {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  table-layout: fixed;
+}
+.corporate-board-article .article-table-wrap .article-table th:first-child,
+.corporate-board-article .article-table-wrap .article-table td:first-child {
+  width: 34%;
+}
+.corporate-board-article .article-table-wrap .article-table th:nth-child(2),
+.corporate-board-article .article-table-wrap .article-table td:nth-child(2) {
+  width: 66%;
+}

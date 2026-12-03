@@ -167,16 +167,9 @@ export function CorporateBoardCalculator() {
   return (
     <section className="article-section" id="styrekalkulator">
       {step === "form" ? (
-        <CorporateLeadForm />
+        <CorporateLeadForm onBack={() => setStep("results")} />
       ) : step === "results" ? (
         <>
-          <button
-            type="button"
-            className="corporate-calculator-toggle"
-            onClick={() => setStep("inputs")}
-          >
-            <ArrowLeft size={17} /> Tilbake til tallene
-          </button>
           <p className="eyebrow">Beslutningsverktøy · Resultat</p>
           <h2 ref={headingRef} tabIndex={-1}>Deres beregnede scenario</h2>
           <p>Resultatene bygger på tallene dere har lagt inn. Gå tilbake for å justere forutsetningene – beregningen oppdateres automatisk.</p>
@@ -189,6 +182,9 @@ export function CorporateBoardCalculator() {
             </p>
             <button type="button" className="corporate-calculator-cta" onClick={report}>
               Få beslutningsnotat tilsendt <ArrowRight size={17} />
+            </button>
+            <button type="button" className="corporate-calculator-back" onClick={() => setStep("inputs")}>
+              <ArrowLeft size={17} /> Tilbake
             </button>
           </div>
         </>

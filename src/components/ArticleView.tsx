@@ -1007,7 +1007,7 @@ export function ArticleView({ article }: { article: Article }) {
         )}
 
         <div className="article-layout">
-          <article className={`article-main${article.slug === "finansiere-bolig-i-spania" ? " finance-guide-article" : ""}${article.slug === "hvorfor-jeg-radet-nordmenn-til-a-kjope-bolig-i-spania-i-2023" ? " article-2023-link-style" : ""}`}>
+          <article className={`article-main${article.slug === "finansiere-bolig-i-spania" ? " finance-guide-article" : ""}${article.slug === "hvorfor-jeg-radet-nordmenn-til-a-kjope-bolig-i-spania-i-2023" ? " article-2023-link-style" : ""}${article.slug === "slik-presenterer-du-bedriftshytte-for-styret" ? " corporate-board-article" : ""}`}>
             <div className="article-intro">
               {isCurrentMarketArticle && (
                 <div className="market-snapshot-note">
