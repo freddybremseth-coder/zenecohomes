@@ -167,7 +167,7 @@ export function CorporateBoardCalculator() {
   return (
     <section className="article-section" id="styrekalkulator">
       {step === "form" ? (
-        <CorporateLeadForm />
+        <CorporateLeadForm onBack={() => setStep("results")} />
       ) : step === "results" ? (
         <>
           <p className="eyebrow">Beslutningsverktøy · Resultat</p>
