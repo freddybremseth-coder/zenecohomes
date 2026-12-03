@@ -2019,7 +2019,7 @@
 }
 
 .article-hero h1 {
-  max-width: 760px;
+  max-width: 1050px;
 }
 
 .article-hero > p:not(.eyebrow) {
@@ -3448,4 +3448,21 @@
 .corporate-board-article .article-table-wrap .article-table th:nth-child(2),
 .corporate-board-article .article-table-wrap .article-table td:nth-child(2) {
   width: 66%;
+}
+
+/* Wider editorial hero headings on the two standalone cornerstone guides. */
+.buying-guide-hero .cornerstone-hero-layout,
+.area-guide-hero .cornerstone-hero-layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.buying-guide-hero .cornerstone-hero-copy,
+.area-guide-hero .cornerstone-hero-copy {
+  max-width: none;
+}
+
+.buying-guide-hero .cornerstone-hero-copy h1,
+.area-guide-hero .cornerstone-hero-copy h1 {
+  max-width: 1100px;
 }
