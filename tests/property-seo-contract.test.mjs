@@ -110,3 +110,36 @@ test("visible property footer follows page locale and SEO titles do not repeat c
     assert.ok(!source.includes('${clean} | ' + country));
   }
 });
+
+test("grouped Norwegian listing filters preserve existing type behavior and saved search matching", () => {
+  for (const type of ["Villa", "Detached House", "Townhouse", "Semi Detached", "Bungalow", "Rekkehus"]) {
+    const property = { property_type: type };
+    assert.equal(inventory.propertyMatchesType(property, "hus"), true, type);
+    assert.equal(inventory.propertyMatchesFilters(property, { type: "hus" }), true, type);
+    assert.equal(inventory.propertyMatchesType(property, "leiligheter"), false, type);
+  }
+  for (const type of ["Apartment", "Ground Floor Apartment", "Penthouse", "Studio", "Toppleilighet"]) {
+    const property = { property_type: type };
+    assert.equal(inventory.propertyMatchesType(property, "leiligheter"), true, type);
+    assert.equal(inventory.propertyMatchesFilters(property, { type: "leiligheter" }), true, type);
+    assert.equal(inventory.propertyMatchesType(property, "hus"), false, type);
+  }
+  assert.equal(inventory.propertyMatchesType({ property_type: "Townhouse" }, "villa"), false);
+  assert.equal(inventory.propertyMatchesType({ property_type: "Penthouse" }, "leilighet"), false);
+  for (const group of ["hus", "leiligheter"]) {
+    assert.equal(inventory.propertyMatchesType({ property_type: "Plot" }, group), false);
+  }
+});
+
+test("Norwegian listing retains core components and introduces only the two agreed editorial sections", () => {
+  const source = fs.readFileSync("src/app/eiendommer/page.tsx", "utf8");
+  assert.match(source, /<h1>Hus og leiligheter til salgs i Spania<\/h1>/);
+  assert.match(source, /href="\/eiendommer\?type=hus#boliger"/);
+  assert.match(source, /href="\/eiendommer\?type=leiligheter#boliger"/);
+  assert.match(source, /href="\/guide\/nybygg-i-spania"/);
+  assert.match(source, /<BuyerMatchQuiz/);
+  assert.match(source, /<PurchaseBudgetCalculator/);
+  assert.match(source, /<SaveSearchButton/);
+  assert.doesNotMatch(source, /<EnergyBenefits/);
+  assert.doesNotMatch(source, /<h3>Nybygg til salgs i Spania/);
+});
