@@ -434,7 +434,7 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
                       <MapPin size={17} /> Se boliger i {profile.name}
                     </a>
                     {book && (
-                      <a className="text-button area-book-link" href={bookUrl(book.slug)} target="_blank" rel="noopener noreferrer">
+                      <a className="text-button area-book-link" href={bookUrl(book.slug, "region_profile")} target="_blank" rel="noopener noreferrer">
                         <BookOpen size={16} /> Les områdeboken om {profile.name}
                       </a>
                     )}
@@ -511,7 +511,7 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
               {region === "innlandet" && (
                 <a
                   className="book-card"
-                  href={bookUrl(generalGuideBook.slug)}
+                  href={bookUrl(generalGuideBook.slug, "region_showcase")}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -529,7 +529,7 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
               {regionBooks.map((book) => (
                 <a
                   className="book-card"
-                  href={bookUrl(book.slug)}
+                  href={bookUrl(book.slug, "region_showcase")}
                   target="_blank"
                   rel="noopener noreferrer"
                   key={book.slug}
