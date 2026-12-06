@@ -1,5 +1,7 @@
 "use client";
 
+import { submitProtectedContact } from "@/lib/contact-turnstile-client";
+
 import { FormEvent, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Send } from "lucide-react";
 import { trackConfirmedFormSubmission } from "@/lib/form-conversion";
@@ -131,7 +133,7 @@ export function BuyerMatchQuiz({
       data.comment ? `Kommentar: ${data.comment}` : "",
     ].filter(Boolean).join("\n");
 
-    const res = await fetch("/api/contact", {
+    const res = await submitProtectedContact("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
