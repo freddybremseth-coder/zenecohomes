@@ -552,6 +552,15 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
         </section>
       )}
 
+      <section className="section book-band">
+        <div className="book-band-body">
+          <p className="eyebrow"><BookOpen size={16} /> Leserundersøkelse</p>
+          <h2>Hva bør en praktisk boligkjøperguide inneholde?</h2>
+          <p>Freddy Bremseth vurderer en ny bok om boligkjøp i Spania, med dokumentkontroll og sjekklister. Hjelp oss å vurdere interessen før boken utvikles. Undersøkelsen er på engelsk og innebærer ingen bestilling eller betaling.</p>
+          <a className="text-button" href="https://books.freddybremseth.com/market-test?source=zenecohomes" target="_blank" rel="noopener noreferrer">Se bokideen og foreslått pris <ArrowRight size={16} /></a>
+        </div>
+      </section>
+
       <Footer />
     </main>
   );
