@@ -47,11 +47,22 @@ assertPresent(tabs, "Luftlinje fra stedets sentrum", "Airport distance scope dis
 assertPresent(tabs, "Sammenligner september hvert år", "Price comparison period disclosed");
 
 const overview = read("src/app/omrader/page.tsx");
-const overviewStyle = read("src/app/areas-regions-v2.css");
-assert.ok(overview.includes("<h2>{region.title}</h2>"), "Regional title must wrap between words");
+const overviewStyle = read("src/app/omrader/hub.css");
+// Region cards are H3 children of the hub's regional overview H2.
+assert.ok(overview.includes("<h3>{region.title}</h3>"), "Regional titles must use plain H3 headings under the overview H2");
+assert.ok(overview.includes('import "./hub.css";'), "Hub heading stylesheet must be imported");
 assert.ok(!overview.includes("<NoBreakName name={region.title} />"), "Whole region name nowrap causes clipping");
-assert.ok(overviewStyle.includes("font-size: clamp(2.05rem, 2.7vw, 3.2rem);"), "Oversized region title returned");
-assert.ok(overviewStyle.includes("hyphens: none;"), "Place words must not be split with hyphens");
+const headingStyle = overviewStyle.match(/\.areas-hub-v2 \.region-overview-copy h3\s*\{([^}]+)\}/)?.[1] || "";
+for (const declaration of [
+  "font-size: clamp(2.05rem, 2.7vw, 3.2rem);",
+  "overflow-wrap: normal;",
+  "white-space: normal;",
+  "word-break: normal;",
+  "hyphens: none;",
+]) {
+  assert.ok(headingStyle.includes(declaration), "Regional H3 wrapping or sizing safeguard missing: " + declaration);
+}
+assert.ok(/@media \(max-width: 620px\)\s*\{\s*\.areas-hub-v2 \.region-overview-copy h3\s*\{[^}]*font-size: clamp\(1\.9rem, 7\.5vw, 2\.55rem\);/.test(overviewStyle), "Responsive regional H3 size safeguard missing");
 console.log("PASS", "regional titles wrap at word boundaries without clipping");
 
 const expected = ["polop", "la nucia", "ciudad quesada", "rojales", "mutxamel", "finestrat"];

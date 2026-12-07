@@ -1,0 +1,58 @@
+/* Scoped to the Norwegian area hub; preserve the existing card typography. */
+.areas-hub-v2 .region-overview-copy h3 {
+  margin: 0 0 18px;
+  font-family: var(--display);
+  font-size: clamp(2.05rem, 2.7vw, 3.2rem);
+  overflow-wrap: normal;
+  white-space: normal;
+  word-break: normal;
+  hyphens: none;
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: .98;
+}
+.areas-hub-v2 .region-town-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .3rem;
+  row-gap: .55rem;
+  margin-top: 16px;
+  line-height: 1.65;
+  font-size: .95rem;
+}
+.areas-hub-v2 .region-town-links > span {
+  display: inline-flex;
+  gap: .3rem;
+  align-items: baseline;
+}
+.areas-hub-v2 .region-town-links a,
+.areas-hub-v2 .area-context-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.areas-hub-v2 .region-town-links a:focus-visible,
+.areas-hub-v2 .area-context-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.areas-hub-v2 .page-hero > p:not(.eyebrow) {
+  max-width: 760px;
+}
+.areas-hub-v2 .section-heading > p + p {
+  margin-top: 1rem;
+}
+.areas-hub-v2 .section-heading .hero-actions,
+.areas-hub-v2 .page-hero .hero-actions {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+@media (max-width: 620px) {
+  .areas-hub-v2 .region-overview-copy h3 {
+    font-size: clamp(1.9rem, 7.5vw, 2.55rem);
+  }
+  .areas-hub-v2 .region-town-links {
+    row-gap: .75rem;
+  }
+}
