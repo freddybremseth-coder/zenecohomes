@@ -56,3 +56,24 @@
     row-gap: .75rem;
   }
 }
+
+/* Align the editorial content and CTAs with the desktop content column.
+   Keep the existing mobile layout and the interactive map unchanged. */
+@media (min-width: 901px) {
+  .areas-hub-v2 > .page-hero,
+  .areas-hub-v2 > .section > .section-heading {
+    text-align: left;
+  }
+  .areas-hub-v2 > .section > .section-heading {
+    width: 100%;
+    margin-inline: 0 auto;
+  }
+  .areas-hub-v2 > .page-hero > h1,
+  .areas-hub-v2 > .page-hero > p {
+    margin-inline: 0 auto;
+  }
+  .areas-hub-v2 > .page-hero > .hero-actions,
+  .areas-hub-v2 > .section > .section-heading > .hero-actions {
+    justify-content: flex-start;
+  }
+}
