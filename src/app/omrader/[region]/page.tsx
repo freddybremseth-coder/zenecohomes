@@ -597,7 +597,6 @@ function northTownSummary(name: string, fallback: string) {
 function NorthOverview() {
   return <section className="section" style={northSectionStyle}>
     <div style={northTextStyle}>
-      <nav aria-label="Brødsmuler"><Link href="/" style={northLinkStyle}>Forside</Link>{" › "}<Link href="/omrader" style={northLinkStyle}>Områder</Link>{" › "}<span aria-current="page">Costa Blanca Nord</span></nav>
       <h2>Hvordan er det på Costa Blanca Nord?</h2>
       <p>Costa Blanca Nord har et mildt middelhavsklima og et variert tilbud for både fastboende og ferieboligeiere. Regionen rommer alt fra det urbane bylivet i Benidorm til mindre kystsamfunn som Moraira og tradisjonelle spanske landsbyer i fjellområdene.</p>
       <p>Flere av byene har etablerte internasjonale miljøer og et godt servicetilbud året rundt.</p>
