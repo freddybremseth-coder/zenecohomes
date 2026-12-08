@@ -642,7 +642,7 @@ function NorthClosing() {
         <h2>Hvor mye koster boliger på Costa Blanca Nord?</h2>
         <p>Boligprisene på Costa Blanca Nord varierer betydelig mellom de ulike områdene. I november 2026 lå kvadratmeterprisene på mellom rundt 3 000 og 4 500 euro i flere av regionens populære boligområder.</p>
         <p>Moraira og Jávea ligger i det øvre prissjiktet, mens Polop og Finestrat har et lavere prisnivå.</p>
-        <p>Beliggenhet, boligtype, byggeår, standard og nærhet til sjøen har stor betydning for hva du må betale. Tabellen viser forskjellene i kvadratmeterpris mellom utvalgte områder.</p>
+        <p>Beliggenhet, boligtype, byggeår, standard og nærhet til sjøen har stor betydning for hva du må betale. Tabellen gir en liten indikasjon på prisforskjellen mellom ulike områder.</p>
       </div>
       <div role="region" aria-label="Boligpriser november 2026" tabIndex={0} style={{ overflowX: "auto" }}>
         <table style={{ ...northTable, minWidth: "420px" }}>
@@ -656,7 +656,7 @@ function NorthClosing() {
     <section className="section" style={northSectionStyle}>
       <div style={northTextStyle}>
         <h2>Costa Blanca Nord sammenlignet med andre regioner</h2>
-        <p>Costa Blanca Nord skiller seg fra de sørligere kystområdene med sitt kuperte landskap og generelt høyere boligpriser i populære kystbyer. Costa Blanca Sør og Costa Cálida har et bredt utvalg av boliger i lavere prisklasser, mens innlandet gir gode muligheter for større eiendommer og romslige tomter.</p>
+        <p>Costa Blanca Nord skiller seg fra de sørligere kystområdene med sitt kuperte landskap og generelt høyere boligpriser. Costa Blanca Sør og Costa Cálida har et bredt utvalg av boliger i lavere prisklasser, mens innlandet gir gode muligheter for større eiendommer og romslige tomter.</p>
       </div>
       <div role="region" aria-label="Sammenligning av regioner" tabIndex={0} style={{ overflowX: "auto" }}>
         <table style={{ ...northTable, minWidth: "800px" }}>
@@ -670,7 +670,7 @@ function NorthClosing() {
       <div style={northTextStyle}>
         <h2>Opplev Costa Blanca Nord på visningsreise med ZenEcoHomes</h2>
         <p>På en visningstur med ZenEcoHomes får du se aktuelle boliger og bli kjent med områdene rundt dem. Vi tilpasser turen etter dine ønsker, boligpreferanser og budsjett, slik at du får et godt grunnlag for å vurdere både boligen og Costa Blanca Nord som helhet.</p>
-        <Link className="contact-button" href="/visningstur">Bestill visningstur i Spania <ArrowRight size={18} /></Link>
+        <Link className="contact-button" href="/visningstur">Bestill visningstur til Spania <ArrowRight size={18} /></Link>
       </div>
     </section>
     <section className="section" style={northSectionStyle}>
