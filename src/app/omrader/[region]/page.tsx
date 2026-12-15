@@ -649,7 +649,7 @@ function NorthClosing() {
           <tbody>{northPrices.map(([name, price]) => <tr key={name}><th scope="row" style={northCell}>{name}</th><td style={northCell}>{euro(price)}</td><td style={northCell}>{euro(price * 100)}</td></tr>)}</tbody>
         </table>
       </div>
-      <p style={{ ...northTextStyle, fontSize: "0.875rem", fontStyle: "italic" }}>Kilde: <a href="https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/venta/comunitat-valenciana/alicante/" rel="nofollow" style={northLinkStyle}>Idealista – boligprisstatistikk for Alicante-provinsen</a>, november 2026. Tallene viser annonserte kvadratmeterpriser, ikke faktiske salgspriser. Priseksemplene inkluderer ikke kjøpsomkostninger.</p>
+      <p className="area-town-source" style={{ ...northTextStyle, fontSize: "0.875rem", fontStyle: "italic" }}>Kilde: <a href="https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/venta/comunitat-valenciana/alicante/" rel="nofollow" style={northLinkStyle}>Idealista – boligprisstatistikk for Alicante-provinsen</a>, november 2026. Tallene viser annonserte kvadratmeterpriser, ikke faktiske salgspriser. Priseksemplene inkluderer ikke kjøpsomkostninger.</p>
       <p style={northTextStyle}>Husk at det også påløper skatter og andre kjøpsomkostninger utover selve boligprisen. I vår guide til å <Link href="/guide/kjope-bolig-i-spania" style={northLinkStyle}>kjøpe bolig i Spania</Link> kan du lese mer om hvilke kostnader du må ta høyde for, og hvordan kjøpsprosessen foregår.</p>
     </section>
     <section className="section" style={northSectionStyle}>

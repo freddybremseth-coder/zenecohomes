@@ -751,3 +751,114 @@ h3,
 @media (min-width: 981px) {
   .landing-typography > section h1 { text-wrap: balance; }
 }
+
+/* Landing typography: explicit editorial surfaces, independent of legacy muted text. */
+.landing-typography :is(
+  .section-heading > p, .section > p, .section.split > div > p,
+  .area-town-guide p, .area-town-buyer-checklist > li,
+  .region-typography > .section > div > p, .region-typography > .section > div > ul > li,
+  .region-landing-grid > article > p, .region-landing-grid > div > p,
+  .region-editorial-grid p, .region-proof-list p, .region-proof-list li,
+  .region-overview-copy > p, .area-profile-card p,
+  .area-explorer-map-heading > p, .seo-landing-article > section > p,
+  .seo-landing-article > section > ul > li, .seo-landing-article details > p,
+  .faq-accordion details > p, .inland-intro-copy > p,
+  .inland-context > div > p, .inland-town-story-body p,
+  .inland-town-story-heading > p, .inland-place-copy > p,
+  .inland-area-finder-heading > p, .inland-comparison-heading > p,
+  .inland-area-finder-note, .viewing-prep > div > p,
+  .viewing-evaluation-copy > p, .buying-process-portraits-copy > p,
+  .buying-process-common-mistakes > div > p, .buying-process-help-grid article > p,
+  .contact-section > div > p
+):not(:is(.eyebrow,.area-town-source,form *, .property-grid *, .booking-form-panel *, .leaflet-container *, .area-facts-tabs *)) {
+  font-family: var(--sans) !important;
+  font-size: var(--ze-type-reading-body) !important;
+  font-weight: var(--ze-type-body-weight) !important;
+  line-height: var(--ze-type-reading-line) !important;
+  color: #172027 !important;
+  hyphens: none !important;
+}
+.landing-typography :is(
+  .viewing-duration > p, .viewing-day-timeline article p, .viewing-prep-list article p,
+  .corporate-decision-grid article p, .corporate-process-grid article p,
+  .inland-profile-card p, .inland-town-highlights p, .inland-town-highlights li,
+  .inland-context .check-list > span, .inland-context .feature-panel p,
+  .inland-selection .feature-panel > p, .seo-landing-advisor p,
+  .book-card-body p, .area-town-guide .info-card p
+):not(:is(.eyebrow,form *, .property-grid *)) {
+  font-family: var(--sans) !important;
+  font-size: .9375rem !important;
+  font-weight: var(--ze-type-body-weight) !important;
+  line-height: 1.6 !important;
+  color: #172027 !important;
+  hyphens: none !important;
+}
+/* Preserve the existing size of the viewing-day and duration descriptions. */
+.landing-typography :is(.viewing-duration > p,.viewing-day-timeline article p,.viewing-prep-list article p):not(.eyebrow) {
+  font-size: 1rem !important;
+}
+.landing-typography :is(.page-hero,.hero,.image-hero) :is(p:not(.eyebrow),.hero-copy):not(form *) {
+  font-family: var(--sans) !important;
+  font-size: var(--ze-type-reading-lead) !important;
+  font-weight: var(--ze-type-body-weight) !important;
+  line-height: 1.65 !important;
+  color: #FCFBF8 !important;
+}
+.landing-typography :is(.book-band-body,.book-showcase-heading) > p:not(.eyebrow) {
+  font-family: var(--sans) !important;
+  font-size: var(--ze-type-reading-body) !important;
+  font-weight: var(--ze-type-body-weight) !important;
+  line-height: var(--ze-type-reading-line) !important;
+  /* Existing surface-specific foreground is retained. */
+}
+.landing-typography .buying-process-help-grid h3,
+.landing-typography .area-town-guide h3 {
+  font-family: var(--display) !important;
+  font-size: var(--ze-landing-h3) !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  margin-bottom: var(--ze-landing-h3-gap) !important;
+}
+.landing-typography .buying-process-common-mistakes,
+.landing-typography .buying-process-common-mistakes > .section-heading {
+  text-align: left !important;
+  align-items: flex-start !important;
+}
+.landing-typography .buying-process-common-mistakes > .section-heading,
+.landing-typography .buying-process-common-mistakes > .section-heading > :is(h2,p) {
+  width: 100%;
+  max-width: none !important;
+  margin-inline: 0 !important;
+}
+.landing-typography .inland-intro-copy > .eyebrow {
+  font-family: var(--sans) !important;
+  font-size: .75rem !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  color: #315E64 !important;
+}
+.landing-typography .area-town-source {
+  font-family: var(--sans) !important;
+  font-size: var(--ze-type-caption) !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  color: var(--ze-type-caption-color) !important;
+}
+.landing-typography :is(.section,.inland-intro,.inland-context,.inland-places,.inland-town-story,.inland-area-finder) p a[href]:not(:is(.text-button,.contact-button,.area-book-link,form *, .property-grid *, .book-grid *, .hero-actions *, .portal-actions *)),
+.landing-typography .seo-landing-advisor a[href]:not(.contact-button) {
+  color: #0B4F59 !important;
+  text-decoration: underline !important;
+  text-decoration-color: #719497 !important;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: 4px !important;
+}
+.landing-typography .seo-landing-advisor a[href]:not(.contact-button) {
+  font-weight: 400 !important;
+}
+.landing-typography :is(.section,.inland-intro,.inland-context,.inland-places,.inland-town-story,.inland-area-finder) p a[href]:not(:is(.text-button,.contact-button,form *, .property-grid *, .book-grid *, .hero-actions *, .portal-actions *)):hover,
+.landing-typography .seo-landing-advisor a[href]:not(.contact-button):hover {
+  text-decoration-color: #0B4F59 !important;
+}
+@media (max-width: 640px) {
+  .landing-typography .inland-intro-copy > .eyebrow { font-size: .6875rem !important; }
+}
