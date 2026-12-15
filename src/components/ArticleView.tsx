@@ -1150,6 +1150,8 @@ export function ArticleView({ article }: { article: Article }) {
                       const items = section.body?.slice(paragraphIndex).filter((line, i, lines) =>
                         i === 0 || lines.slice(0, i).every((previous) => previous.startsWith("• "))
                       ).filter((line) => line.startsWith("• ")) ?? [];
+                      const isCostPair = items.length === 2 && items.every((item) => /^• (Leilighet|Villa):\s/.test(item));
+                      if (isCostPair) return <dl className="editorial-cost-summary" key={paragraph}>{items.map((item) => { const colon = item.indexOf(":"); return <div key={item}><dt>{item.slice(2, colon)}</dt><dd>{renderInlineContent(item.slice(colon + 1).trim())}</dd></div>; })}</dl>;
                       return <ul className="article-bullets" key={paragraph}>{items.map((item) => {
                         const match = item.slice(2).match(/^([^:]+:)(.*)$/);
                         return <li key={item}>{match ? <><strong>{match[1]}</strong>{match[2]}</> : item.slice(2)}</li>;
@@ -1158,11 +1160,11 @@ export function ArticleView({ article }: { article: Article }) {
                     if (article.slug === "lopende-kostnader-eie-bolig-spania" &&
                         section.heading === "Hva koster det å eie bolig i Spania?" &&
                         paragraph.startsWith("Tabellen nedenfor sammenligner")) {
-                      return <div key={paragraph}>
-                        <p>{paragraph}</p>
+                      return <div className="editorial-table-group" key={paragraph}>
+                        <p className="editorial-table-intro">{renderInlineContent(paragraph)}</p>
                         {section.table && <CostArticleTable table={section.table} highlightTotals />}
-                        {section.tableNote && <p className="text-sm italic text-slate-600">{section.tableNote}</p>}
-                        {section.optionalTableIntro && <p className="mt-6">{section.optionalTableIntro}</p>}
+                        {section.tableNote && <p className="editorial-table-note">{renderInlineContent(section.tableNote)}</p>}
+                        {section.optionalTableIntro && <p className="editorial-table-intro">{renderInlineContent(section.optionalTableIntro)}</p>}
                         {section.optionalTable && <CostArticleTable table={section.optionalTable} />}
                       </div>;
                     }
