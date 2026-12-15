@@ -29,8 +29,8 @@ import "./contrast-standards.css";
 import "./area-reading-mobile.css";
 import "./area-facts.css";
 import "./cookie-consent.css";
-import "./sitewide-contrast.css";
 import "./brand-logo-update.css";
+import "./sitewide-contrast.css";
 
 const zenecoSans = Inter({
   subsets: ["latin"],
