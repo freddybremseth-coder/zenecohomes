@@ -759,7 +759,7 @@ h3,
   .region-typography > .section > div > p, .region-typography > .section > div > ul > li,
   .region-landing-grid > article > p, .region-landing-grid > div > p,
   .region-editorial-grid p, .region-proof-list p, .region-proof-list li,
-  .region-overview-copy > p, .area-profile-card p,
+  .area-profile-card p,
   .area-explorer-map-heading > p, .seo-landing-article > section > p,
   .seo-landing-article > section > ul > li, .seo-landing-article details > p,
   .faq-accordion details > p, .inland-intro-copy > p,
@@ -865,8 +865,12 @@ h3,
 
 /* Approved region card and corporate alignment refinements. */
 .areas-hub-v2.landing-typography .region-overview-card > .region-overview-copy > p {
+  font-family: var(--sans) !important;
   font-size: .9375rem !important;
+  font-weight: var(--ze-type-body-weight) !important;
   line-height: 1.6 !important;
+  color: #172027 !important;
+  hyphens: none !important;
 }
 .areas-hub-v2.landing-typography .region-town-links a {
   color: #0B4F59 !important;
