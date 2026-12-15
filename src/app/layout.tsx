@@ -30,6 +30,7 @@ import "./area-reading-mobile.css";
 import "./area-facts.css";
 import "./cookie-consent.css";
 import "./sitewide-contrast.css";
+import "./brand-logo-update.css";
 
 const zenecoSans = Inter({
   subsets: ["latin"],
@@ -59,9 +60,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   icons: {
-    icon: [{ url: "/assets/zeneco-mark.svg?v=20260926-3", type: "image/svg+xml" }],
-    shortcut: "/assets/zeneco-mark.svg?v=20260926-3",
-    apple: "/assets/zeneco-mark.svg?v=20260926-3",
+    icon: [{ url: "/icon.png", type: "image/png" }],
+    shortcut: "/icon.png",
+    apple: "/icon.png",
   },
   openGraph: {
     title: "Zen Eco Homes | Moderne nybygg i Spania",
