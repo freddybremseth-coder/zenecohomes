@@ -109,7 +109,7 @@ const body = `
 `;
 
 export default function FlytteTilSpaniaPage() {
-  return <main>
+  return <main className="editorial-typography">
     <SiteHeader languageLinks={homeLanguageLinks("no")} />
     <section className="page-hero compact-hero article-hero">
       <Link className="text-button light article-back-link" href="/guide">← Alle guider</Link>
