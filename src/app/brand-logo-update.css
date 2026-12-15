@@ -1,0 +1,41 @@
+/* Approved logo update — confined to the shared header. No typography or content changes. */
+.site-header .brand-logo-image {
+  display: block;
+  width: clamp(220px, 18vw, 250px);
+  max-width: calc(100vw - 128px);
+  height: auto;
+  object-fit: contain;
+}
+
+/* The approved dark wordmark stays on a light surface, including over hero images. */
+.site-header.over-hero {
+  background: rgba(252, 251, 248, 0.97);
+  border-bottom-color: var(--ze-line);
+  backdrop-filter: blur(20px) saturate(1.15);
+}
+
+.site-header.over-hero .brand-logo-dark {
+  display: block;
+  filter: none;
+}
+
+.site-header.over-hero .brand,
+.site-header.over-hero .nav,
+.site-header.over-hero .nav a,
+.site-header.over-hero .nav button,
+.site-header.over-hero .language-switcher a,
+.site-header.over-hero .mobile-menu-toggle {
+  color: var(--ze-ink);
+}
+
+.site-header.over-hero .nav-cta {
+  border-color: var(--ze-accent-text);
+  color: var(--ze-accent-text);
+}
+
+@media (max-width: 520px) {
+  .site-header .brand-logo-image {
+    width: min(190px, calc(100vw - 112px));
+    max-width: calc(100vw - 112px);
+  }
+}
