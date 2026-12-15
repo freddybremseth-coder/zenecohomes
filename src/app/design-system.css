@@ -547,3 +547,24 @@ h3,
   .buying-guide-typography .cornerstone-section .section-heading > h2 { font-size: var(--ze-type-h2); margin-bottom: 24px; }
   .buying-guide-typography .cornerstone-section .section-heading > h3 { font-size: var(--ze-type-h3); margin: 40px 0 16px; }
 }
+
+/* Approved follow-up corrections, scoped to the cost and buying guides. */
+.editorial-typography .article-main .editorial-cost-group { margin-block: var(--ze-type-block-gap); background: #F4F1EA; }
+.editorial-typography .article-main .editorial-cost-group > p { color: #172027; font-size: 1rem; line-height: 1.75; margin: 0 0 12px; }
+.editorial-typography .article-main .editorial-cost-group > .editorial-cost-summary { margin: 0; }
+.buying-guide-typography .cornerstone-experience > div > h2 {
+  font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.2; letter-spacing: var(--ze-type-heading-tracking); color: #172027; margin: 0 0 18px;
+}
+.buying-guide-typography .cornerstone-experience > div > p {
+  font-family: var(--sans); font-size: clamp(1rem, .95rem + .13vw, 1.0625rem); line-height: 1.75; color: #172027 !important; margin: 0 0 16px;
+}
+.buying-guide-typography > .cornerstone-section + .cornerstone-section { margin-top: var(--ze-type-section-gap); padding-top: 0; }
+@media (max-width: 640px) {
+  .buying-guide-typography .cornerstone-experience > div > h2 { font-size: var(--ze-type-h2); }
+  .buying-guide-typography .cornerstone-experience > div > p { margin-bottom: 20px; }
+}
+@media (min-width: 981px) {
+  .editorial-typography .article-main .editorial-cost-group > p { font-size: var(--ze-type-body); line-height: 1.8; }
+  .buying-guide-typography .cornerstone-experience > div > h2 { font-size: var(--ze-type-h2); margin-bottom: 24px; }
+  .buying-guide-typography .cornerstone-experience > div > p { font-size: var(--ze-type-body); line-height: 1.8; margin-bottom: var(--ze-type-paragraph-gap); }
+}
