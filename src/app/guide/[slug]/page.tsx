@@ -76,7 +76,7 @@ export default async function GuideArticlePage({ params }: PageProps) {
 .bank-guide-typography-pilot .article-main h2 { font-size: clamp(1.75rem, 1.375rem + 1vw, 2.25rem); line-height: 1.2; margin: 0 0 16px; }
 .bank-guide-typography-pilot .article-section h3 { font-size: clamp(1.4375rem, 1.3rem + .375vw, 1.625rem); line-height: 1.25; margin: 28px 0 12px; }
 .bank-guide-typography-pilot .article-section h4 { font-family: var(--font-sans), sans-serif; font-size: clamp(1.125rem, 1.08rem + .13vw, 1.1875rem); font-weight: 600; line-height: 1.4; margin: 24px 0 10px; }
-.bank-guide-typography-pilot .article-section > p a, .bank-guide-typography-pilot .article-intro > p a, .bank-guide-typography-pilot .article-bullets a { color: #0B4F59; text-decoration: underline; }
+.bank-guide-typography-pilot .article-section > p a, .bank-guide-typography-pilot .article-intro > p a, .bank-guide-typography-pilot .article-bullets a { color: #0B4F59; text-decoration: underline; text-decoration-color: #719497; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .bank-guide-typography-pilot .article-main figcaption, .bank-guide-typography-pilot .article-main .article-table-caption { font-size: .8125rem; line-height: 1.5; }
 @media (max-width: 640px) {
 .bank-guide-typography-pilot .article-hero, .bank-guide-typography-pilot .article-shell { padding-inline: 20px; }
@@ -85,7 +85,21 @@ export default async function GuideArticlePage({ params }: PageProps) {
 .bank-guide-typography-pilot .article-main h2 { margin-bottom: 14px; }
 .bank-guide-typography-pilot .article-section h3 { margin-top: 24px; }
 .bank-guide-typography-pilot .article-section h4 { margin-top: 20px; }
-}`}</style>
+}
+.bank-guide-typography-pilot .article-main :is(.article-intro, .article-section) > p, .bank-guide-typography-pilot .article-main .article-bullets li { color: #172027 !important; }
+.bank-guide-typography-pilot .article-section > p a:hover, .bank-guide-typography-pilot .article-intro > p a:hover, .bank-guide-typography-pilot .article-bullets a:hover { text-decoration-color: #0B4F59; }
+@media (min-width: 981px) {
+.bank-guide-typography-pilot .article-hero h1 { font-size: 3.25rem; }
+.bank-guide-typography-pilot .article-hero > p:not(.eyebrow), .bank-guide-typography-pilot .article-intro > p { font-size: 1.25rem; }
+.bank-guide-typography-pilot .article-section > p, .bank-guide-typography-pilot .article-bullets li { font-size: 1.125rem; line-height: 1.8; }
+.bank-guide-typography-pilot .article-intro > p, .bank-guide-typography-pilot .article-section > p { margin-bottom: 22px; }
+.bank-guide-typography-pilot .article-intro > p:last-child, .bank-guide-typography-pilot .article-section > p:last-child { margin-bottom: 0; }
+.bank-guide-typography-pilot .article-section { margin-top: 56px; }
+.bank-guide-typography-pilot .article-main h2 { font-size: 2.375rem; margin-bottom: 20px; }
+.bank-guide-typography-pilot .article-section h3 { font-size: 1.75rem; margin: 36px 0 16px; }
+.bank-guide-typography-pilot .article-section h4 { font-size: 1.25rem; margin: 28px 0 12px; }
+}
+`}</style>
         </div>
       ) : <ArticleView article={article} />}
       <Footer />
