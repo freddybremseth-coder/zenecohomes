@@ -568,3 +568,13 @@ h3,
   .buying-guide-typography .cornerstone-experience > div > h2 { font-size: var(--ze-type-h2); margin-bottom: 24px; }
   .buying-guide-typography .cornerstone-experience > div > p { font-size: var(--ze-type-body); line-height: 1.8; margin-bottom: var(--ze-type-paragraph-gap); }
 }
+
+/* Cost guide only: lighter body-weight pilot; preserve headings and emphasis. */
+.editorial-typography.cost-guide-weight-pilot .article-main :is(.article-intro > p, .article-section > p, .editorial-table-intro, .article-bullets > li, .faq-accordion details > p, .article-next-steps > ol > li) {
+  font-weight: 300;
+}
+@media (min-width: 981px) {
+  .editorial-typography.cost-guide-weight-pilot .article-main .editorial-cost-group {
+    max-width: 480px;
+  }
+}
