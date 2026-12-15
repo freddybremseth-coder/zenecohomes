@@ -68,7 +68,7 @@ export default async function InlandTownPage({ params }: { params: Promise<{ ste
   const areaFacts = getTownAreaFacts(town.name, { includePriceHistory: false });
 
   return (
-    <main className="inland-theme inland-journal inland-town-page">
+    <main className="inland-theme inland-journal inland-town-page landing-typography">
       <SiteHeader locale="no" languageLinks={homeLanguageLinks("no")} />
 
       <section className="hero inland-hero town-hero">
