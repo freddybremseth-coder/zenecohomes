@@ -136,9 +136,9 @@
     box-sizing: border-box;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    height: auto;
+    height: 380px;
     min-height: 380px;
-    max-height: none;
+    max-height: 380px;
   }
 
   .areas-hub-v2 .region-overview-card > .region-overview-image {
@@ -171,7 +171,7 @@
     overflow: visible;
     position: relative;
     z-index: 1;
-    padding: clamp(24px, 2.4vw, 36px);
+    padding: clamp(18px, 2vw, 28px);
   }
 
   .areas-hub-v2 .region-overview-card > .region-overview-copy p {
