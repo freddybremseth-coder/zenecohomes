@@ -667,14 +667,4 @@ h3,
     padding-bottom: 110px;
   }
 }
-.cornerstone-guide.buying-guide-typography .cornerstone-section .section-heading {
-  width: 100%;
-  max-width: var(--ze-type-reading-width);
-  margin-left: 0;
-}
-.cornerstone-guide.buying-guide-typography .cornerstone-section .section-heading > p:not(.eyebrow),
-.cornerstone-guide.buying-guide-typography .cornerstone-experience > div > p,
-.cornerstone-guide.buying-guide-typography .cornerstone-experience > div > h2,
-.cornerstone-guide.buying-guide-typography .faq-accordion details > p {
-  max-width: var(--ze-type-reading-width);
-}
+
