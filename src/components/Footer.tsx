@@ -210,7 +210,7 @@ export function Footer({
       <div className="footer-2027-main">
         <div className="footer-2027-brand">
           <Link className="footer-wordmark" href={locale === "no" ? "/" : `/${locale}`} aria-label="Zen Eco Homes">
-            <img src="/Zen%20Eco%20Homes.png" alt="Zen Eco Homes" width={1884} height={360} />
+            <img src="/zenecohomes-logo.png" alt="Zen Eco Homes" width={1884} height={715} />
           </Link>
           <p>{TAGLINE[locale]}</p>
           <small>{SUBLINE[locale]}</small>
