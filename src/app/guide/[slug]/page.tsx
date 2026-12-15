@@ -58,6 +58,35 @@ export default async function GuideArticlePage({ params }: PageProps) {
           </nav>
           <SpainAreaGuide />
         </div>
+      ) : slug === "spansk-bankkonto-valutaveksling" ? (
+        <div className="bank-guide-typography-pilot">
+          <ArticleView article={article} />
+          <style>{`.bank-guide-typography-pilot { font-family: var(--font-sans), sans-serif; }
+.bank-guide-typography-pilot .article-hero h1, .bank-guide-typography-pilot .article-main h2, .bank-guide-typography-pilot .article-main h3 { font-family: var(--font-display), serif; font-weight: 500; max-width: 100%; }
+.bank-guide-typography-pilot .article-hero h1 { font-size: clamp(2.25rem, 1.5rem + 2vw, 3.25rem); line-height: 1.12; max-width: 800px; margin-bottom: 24px; }
+.bank-guide-typography-pilot .article-hero > p:not(.eyebrow) { max-width: 800px; font-size: clamp(1.0625rem, .97rem + .25vw, 1.1875rem); line-height: 1.65; margin-top: 0; }
+.bank-guide-typography-pilot .article-main { max-width: 800px; color: #172027; }
+.bank-guide-typography-pilot .article-intro, .bank-guide-typography-pilot .article-section, .bank-guide-typography-pilot .article-faq, .bank-guide-typography-pilot .article-next-steps { max-width: 100%; }
+.bank-guide-typography-pilot .article-intro { padding-bottom: 0; }
+.bank-guide-typography-pilot .article-intro > p, .bank-guide-typography-pilot .article-section > p, .bank-guide-typography-pilot .article-bullets li { font-size: clamp(1rem, .95rem + .13vw, 1.0625rem); line-height: 1.75; color: #172027; }
+.bank-guide-typography-pilot .article-intro > p { font-size: clamp(1.0625rem, .97rem + .25vw, 1.1875rem); line-height: 1.65; }
+.bank-guide-typography-pilot .article-intro > p, .bank-guide-typography-pilot .article-section > p { margin: 0 0 16px; }
+.bank-guide-typography-pilot .article-intro > p:last-child, .bank-guide-typography-pilot .article-section > p:last-child { margin-bottom: 0; }
+.bank-guide-typography-pilot .article-section { margin-top: 40px; padding-top: 0; }
+.bank-guide-typography-pilot .article-main h2 { font-size: clamp(1.75rem, 1.375rem + 1vw, 2.25rem); line-height: 1.2; margin: 0 0 16px; }
+.bank-guide-typography-pilot .article-section h3 { font-size: clamp(1.4375rem, 1.3rem + .375vw, 1.625rem); line-height: 1.25; margin: 28px 0 12px; }
+.bank-guide-typography-pilot .article-section h4 { font-family: var(--font-sans), sans-serif; font-size: clamp(1.125rem, 1.08rem + .13vw, 1.1875rem); font-weight: 600; line-height: 1.4; margin: 24px 0 10px; }
+.bank-guide-typography-pilot .article-section > p a, .bank-guide-typography-pilot .article-intro > p a, .bank-guide-typography-pilot .article-bullets a { color: #0B4F59; text-decoration: underline; }
+.bank-guide-typography-pilot .article-main figcaption, .bank-guide-typography-pilot .article-main .article-table-caption { font-size: .8125rem; line-height: 1.5; }
+@media (max-width: 640px) {
+.bank-guide-typography-pilot .article-hero, .bank-guide-typography-pilot .article-shell { padding-inline: 20px; }
+.bank-guide-typography-pilot .article-hero h1 { margin-bottom: 20px; }
+.bank-guide-typography-pilot .article-section { margin-top: 32px; }
+.bank-guide-typography-pilot .article-main h2 { margin-bottom: 14px; }
+.bank-guide-typography-pilot .article-section h3 { margin-top: 24px; }
+.bank-guide-typography-pilot .article-section h4 { margin-top: 20px; }
+}`}</style>
+        </div>
       ) : <ArticleView article={article} />}
       <Footer />
     </main>
