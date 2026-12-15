@@ -99,6 +99,21 @@ export default async function GuideArticlePage({ params }: PageProps) {
 .bank-guide-typography-pilot .article-section h3 { font-size: 1.75rem; margin: 36px 0 16px; }
 .bank-guide-typography-pilot .article-section h4 { font-size: 1.25rem; margin: 28px 0 12px; }
 }
+
+.bank-guide-typography-pilot .article-hero h1, .bank-guide-typography-pilot .article-main h2 { letter-spacing: -0.025em; }
+.bank-guide-typography-pilot :is(.article-hero, .article-shell) :is(h1,h2,h3,h4,p,li) { hyphens: none !important; -webkit-hyphens: none !important; word-break: normal; overflow-wrap: normal; }
+@media (max-width: 640px) {
+.bank-guide-typography-pilot .article-intro > p, .bank-guide-typography-pilot .article-section > p { margin-bottom: 20px; }
+.bank-guide-typography-pilot .article-section { margin-top: 40px; }
+.bank-guide-typography-pilot .article-main h2 { margin-bottom: 18px; }
+.bank-guide-typography-pilot .article-section h3 { margin-top: 28px; }
+}
+@media (min-width: 981px) {
+.bank-guide-typography-pilot .article-intro > p, .bank-guide-typography-pilot .article-section > p { margin-bottom: 26px; }
+.bank-guide-typography-pilot .article-section { margin-top: 64px; }
+.bank-guide-typography-pilot .article-main h2 { margin-bottom: 24px; }
+.bank-guide-typography-pilot .article-section h3 { margin-top: 40px; }
+}
 `}</style>
         </div>
       ) : <ArticleView article={article} />}
