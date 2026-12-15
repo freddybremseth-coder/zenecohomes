@@ -1145,6 +1145,22 @@ export function ArticleView({ article }: { article: Article }) {
                     </div>
                   )}
                   {section.body?.map((paragraph, paragraphIndex) => {
+                    if (article.slug === "lopende-kostnader-eie-bolig-spania") {
+                      const body = section.body ?? [];
+                      const isCostHeading = (line: string) => /^(Anslåtte årlige (?:strøm|vann)kostnader:|Anslåtte årlige kostnader:|Anbefalt årlig avsetning:)$/.test(line);
+                      const isCostRow = (line: string) => /^(Leilighet|Villa):\s+.+/.test(line);
+                      const hasPair = (index: number) => isCostHeading(body[index] ?? "") && isCostRow(body[index + 1] ?? "") && isCostRow(body[index + 2] ?? "") && body[index + 1].split(":")[0] !== body[index + 2].split(":")[0];
+                      if (hasPair(paragraphIndex)) {
+                        return <div className="editorial-cost-group" key={paragraph}>
+                          <p><strong>{paragraph}</strong></p>
+                          <dl className="editorial-cost-summary">{body.slice(paragraphIndex + 1, paragraphIndex + 3).map((item) => {
+                            const colon = item.indexOf(":");
+                            return <div key={item}><dt>{item.slice(0, colon)}</dt><dd>{renderInlineContent(item.slice(colon + 1).trim())}</dd></div>;
+                          })}</dl>
+                        </div>;
+                      }
+                      if (hasPair(paragraphIndex - 1) || hasPair(paragraphIndex - 2)) return null;
+                    }
                     if (article.slug === "lopende-kostnader-eie-bolig-spania" && paragraph.startsWith("• ")) {
                       if (paragraphIndex > 0 && section.body?.[paragraphIndex - 1]?.startsWith("• ")) return null;
                       const items = section.body?.slice(paragraphIndex).filter((line, i, lines) =>
