@@ -113,7 +113,7 @@ export default async function BuyInSpainGuidePage() {
   };
 
   return (
-    <main id="main-content" className="cornerstone-guide">
+    <main id="main-content" className="cornerstone-guide buying-guide-typography">
       <SiteHeader languageLinks={languageLinks} />
       <script
         type="application/ld+json"
