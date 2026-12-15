@@ -56,7 +56,7 @@ export default function BuyingProcessPage() {
   };
 
   return (
-    <main className="buying-process-page">
+    <main className="buying-process-page landing-typography">
       <SiteHeader languageLinks={homeLanguageLinks("no")} />
       <script
         type="application/ld+json"
