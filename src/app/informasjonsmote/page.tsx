@@ -35,7 +35,7 @@ function upcomingMeetings() {
 export default function InformationMeetingPage() {
   const meetings = upcomingMeetings();
   return (
-    <main className="info-meetings-page">
+    <main className="info-meetings-page landing-typography">
       <SiteHeader locale="no" languageLinks={homeLanguageLinks("no")} />
       <section className="page-hero compact-hero">
         <p className="eyebrow">Gratis · Digitalt via Google Meet</p>

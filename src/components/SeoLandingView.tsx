@@ -67,7 +67,7 @@ export function SeoLandingView({ page, locale, eq, guideMeta }: Props) {
     : undefined;
 
   return (
-    <main lang={htmlLang[locale]} className={locale === "no" && page.slug === "guide/nybygg-i-spania" ? "editorial-typography" : undefined}>
+    <main lang={htmlLang[locale]} className={locale === "no" ? (page.slug === "guide/nybygg-i-spania" ? "editorial-typography" : "landing-typography") : undefined}>
       <SiteHeader locale={locale} languageLinks={languageLinks} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />

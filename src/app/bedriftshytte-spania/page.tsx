@@ -69,7 +69,7 @@ export default async function CorporateHomesPage() {
     .slice(0, 3);
 
   return (
-    <main className="corporate-page">
+    <main className="corporate-page landing-typography">
       <SiteHeader locale="no" />
       <section className="image-hero corporate-hero" id="main-content" tabIndex={-1}>
         <Image

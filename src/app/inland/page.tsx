@@ -123,7 +123,7 @@ export default async function InlandPage() {
   };
 
   return (
-    <main className="inland-theme inland-journal">
+    <main className="inland-theme inland-journal landing-typography">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SiteHeader locale="no" languageLinks={homeLanguageLinks("no")} />
 

@@ -23,7 +23,7 @@ const day = [
 
 export default function ViewingTripPage() {
   return (
-    <main className="viewing-trip-page">
+    <main className="viewing-trip-page landing-typography">
       <SiteHeader languageLinks={homeLanguageLinks("no")} />
 
       <section className="page-hero compact-hero">

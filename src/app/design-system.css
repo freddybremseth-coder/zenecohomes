@@ -668,3 +668,86 @@ h3,
   }
 }
 
+
+/* Norwegian landing pages: reuse editorial type tokens, preserve layout and components. */
+.landing-typography {
+  --ze-landing-h3: var(--ze-type-h3);
+  --ze-landing-h4: var(--ze-type-h4);
+  --ze-landing-h2-gap: 24px;
+  --ze-landing-h3-gap: 16px;
+}
+@media (max-width: 640px) {
+  .landing-typography {
+    --ze-landing-h3: 1.4375rem;
+    --ze-landing-h4: 1.125rem;
+    --ze-landing-h2-gap: 18px;
+    --ze-landing-h3-gap: 12px;
+  }
+}
+.landing-typography > section :is(h1,h2,h3,h4):not(:is(form *, .property-grid *, .book-grid *, .area-facts *, .area-facts-tabs *, .leaflet-container *, .booking-form-panel *, .region-overview-card *, .area-profile-card *, .inland-place *, .info-card *, .corporate-decision-grid *, .corporate-process-grid *, .viewing-prep-list *, .viewing-day-timeline *, .region-editorial-grid *, .buying-process-help-grid *)) {
+  font-family: var(--display) !important;
+  font-weight: 500 !important;
+  hyphens: none !important;
+  overflow-wrap: break-word;
+  letter-spacing: var(--ze-type-heading-tracking);
+}
+.landing-typography > section h1 {
+  font-size: var(--ze-type-h1) !important;
+  line-height: 1.12 !important;
+}
+.landing-typography > section :is(h2,h3,h4):not(:is(form *, .property-grid *, .book-grid *, .area-facts *, .area-facts-tabs *, .leaflet-container *, .booking-form-panel *, .region-overview-card *, .area-profile-card *, .inland-place *, .info-card *, .corporate-decision-grid *, .corporate-process-grid *, .viewing-prep-list *, .viewing-day-timeline *, .region-editorial-grid *, .buying-process-help-grid *)) {
+  margin-bottom: var(--ze-landing-h2-gap) !important;
+}
+.landing-typography > section h2:not(:is(form *, .property-grid *, .book-grid *, .area-facts *, .area-facts-tabs *, .leaflet-container *, .booking-form-panel *, .info-card *)) {
+  font-size: var(--ze-type-h2) !important;
+  line-height: 1.2 !important;
+}
+.landing-typography :is(.area-town-guide,.seo-landing-article,.region-typography > .section) h3:not(:is(article:not(.seo-landing-article) *, .property-grid *, .book-grid *, form *)) {
+  font-size: var(--ze-landing-h3) !important;
+  line-height: 1.25 !important;
+  margin-bottom: var(--ze-landing-h3-gap) !important;
+}
+.landing-typography :is(.area-town-guide,.seo-landing-article) h4 {
+  font-family: var(--sans) !important;
+  font-size: var(--ze-landing-h4) !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+}
+.landing-typography :is(.page-hero > p,.corporate-hero-inner > p,.hero-content > .hero-copy):not(.eyebrow) {
+  font-family: var(--sans) !important;
+  font-size: var(--ze-type-reading-lead) !important;
+  font-weight: var(--ze-type-body-weight) !important;
+  line-height: 1.65 !important;
+}
+.landing-typography :is(
+  .section-heading > p, .section > p, .section.split > div > p,
+  .area-town-guide > p, .area-town-buyer-checklist > li,
+  .region-typography > .section > div > p,
+  .region-typography > .section > div > ul > li,
+  .region-landing-grid > article > p,
+  .seo-landing-article > section > p, .seo-landing-article > section > ul > li,
+  .seo-landing-article details > p, .faq-accordion details > p,
+  .inland-intro-copy > p, .inland-context > div > p,
+  .inland-town-story-body > p, .inland-town-story-heading > p,
+  .viewing-prep > div > p, .viewing-evaluation-copy > p,
+  .buying-process-portraits-copy > p, .buying-process-common-mistakes > div > p,
+  .contact-section > div > p
+):not(:is(.eyebrow,.area-town-source,.property-grid *, .book-grid *,form *, .booking-form-panel *, .area-facts-tabs *, .leaflet-container *)) {
+  font-family: var(--sans) !important;
+  font-size: var(--ze-type-reading-body) !important;
+  font-weight: var(--ze-type-body-weight) !important;
+  line-height: var(--ze-type-reading-line) !important;
+  hyphens: none !important;
+}
+.landing-typography :is(
+  .section-heading > p, .section > p, .section.split > div > p,
+  .area-town-guide > p, .region-typography > .section > div > p,
+  .seo-landing-article > section > p, .inland-intro-copy > p,
+  .inland-context > div > p, .inland-town-story-body > p,
+  .viewing-prep > div > p, .viewing-evaluation-copy > p
+):not(:is(.eyebrow,.area-town-source,form *, .property-grid *, .book-grid *)):has(+ p:not(.eyebrow)) {
+  margin-bottom: var(--ze-type-paragraph-gap) !important;
+}
+@media (min-width: 981px) {
+  .landing-typography > section h1 { text-wrap: balance; }
+}
