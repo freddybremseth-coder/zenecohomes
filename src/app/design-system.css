@@ -408,3 +408,79 @@ h3,
 }
 .footer-2027-network a:hover,
 .footer-2027-network a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:3px}
+
+
+/* Shared editorial typography: approved bank-guide pilot. */
+:root {
+  --ze-type-h1: 4rem;
+  --ze-type-h2: 2.75rem;
+  --ze-type-h3: 1.75rem;
+  --ze-type-h4: 1.25rem;
+  --ze-type-intro: 1.25rem;
+  --ze-type-body: 1.125rem;
+  --ze-type-paragraph-gap: 26px;
+  --ze-type-section-gap: 64px;
+  --ze-type-heading-tracking: -0.025em;
+}
+@media (max-width: 640px) {
+  :root {
+    --ze-type-h1: 2.5rem;
+    --ze-type-h2: 2rem;
+    --ze-type-paragraph-gap: 20px;
+    --ze-type-section-gap: 40px;
+  }
+}
+.editorial-typography { font-family: var(--font-sans), sans-serif; }
+.editorial-typography .article-hero h1, .editorial-typography .article-main h2, .editorial-typography .article-main h3 { font-family: var(--font-display), serif; font-weight: 500; max-width: 100%; }
+.editorial-typography .article-hero h1 { font-size: clamp(2.25rem, 1.5rem + 2vw, 3.25rem); line-height: 1.12; max-width: 800px; margin-bottom: 24px; }
+.editorial-typography .article-hero > p:not(.eyebrow) { max-width: 800px; font-size: clamp(1.0625rem, .97rem + .25vw, 1.1875rem); line-height: 1.65; margin-top: 0; }
+.editorial-typography .article-main { max-width: 800px; color: #172027; }
+.editorial-typography .article-intro, .editorial-typography .article-section, .editorial-typography .article-faq, .editorial-typography .article-next-steps { max-width: 100%; }
+.editorial-typography .article-intro { padding-bottom: 0; }
+.editorial-typography .article-intro > p, .editorial-typography .article-section > p, .editorial-typography .article-bullets li { font-size: clamp(1rem, .95rem + .13vw, 1.0625rem); line-height: 1.75; color: #172027; }
+.editorial-typography .article-intro > p { font-size: clamp(1.0625rem, .97rem + .25vw, 1.1875rem); line-height: 1.65; }
+.editorial-typography .article-intro > p, .editorial-typography .article-section > p { margin: 0 0 16px; }
+.editorial-typography .article-intro > p:last-child, .editorial-typography .article-section > p:last-child { margin-bottom: 0; }
+.editorial-typography .article-section { margin-top: 40px; padding-top: 0; }
+.editorial-typography .article-main h2 { font-size: clamp(1.75rem, 1.375rem + 1vw, 2.25rem); line-height: 1.2; margin: 0 0 16px; }
+.editorial-typography .article-section h3 { font-size: clamp(1.4375rem, 1.3rem + .375vw, 1.625rem); line-height: 1.25; margin: 28px 0 12px; }
+.editorial-typography .article-section h4 { font-family: var(--font-sans), sans-serif; font-size: clamp(1.125rem, 1.08rem + .13vw, 1.1875rem); font-weight: 600; line-height: 1.4; margin: 24px 0 10px; }
+.editorial-typography .article-section > p a, .editorial-typography .article-intro > p a, .editorial-typography .article-bullets a { color: #0B4F59; text-decoration: underline; text-decoration-color: #719497; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.editorial-typography .article-main figcaption, .editorial-typography .article-main .article-table-caption { font-size: .8125rem; line-height: 1.5; }
+@media (max-width: 640px) {
+.editorial-typography .article-hero, .editorial-typography .article-shell { padding-inline: 20px; }
+.editorial-typography .article-hero h1 { font-size: var(--ze-type-h1); margin-bottom: 20px; }
+.editorial-typography .article-section { margin-top: 32px; }
+.editorial-typography .article-main h2 { font-size: var(--ze-type-h2); margin-bottom: 14px; }
+.editorial-typography .article-section h3 { margin-top: 24px; }
+.editorial-typography .article-section h4 { margin-top: 20px; }
+}
+.editorial-typography .article-main :is(.article-intro, .article-section) > p, .editorial-typography .article-main .article-bullets li { color: #172027 !important; }
+.editorial-typography .article-section > p a:hover, .editorial-typography .article-intro > p a:hover, .editorial-typography .article-bullets a:hover { text-decoration-color: #0B4F59; }
+@media (min-width: 981px) {
+.editorial-typography .article-hero h1 { font-size: var(--ze-type-h1); }
+.editorial-typography .article-hero > p:not(.eyebrow), .editorial-typography .article-intro > p { font-size: var(--ze-type-intro); }
+.editorial-typography .article-section > p, .editorial-typography .article-bullets li { font-size: var(--ze-type-body); line-height: 1.8; }
+.editorial-typography .article-intro > p, .editorial-typography .article-section > p { margin-bottom: 22px; }
+.editorial-typography .article-intro > p:last-child, .editorial-typography .article-section > p:last-child { margin-bottom: 0; }
+.editorial-typography .article-section { margin-top: 56px; }
+.editorial-typography .article-main h2 { font-size: var(--ze-type-h2); margin-bottom: 20px; }
+.editorial-typography .article-section h3 { font-size: var(--ze-type-h3); margin: 36px 0 16px; }
+.editorial-typography .article-section h4 { font-size: var(--ze-type-h4); margin: 28px 0 12px; }
+}
+
+.editorial-typography .article-hero h1, .editorial-typography .article-main h2 { letter-spacing: var(--ze-type-heading-tracking); }
+.editorial-typography :is(.article-hero, .article-shell) :is(h1,h2,h3,h4,p,li) { hyphens: none !important; -webkit-hyphens: none !important; word-break: normal; overflow-wrap: normal; }
+@media (max-width: 640px) {
+.editorial-typography .article-intro > p, .editorial-typography .article-section > p { margin-bottom: 20px; }
+.editorial-typography .article-section { margin-top: 40px; }
+.editorial-typography .article-main h2 { margin-bottom: 18px; }
+.editorial-typography .article-section h3 { margin-top: 28px; }
+}
+@media (min-width: 981px) {
+.editorial-typography .article-intro > p, .editorial-typography .article-section > p { margin-bottom: var(--ze-type-paragraph-gap); }
+.editorial-typography .article-section { margin-top: var(--ze-type-section-gap); }
+.editorial-typography .article-main h2 { margin-bottom: 24px; }
+.editorial-typography .article-section h3 { margin-top: 40px; }
+}
+

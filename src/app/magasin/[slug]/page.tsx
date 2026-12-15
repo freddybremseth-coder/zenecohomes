@@ -143,7 +143,7 @@ export default async function ArticlePage({ params }: PageProps) {
   return (
     <main>
       <SiteHeader languageLinks={homeLanguageLinks("no")} />
-      <ArticleView article={article} />
+      <div className="editorial-typography"><ArticleView article={article} /></div>
       <Footer />
     </main>
   );
