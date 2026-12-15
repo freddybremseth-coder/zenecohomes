@@ -865,7 +865,7 @@ h3,
 
 /* Approved region card and corporate alignment refinements. */
 .areas-hub-v2.landing-typography .region-overview-card > .region-overview-copy > p {
-  font-size: 1rem !important;
+  font-size: .9375rem !important;
   line-height: 1.6 !important;
 }
 .areas-hub-v2.landing-typography .region-town-links a {
@@ -891,5 +891,20 @@ h3,
 @media (max-width: 640px) {
   .corporate-page.landing-typography .corporate-decision-grid:has(> article:nth-child(3):last-child) {
     grid-template-columns: minmax(0,1fr);
+  }
+}
+
+/* Area overview only: avoid double vertical spacing between editorial sections. */
+.areas-hub-v2.landing-typography > .section[aria-labelledby="area-choice-heading"],
+.areas-hub-v2.landing-typography > .section[aria-labelledby="area-expertise-heading"],
+.areas-hub-v2.landing-typography > .section[aria-labelledby="area-visit-heading"] {
+  padding-block: 32px !important;
+  margin-block: 0 !important;
+}
+@media (max-width: 640px) {
+  .areas-hub-v2.landing-typography > .section[aria-labelledby="area-choice-heading"],
+  .areas-hub-v2.landing-typography > .section[aria-labelledby="area-expertise-heading"],
+  .areas-hub-v2.landing-typography > .section[aria-labelledby="area-visit-heading"] {
+    padding-block: 20px !important;
   }
 }
