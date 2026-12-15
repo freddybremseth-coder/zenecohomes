@@ -93,9 +93,9 @@ export default async function ArticlePage({ params }: PageProps) {
 
   if (cmsPost && !cmsPost.id.startsWith("fallback-")) {
     return (
-      <main>
+      <main className="editorial-typography">
         <SiteHeader languageLinks={homeLanguageLinks("no")} />
-        <section className="page-hero compact-hero">
+        <section className="page-hero compact-hero article-hero">
           <p className="eyebrow">Magasin</p>
           <h1>{cmsPost.title}</h1>
           <p>{cmsPost.summary || "Innsikt, guider og tryggere beslutningsstotte for boligkjopere i Spania."}</p>
@@ -120,14 +120,14 @@ export default async function ArticlePage({ params }: PageProps) {
                 className="mb-10 aspect-[16/9] w-full rounded-2xl object-cover"
               />
             ) : null}
-            <MarkdownArticle
+            <div className="cms-editorial-body"><MarkdownArticle
               markdown={cmsPost.markdown}
               attributionSlug={
                 cmsPost.tags.includes("marked-akkurat-na") || cmsPost.tags.includes("nexus-editorial-signal")
                   ? cmsPost.slug
                   : undefined
               }
-            />
+            /></div>
           </div>
         </section>
         <Footer />

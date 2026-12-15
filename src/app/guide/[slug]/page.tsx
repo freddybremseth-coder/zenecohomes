@@ -38,7 +38,7 @@ export default async function GuideArticlePage({ params }: PageProps) {
     <main>
       <SiteHeader languageLinks={homeLanguageLinks("no")} />
       {slug === "omradeguide-eiendomskjop-i-spania" ? (
-        <div className="cornerstone-guide">
+        <div className="cornerstone-guide editorial-typography">
           <section className="page-hero compact-hero image-hero cornerstone-hero area-guide-hero">
             <Image className="area-guide-hero-image" src="/assets/areas.jpg" alt="" fill priority quality={50} sizes="100vw" aria-hidden="true" />
             <div className="cornerstone-hero-layout">
@@ -58,7 +58,7 @@ export default async function GuideArticlePage({ params }: PageProps) {
           </nav>
           <SpainAreaGuide />
         </div>
-      ) : <div className={slug === "lopende-kostnader-eie-bolig-spania" ? "editorial-typography cost-guide-weight-pilot" : "editorial-typography"}><ArticleView article={article} /></div>}
+      ) : <div className="editorial-typography"><ArticleView article={article} /></div>}
       <Footer />
     </main>
   );

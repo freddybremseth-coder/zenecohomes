@@ -569,12 +569,28 @@ h3,
   .buying-guide-typography .cornerstone-experience > div > p { font-size: var(--ze-type-body); line-height: 1.8; margin-bottom: var(--ze-type-paragraph-gap); }
 }
 
-/* Cost guide only: lighter body-weight pilot; preserve headings and emphasis. */
-.editorial-typography.cost-guide-weight-pilot .article-main :is(.article-intro > p, .article-section > p, .editorial-table-intro, .article-bullets > li, .faq-accordion details > p, .article-next-steps > ol > li) {
-  font-weight: 300;
-}
+
+/* Approved editorial standard: shared body weight and custom reading templates. */
+:root { --ze-type-body-weight: 300; --ze-type-reading-width: 800px; }
+.editorial-typography .article-main :is(.article-intro > p,.article-section > p,.editorial-table-intro,.article-bullets > li,.faq-accordion details > p,.article-next-steps > ol > li),
+.editorial-typography .article-hero > p:not(.eyebrow),
+.buying-guide-typography :is(.cornerstone-hero-copy > p:not(.eyebrow),.section-heading > p:not(.eyebrow):not(.article-item-title),.cornerstone-experience > div > p,.article-bullets > li,.faq-accordion details > p) { font-weight: var(--ze-type-body-weight); }
+@media (min-width: 981px) { .editorial-typography .article-main .editorial-cost-group { max-width: 480px; } }
+.editorial-typography :is(.flytte-guide-content,.cms-editorial-body,.area-guide-article,.seo-landing-article) { max-width: var(--ze-type-reading-width); }
+.editorial-typography :is(.flytte-guide-content > div,.cms-editorial-body,.area-guide-article,.seo-landing-article) :is(p:not(.eyebrow),li):not(:is(td *,th *,form *, .article-table-caption,.article-table-note,.article-table-card *)) { font-family: var(--sans); font-weight: var(--ze-type-body-weight); font-size: clamp(1rem,.95rem + .13vw,1.0625rem) !important; line-height: 1.75 !important; color: #172027 !important; }
+.editorial-typography :is(.flytte-guide-content > div,.cms-editorial-body,.area-guide-article,.seo-landing-article) p:not(.eyebrow):not(:is(td *,th *,form *, .article-table-caption,.article-table-note)) { margin: 0 0 var(--ze-type-paragraph-gap); }
+.editorial-typography :is(.flytte-guide-content > div,.cms-editorial-body,.area-guide-article,.seo-landing-article) :is(h2,h3):not(:is(form *,summary *)) { font-family: var(--display); font-weight: 500; color: #172027; max-width: 100%; }
+.editorial-typography :is(.flytte-guide-content > div,.cms-editorial-body,.area-guide-article,.seo-landing-article) h2:not(:is(form *,summary *)) { font-size: var(--ze-type-h2) !important; line-height: 1.2 !important; letter-spacing: var(--ze-type-heading-tracking); margin: var(--ze-type-section-gap) 0 18px !important; }
+.editorial-typography :is(.flytte-guide-content > div,.cms-editorial-body,.area-guide-article,.seo-landing-article) h3:not(:is(form *,summary *)) { font-size: clamp(1.4375rem,2.4vw,1.75rem); line-height: 1.25; margin: 28px 0 12px; }
+.editorial-typography :is(.flytte-guide-content > div,.cms-editorial-body,.area-guide-article,.seo-landing-article) h4:not(:is(form *,summary *)) { font-family: var(--sans); font-size: clamp(1.125rem,1.8vw,1.25rem); font-weight: 600; line-height: 1.4; margin: 20px 0 10px; }
+.editorial-typography :is(.flytte-guide-content > div,.cms-editorial-body,.area-guide-article,.seo-landing-article) :is(h2,h3,h4,p,li) { hyphens: none !important; -webkit-hyphens: none !important; word-break: normal; }
+.editorial-typography :is(.flytte-guide-content > div,.cms-editorial-body,.area-guide-article,.seo-landing-article) :is(ul,ol,.article-table-wrap,.article-markdown-table-wrap,.area-guide-standard-table,.area-preference-table):not(form *) { margin-block: var(--ze-type-block-gap); }
+.editorial-typography :is(.flytte-guide-content > div,.cms-editorial-body,.area-guide-article,.seo-landing-article) :is(p,li) a:not(:is(form *,td *,th *)), .buying-guide-typography .cornerstone-experience > div > p a { color: #0B4F59; text-decoration: underline; text-decoration-color: #719497; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.editorial-typography .seo-landing-article > section > h2 { margin-top: 0 !important; }
+.editorial-typography .seo-landing-article > section { margin-bottom: var(--ze-type-section-gap) !important; }
+.editorial-typography .cornerstone-hero-copy h1 { font-family: var(--display); font-weight: 500; font-size: var(--ze-type-h1); line-height: 1.12; letter-spacing: var(--ze-type-heading-tracking); hyphens: none !important; }
 @media (min-width: 981px) {
-  .editorial-typography.cost-guide-weight-pilot .article-main .editorial-cost-group {
-    max-width: 480px;
-  }
+.editorial-typography :is(.flytte-guide-content > div,.cms-editorial-body,.area-guide-article,.seo-landing-article) :is(p:not(.eyebrow),li):not(:is(td *,th *,form *, .article-table-caption,.article-table-note,.article-table-card *)) { font-size: var(--ze-type-body) !important; line-height: 1.8 !important; }
+.editorial-typography :is(.flytte-guide-content > div,.cms-editorial-body,.area-guide-article,.seo-landing-article) h2:not(:is(form *,summary *)) { margin-bottom: 24px !important; }
+.editorial-typography :is(.flytte-guide-content > div,.cms-editorial-body,.area-guide-article,.seo-landing-article) h3:not(:is(form *,summary *)) { margin: 40px 0 16px; }
 }

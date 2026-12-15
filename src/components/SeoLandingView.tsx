@@ -67,7 +67,7 @@ export function SeoLandingView({ page, locale, eq, guideMeta }: Props) {
     : undefined;
 
   return (
-    <main lang={htmlLang[locale]}>
+    <main lang={htmlLang[locale]} className={locale === "no" && page.slug === "guide/nybygg-i-spania" ? "editorial-typography" : undefined}>
       <SiteHeader locale={locale} languageLinks={languageLinks} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
@@ -89,7 +89,7 @@ export function SeoLandingView({ page, locale, eq, guideMeta }: Props) {
         />
       )}
 
-      <section className="page-hero compact-hero image-hero">
+      <section className={`page-hero compact-hero image-hero${locale === "no" && page.slug === "guide/nybygg-i-spania" ? " article-hero" : ""}`}>
         <p className="eyebrow">{page.eyebrow}</p>
         <h1>{page.hero}</h1>
         <p>{page.description}</p>
