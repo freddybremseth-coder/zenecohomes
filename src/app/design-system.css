@@ -657,3 +657,24 @@ h3,
 }
 .buying-guide-typography .cornerstone-experience > div:last-child h2,
 .buying-guide-typography .cornerstone-experience > div:last-child p:not(.eyebrow) { color: #172027 !important; }
+
+/* Approved guide hero alignment and buying-guide reading width. */
+@media (min-width: 981px) {
+  .buying-guide-typography .buying-guide-hero,
+  .editorial-typography .area-guide-hero {
+    justify-content: center;
+    padding-top: 110px;
+    padding-bottom: 110px;
+  }
+}
+.cornerstone-guide.buying-guide-typography .cornerstone-section .section-heading {
+  width: 100%;
+  max-width: var(--ze-type-reading-width);
+  margin-left: 0;
+}
+.cornerstone-guide.buying-guide-typography .cornerstone-section .section-heading > p:not(.eyebrow),
+.cornerstone-guide.buying-guide-typography .cornerstone-experience > div > p,
+.cornerstone-guide.buying-guide-typography .cornerstone-experience > div > h2,
+.cornerstone-guide.buying-guide-typography .faq-accordion details > p {
+  max-width: var(--ze-type-reading-width);
+}
