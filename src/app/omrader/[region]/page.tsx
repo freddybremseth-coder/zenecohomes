@@ -322,7 +322,7 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
   };
 
   return (
-    <main id="main-content">
+    <main id="main-content" className="landing-typography region-typography">
       <SiteHeader languageLinks={homeLanguageLinks("no")} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }} />
       <section className="page-hero compact-hero image-hero" style={{ backgroundImage: "linear-gradient(110deg, #192e3b, #36576a)", ...(isNorth ? { textAlign: "left", alignItems: "flex-start" } : {}) }}>
