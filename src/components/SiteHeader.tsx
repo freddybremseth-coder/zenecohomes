@@ -133,10 +133,10 @@ export function SiteHeader({
       <Link className="brand brand-2027" href={withLocale(locale, "/")} aria-label="Zen Eco Homes">
         <img
           className="brand-logo-image brand-logo-dark"
-          src="/Zen%20Eco%20Homes.png"
+          src="/zen_eco_homes_long_ikon_teskt_160.png"
           alt="Zen Eco Homes"
-          width={1884}
-          height={360}
+          width={1200}
+          height={160}
           decoding="async"
         />
       </Link>
