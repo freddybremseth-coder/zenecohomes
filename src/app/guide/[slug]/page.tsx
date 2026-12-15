@@ -58,7 +58,7 @@ export default async function GuideArticlePage({ params }: PageProps) {
           </nav>
           <SpainAreaGuide />
         </div>
-      ) : <div className="editorial-typography"><ArticleView article={article} /></div>}
+      ) : <div className={slug === "lopende-kostnader-eie-bolig-spania" ? "editorial-typography cost-guide-weight-pilot" : "editorial-typography"}><ArticleView article={article} /></div>}
       <Footer />
     </main>
   );
