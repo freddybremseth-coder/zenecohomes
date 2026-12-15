@@ -1148,7 +1148,7 @@ export function ArticleView({ article }: { article: Article }) {
                     if (article.slug === "lopende-kostnader-eie-bolig-spania") {
                       const body = section.body ?? [];
                       const isCostHeading = (line: string) => /^(Anslåtte årlige (?:strøm|vann)kostnader:|Anslåtte årlige kostnader:|Anbefalt årlig avsetning:)$/.test(line);
-                      const isCostRow = (line: string) => /^(Leilighet|Villa):\s+.+/.test(line);
+                      const isCostRow = (line: string) => /^(Leilighet|Villa(?: med privat basseng)?):\s+.+/.test(line);
                       const hasPair = (index: number) => isCostHeading(body[index] ?? "") && isCostRow(body[index + 1] ?? "") && isCostRow(body[index + 2] ?? "") && body[index + 1].split(":")[0] !== body[index + 2].split(":")[0];
                       if (hasPair(paragraphIndex)) {
                         return <div className="editorial-cost-group" key={paragraph}>
