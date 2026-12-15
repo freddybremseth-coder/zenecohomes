@@ -163,7 +163,7 @@ export default async function AreasPage() {
   };
 
   return (
-    <main id="main-content" className="areas-page areas-hub-v2">
+    <main id="main-content" className="areas-page areas-hub-v2 landing-typography">
       <SiteHeader languageLinks={homeLanguageLinks("no")} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
