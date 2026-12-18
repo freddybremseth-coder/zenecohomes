@@ -1,5 +1,7 @@
 "use client";
 
+import { submitProtectedContact } from "@/lib/contact-turnstile-client";
+
 import { useState } from "react";
 import { BookOpen, Check, Download, Loader2 } from "lucide-react";
 
@@ -29,7 +31,7 @@ export function GuideDownload() {
     }
     setStatus("sending");
     try {
-      const res = await fetch("/api/contact", {
+      const res = await submitProtectedContact("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

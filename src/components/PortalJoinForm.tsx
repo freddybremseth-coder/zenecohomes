@@ -1,5 +1,7 @@
 "use client";
 
+import { submitProtectedContact } from "@/lib/contact-turnstile-client";
+
 import { FormEvent, useState } from "react";
 import { trackConfirmedFormSubmission } from "@/lib/form-conversion";
 import { ArrowRight, Loader2, Mail, Phone, UserRoundPlus } from "lucide-react";
@@ -13,7 +15,7 @@ export function PortalJoinForm() {
     const data = Object.fromEntries(new FormData(form).entries());
     setStatus("sending");
 
-    const res = await fetch("/api/contact", {
+    const res = await submitProtectedContact("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
