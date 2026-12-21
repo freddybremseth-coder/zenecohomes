@@ -658,3 +658,45 @@ body form :is(small,.field-help,.form-help,.help-text):not(:is(.purchase-budget-
   font-family: var(--font-sans), Inter, sans-serif !important;
   font-weight: 400 !important;
 }
+
+
+/* Approved follow-up: ordinary copy on identified light editorial surfaces.
+   Do not apply a blanket paragraph colour to dark panels or calculators. */
+.remaining-typography :is(
+  .magazine-body,.magazine-topic-link > div,.about-team-grid article,
+  .corporate-article-card,.corporate-product-grid article,.corporate-process-grid article,
+  .market-report-card-content,.about-intro > div,.reviews-context > div,
+  .booking-layout > div,.corporate-intro > div,.corporate-contact-copy,
+  .corporate-tax-card,.magazine-guide-bridge > div,.article-body,.andrea-story,.om-freddy-bio
+) > p:not(:is(.eyebrow,.magazine-meta,.andrea-story-signature,.om-freddy-sign,form *)),
+.remaining-typography .section-heading > p:not(:is(.eyebrow,.page-hero *,.image-hero *,.corporate-hero *,.contact-section *,.magazine-budget-tool *,.corporate-care-card *)),
+.remaining-typography :is(.article-body,.andrea-story,.om-freddy-bio) li,
+.remaining-typography .plot-notes,
+.remaining-typography.market-index-typography > section:nth-of-type(2) > div > p:not(.eyebrow),
+.remaining-typography.market-index-typography > section:nth-of-type(2) > div > div > p:not(.eyebrow) {
+  color: #172027 !important;
+}
+.remaining-typography :is(.magazine-budget-tool,.corporate-care-card,.contact-section) p:not(:is(.eyebrow,form *, .purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *)) {
+  color: #FCFBF8 !important;
+}
+
+/* Shared testimonials, including carousel and translated pages. */
+main .testimonials .section-heading > h2 {
+  font-family: var(--display) !important;
+  font-weight: 500 !important;
+}
+main .testimonials .section-heading > p:not(.eyebrow),
+main .testimonials .testimonial-card blockquote {
+  font-family: var(--sans) !important;
+  font-weight: 300 !important;
+  color: #172027 !important;
+}
+main .testimonials .testimonial-card figcaption > strong {
+  font-family: var(--sans) !important;
+  font-weight: 600 !important;
+  color: #172027 !important;
+}
+main .testimonials .testimonial-card figcaption > span {
+  font-family: var(--sans) !important;
+  font-weight: 400 !important;
+}
