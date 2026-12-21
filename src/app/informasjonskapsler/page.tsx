@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function CookiesPage() {
-  return <main><SiteHeader languageLinks={homeLanguageLinks("no")} />
+  return <main className="remaining-typography"><SiteHeader languageLinks={homeLanguageLinks("no")} />
     <section className="page-hero compact-hero"><p className="eyebrow">Cookies</p><h1>Informasjonskapsler og sporing</h1><p>Sist oppdatert 29. september 2026.</p></section>
     <section className="section article-body">
       <h2>Informasjonskapsler og annen nettleserlagring</h2>

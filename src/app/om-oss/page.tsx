@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  return <main className="about-page"><SiteHeader languageLinks={homeLanguageLinks("no")} />
+  return <main className="about-page remaining-typography"><SiteHeader languageLinks={homeLanguageLinks("no")} />
     <section className="page-hero compact-hero"><p className="eyebrow">Om Zen Eco Homes</p><h1>Rådgivning først. Boligen etterpå.</h1><p>Vi hjelper kjøpere å sortere område, budsjett, boligtype og prosess før de binder seg til en konkret eiendom.</p></section>
     <section className="section about-intro">
       <div>

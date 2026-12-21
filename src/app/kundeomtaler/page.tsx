@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function ReviewsPage() {
-  return <main className="reviews-page"><SiteHeader languageLinks={homeLanguageLinks("no")} />
+  return <main className="reviews-page remaining-typography"><SiteHeader languageLinks={homeLanguageLinks("no")} />
     <section className="page-hero compact-hero"><p className="eyebrow">Kundeomtaler</p><h1>Erfaringer fra boligkjøpere</h1><p>Troverdighet bygges best gjennom faktiske kundereiser. Her samler vi omtaler og etter hvert mer detaljerte kundecaser.</p></section>
     <Testimonials />
     <section className="section reviews-context">

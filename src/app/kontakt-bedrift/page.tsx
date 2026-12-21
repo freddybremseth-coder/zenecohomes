@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function BusinessContactPage() {
   return (
-    <main>
+    <main className="remaining-typography">
       <SiteHeader locale="no" languageLinks={homeLanguageLinks("no")} />
       <section className="page-hero compact-hero">
         <h1>Kontakt bedrift</h1>

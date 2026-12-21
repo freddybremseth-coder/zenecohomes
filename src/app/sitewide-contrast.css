@@ -561,3 +561,100 @@ main .proper-name {
   overflow: visible !important;
   overflow-y: visible !important;
 }
+
+
+/* Remaining Norwegian editorial templates; preserve surface-specific colours. */
+.remaining-typography :is(.page-hero,.corporate-hero,.meet-freddy) h1:not(:is(.purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, .leaflet-container *, .property-gallery *, .property-grid *)),
+.remaining-typography.market-index-typography > section > div > h1 {
+  font-family: var(--display) !important;
+  font-size: var(--ze-type-h1) !important;
+  font-weight: 500 !important;
+  line-height: 1.12 !important;
+  letter-spacing: var(--ze-type-heading-tracking);
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+  overflow-wrap: break-word;
+}
+.remaining-typography :is(.section-heading,.article-body,.andrea-story,.om-freddy-bio,.about-intro,.reviews-context,.booking-layout,.contact-section,.corporate-intro,.corporate-contact-copy,.magazine-budget-tool,.magazine-guide-bridge,.plots-list > .list-heading) h2:not(:is(.purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, .leaflet-container *, .property-gallery *, .property-grid *)),
+.remaining-typography.market-index-typography > section > div > h2 {
+  font-family: var(--display) !important;
+  font-size: var(--ze-type-h2) !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  letter-spacing: var(--ze-type-heading-tracking);
+  hyphens: none !important;
+}
+.remaining-typography :is(.page-hero,.corporate-hero-inner) p:not(:is(.eyebrow,.magazine-meta,form *)):not(:is(.purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, .leaflet-container *, .property-gallery *, .property-grid *)) {
+  font-family: var(--sans) !important;
+  font-size: var(--ze-type-reading-lead) !important;
+  font-weight: var(--ze-type-body-weight) !important;
+  line-height: 1.65 !important;
+  hyphens: none !important;
+}
+.remaining-typography :is(.section-heading,.article-body,.andrea-story,.om-freddy-bio,.about-intro > div,.reviews-context > div,.booking-layout > div,.contact-section > div,.corporate-intro > div,.corporate-contact-copy,.corporate-split-card,.magazine-budget-tool > div,.magazine-guide-bridge > div) > p:not(:is(.eyebrow,.andrea-story-signature,.om-freddy-sign,.andrea-story-highlight,form *)):not(:is(.purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, .leaflet-container *, .property-gallery *, .property-grid *)),
+.remaining-typography :is(.andrea-story,.om-freddy-bio,.article-body) li:not(:is(.purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, .leaflet-container *, .property-gallery *, .property-grid *)),
+.remaining-typography.market-index-typography > section > div > p:not(.eyebrow) {
+  font-family: var(--sans) !important;
+  font-size: var(--ze-type-reading-body) !important;
+  font-weight: var(--ze-type-body-weight) !important;
+  line-height: var(--ze-type-reading-line) !important;
+  hyphens: none !important;
+}
+.remaining-typography :is(.article-body,.andrea-story,.om-freddy-bio) > p:not(:is(.andrea-story-highlight,.andrea-story-signature,.om-freddy-sign)) {
+  color: #172027 !important;
+  margin-bottom: var(--ze-type-paragraph-gap) !important;
+}
+.remaining-typography :is(.article-body,.andrea-story,.om-freddy-bio) > h2 {
+  margin-top: var(--ze-type-section-gap) !important;
+  margin-bottom: clamp(18px,2vw,24px) !important;
+}
+.remaining-typography :is(.article-body,.andrea-story,.om-freddy-bio) > h3 {
+  font-family: var(--display) !important;
+  font-size: var(--ze-type-h3) !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  margin: clamp(28px,3vw,40px) 0 clamp(12px,1.5vw,16px) !important;
+}
+.remaining-typography :is(.magazine-body,.magazine-topic-link > div,.about-team-grid article,.corporate-article-card,.corporate-product-grid article,.corporate-process-grid article,.market-report-card-content) > :is(h2,h3) {
+  font-family: var(--display) !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  hyphens: none !important;
+}
+.remaining-typography :is(.magazine-body,.magazine-topic-link > div,.about-team-grid article,.corporate-article-card,.corporate-product-grid article,.corporate-process-grid article,.market-report-card-content) > p:not(:is(.eyebrow,.magazine-meta)),
+.remaining-typography .plot-notes {
+  font-family: var(--sans) !important;
+  font-size: 1rem !important;
+  font-weight: var(--ze-type-body-weight) !important;
+  line-height: 1.6 !important;
+  hyphens: none !important;
+}
+.remaining-typography :is(.article-body,.andrea-story,.om-freddy-bio) :is(p,li) a:not(:is(.contact-button,.text-button)) {
+  color: #0B4F59 !important;
+  text-decoration: underline;
+  text-decoration-color: #719497;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* Shared control typography only; calculator roots excluded. */
+body :is(button,a.contact-button,a.text-button,a[role="button"],.hero-actions > a,input[type="submit"],input[type="button"],input[type="reset"]):not(:is(.purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, .leaflet-container *, .property-gallery *, .property-grid *)) {
+  font-family: var(--font-sans), Inter, sans-serif !important;
+  font-weight: 600 !important;
+}
+body :is(input:not([type="submit"]):not([type="button"]):not([type="reset"]),textarea,select):not(:is(.purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, .leaflet-container *, .property-gallery *, .property-grid *)) {
+  font-family: var(--font-sans), Inter, sans-serif !important;
+  font-weight: 400 !important;
+}
+body :is(input,textarea):not(:is(.purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, .leaflet-container *, .property-gallery *, .property-grid *))::placeholder {
+  font-family: var(--font-sans), Inter, sans-serif !important;
+  font-weight: 400 !important;
+}
+body label:not(:is(.purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, .leaflet-container *, .property-gallery *, .property-grid *)) {
+  font-family: var(--font-sans), Inter, sans-serif !important;
+  font-weight: 500 !important;
+}
+body form :is(small,.field-help,.form-help,.help-text):not(:is(.purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, .leaflet-container *, .property-gallery *, .property-grid *)) {
+  font-family: var(--font-sans), Inter, sans-serif !important;
+  font-weight: 400 !important;
+}

@@ -195,7 +195,7 @@ export default async function MagazinePage() {
   const evergreenFallbackArticles = fallbackArticles.filter((article) => !isFreshMarketArticle(article) && article.category !== "Markedsoppdatering Costa Blanca" && article.slug !== "boligmarkedet-costa-blanca-hosten-2026");
 
   return (
-    <main className="magazine-page">
+    <main className="magazine-page remaining-typography">
       <SiteHeader languageLinks={homeLanguageLinks("no")} />
       <section className="page-hero compact-hero image-hero">
         <p className="eyebrow">Magasin</p>
