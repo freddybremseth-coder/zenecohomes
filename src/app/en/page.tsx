@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function EnglishHome() {
   return (
-    <main lang="en">
+    <main lang="en" className="localized-home-typography">
       <SiteHeader locale="en" languageLinks={homeLanguageLinks("en")} />
 
       <section className="page-hero compact-hero image-hero">

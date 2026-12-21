@@ -700,3 +700,75 @@ main .testimonials .testimonial-card figcaption > span {
   font-family: var(--sans) !important;
   font-weight: 400 !important;
 }
+
+
+/* Final editorial review: shared light cards and explicit corporate copy.
+   Keep compact card sizes, layout, and calculator typography unchanged. */
+main :is(.corporate-intro > p,.corporate-section-copy > p,.corporate-contact-copy > p,
+.corporate-tax-card > p,.corporate-product-grid article > p,
+.corporate-process-grid article > p,.corporate-decision-grid > div > span,
+.corporate-decision-grid > article > p,.area-choice-card > p,
+.proof-grid article > p,.home-advisor-body > p,
+.magazine-body > p,.magazine-topic-link > div > p,
+.about-team-grid article > p,.corporate-article-card > p,
+.market-report-card-content > p):not(:is(.eyebrow,.magazine-meta)):not(:is(.purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, form *, .property-grid *, .leaflet-container *)) {
+  font-family: var(--sans) !important;
+  font-weight: 300 !important;
+  color: #172027 !important;
+}
+main .corporate-intro > p:not(:is(.purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, form *, .property-grid *, .leaflet-container *)) {
+  font-size: var(--ze-type-reading-body) !important;
+  line-height: var(--ze-type-reading-line) !important;
+}
+main .corporate-care-card > p:not(.eyebrow):not(:is(.purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, form *, .property-grid *, .leaflet-container *)),
+main .contact-section > div > p:not(.eyebrow):not(:is(.purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, form *, .property-grid *, .leaflet-container *)) {
+  font-family: var(--sans) !important;
+  font-weight: 300 !important;
+  color: #FCFBF8 !important;
+}
+
+/* Home pages: editorial headings and descriptions only. */
+main.home-v1 > .hero .hero-content > h1,
+main.localized-home-typography > :is(.hero,.page-hero) h1 {
+  font-family: var(--display) !important;
+  font-weight: 500 !important;
+  font-size: var(--ze-type-h1) !important;
+  line-height: 1.12 !important;
+  letter-spacing: var(--ze-type-heading-tracking);
+}
+main:is(.home-v1,.localized-home-typography) > .section :is(.section-heading > h2,h2):not(:is(.property-grid *, .purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, form *,article *)),
+main:is(.home-v1,.localized-home-typography) > .contact-section h2 {
+  font-family: var(--display) !important;
+  font-size: var(--ze-type-h2) !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+}
+main:is(.home-v1,.localized-home-typography) :is(.hero-copy,.page-hero > p:not(.eyebrow)) {
+  font-family: var(--sans) !important;
+  font-size: var(--ze-type-reading-lead) !important;
+  font-weight: 300 !important;
+  line-height: 1.65 !important;
+  color: #FCFBF8 !important;
+}
+main:is(.home-v1,.localized-home-typography) > .section :is(.section-heading > p,.section > p,.section.split > div > p):not(.eyebrow):not(:is(.purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, form *, .property-grid *, .leaflet-container *)),
+main.localized-home-typography > .section > p:not(.eyebrow):not(:is(.purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, form *, .property-grid *, .leaflet-container *)),
+main.localized-home-typography > .section > div > a > p:not(:is(.purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, form *, .property-grid *, .leaflet-container *)) {
+  font-family: var(--sans) !important;
+  font-weight: 300 !important;
+  color: #172027 !important;
+}
+main:is(.home-v1,.localized-home-typography) > .section :is(.section-heading > p,.section.split > div > p):not(.eyebrow):not(:is(.purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, form *, .property-grid *, .leaflet-container *)),
+main.localized-home-typography > .section > p:not(.eyebrow):not(:is(.purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, form *, .property-grid *, .leaflet-container *)) {
+  font-size: var(--ze-type-reading-body) !important;
+  line-height: var(--ze-type-reading-line) !important;
+}
+main.home-v1 :is(.area-choice-card,.home-process-grid article,.home-advisor-body) > h3 {
+  font-family: var(--display) !important;
+  font-weight: 500 !important;
+}
+
+/* Reading copy on already standardised light article surfaces. */
+.editorial-typography :is(.article-main .article-intro,.article-main .article-section,.cms-editorial-body,.area-guide-article,.flytte-guide-content > div,.seo-landing-article > section) > p:not(:is(.eyebrow,.article-table-note,.article-table-caption)):not(:is(.purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, form *, .property-grid *, .leaflet-container *)),
+.editorial-typography :is(.article-bullets > li,.article-next-steps > ol > li):not(:is(.purchase-budget-calc *, .mortgage-calc *, .corporate-calculator *, #styrekalkulator *, form *, .property-grid *, .leaflet-container *)) {
+  color: #172027 !important;
+}
