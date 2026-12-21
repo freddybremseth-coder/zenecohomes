@@ -47,7 +47,7 @@ export default async function SpanishHome() {
   const properties = pool.slice(0, 6);
 
   return (
-    <main lang="es">
+    <main lang="es" className="localized-home-typography">
       <SiteHeader locale="es" languageLinks={homeLanguageLinks("es")} />
 
       <section id="top" className="hero">
