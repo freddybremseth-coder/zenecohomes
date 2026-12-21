@@ -61,7 +61,7 @@ export default function CorporateGuidesPage() {
   const bySlug = new Map(corporateArticles.map((article) => [article.slug, article]));
 
   return (
-    <main className="corporate-page">
+    <main className="corporate-page remaining-typography">
       <SiteHeader locale="no" languageLinks={homeLanguageLinks("no")} />
       <section className="page-hero compact-hero">
         <p className="eyebrow">Zen Corporate Homes · Kunnskap</p>

@@ -26,7 +26,7 @@ const fullDate = new Intl.DateTimeFormat("nb-NO", { day: "numeric", month: "long
 
 export default function MarketSeriesPage() {
   return (
-    <main>
+    <main className="remaining-typography market-index-typography">
       <SiteHeader languageLinks={homeLanguageLinks("no")} />
       <section className="section" style={{ background: "#17232a", color: "#fff", paddingTop: "clamp(5rem,8vw,6rem)", paddingBottom: "clamp(2rem,5vw,3.5rem)", borderRadius: "0 0 18px 18px" }}>
         <div style={{ boxSizing: "border-box", width: "100%", paddingInline: "clamp(24px,4vw,56px)", paddingTop: 24 }}>

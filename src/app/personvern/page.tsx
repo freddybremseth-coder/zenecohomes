@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
-  return <main><SiteHeader languageLinks={homeLanguageLinks("no")} />
+  return <main className="remaining-typography"><SiteHeader languageLinks={homeLanguageLinks("no")} />
     <section className="page-hero compact-hero"><p className="eyebrow">Personvern</p><h1>Personvernerklæring</h1><p>Sist oppdatert 29. september 2026.</p></section>
     <section className="section article-body">
       <h2>Hvilke opplysninger vi behandler</h2><p>Vi kan behandle navn, telefonnummer, e-postadresse, boligpreferanser, budsjett, ønsket område, meldinger du sender oss og tekniske data som er nødvendige for å drive og sikre nettsiden.</p>

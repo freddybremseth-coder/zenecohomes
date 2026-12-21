@@ -159,7 +159,7 @@ export default function GuideHub() {
   const catalog = new Map([...contentItems, ...specialGuides].map((item) => [item.slug, item]));
 
   return (
-    <main>
+    <main className="remaining-typography">
       <SiteHeader languageLinks={homeLanguageLinks("no")} />
 
       <section className="page-hero compact-hero image-hero guide-hub-hero">

@@ -22,7 +22,7 @@ export default async function BookingPage({
   const params = await searchParams;
   const infoMeeting = params.type === "infomote";
   return (
-    <main className="booking-page">
+    <main className="booking-page remaining-typography">
       <SiteHeader locale="no" languageLinks={homeLanguageLinks("no")} />
       <section className="page-hero compact-hero image-hero">
         <p className="eyebrow"><CalendarClock size={15} /> 15-minutters boligprat</p>

@@ -151,7 +151,7 @@ export default async function PlotsPage({
   const withCatastro = filtered.filter((plot) => getCatastroRef(plot) || getPolygon(plot) || getParcel(plot));
 
   return (
-    <main>
+    <main className="remaining-typography">
       <SiteHeader languageLinks={homeLanguageLinks("no")} />
       <section className="page-hero compact-hero image-hero">
         <p className="eyebrow">Tomter i Spania · Catastro · kart</p>

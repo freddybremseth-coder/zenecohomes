@@ -61,7 +61,7 @@ const process = [
 
 export default function CorporatePartnersPage() {
   return (
-    <main className="corporate-page">
+    <main className="corporate-page remaining-typography">
       <SiteHeader locale="no" />
 
       <section className="image-hero corporate-hero">

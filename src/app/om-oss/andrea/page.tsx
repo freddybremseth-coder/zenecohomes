@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function AndreaPage() {
   return (
-    <main className="andrea-profile-page">
+    <main className="andrea-profile-page remaining-typography">
       <SiteHeader languageLinks={homeLanguageLinks("no")} />
 
       <section className="page-hero compact-hero andrea-profile-hero">

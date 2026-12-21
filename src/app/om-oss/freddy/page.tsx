@@ -46,7 +46,7 @@ const personJsonLd = {
 
 export default function FreddyPage() {
   return (
-    <main>
+    <main className="remaining-typography">
       <SiteHeader languageLinks={homeLanguageLinks("no")} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
 
