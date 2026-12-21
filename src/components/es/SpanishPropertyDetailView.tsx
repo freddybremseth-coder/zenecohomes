@@ -118,7 +118,7 @@ export function SpanishPropertyDetailView({ property }: { property: Property }) 
   };
 
   return (
-    <main lang="es">
+    <main lang="es" className="property-detail-typography">
       <SiteHeader locale="es" languageLinks={languageLinks} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
