@@ -224,7 +224,7 @@ export default async function PropertiesPage({
   };
 
   return (
-    <main className="properties-page">
+    <main className="properties-page property-list-typography">
       <SiteHeader languageLinks={homeLanguageLinks("no")} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 

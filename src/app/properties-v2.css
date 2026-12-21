@@ -425,3 +425,163 @@
 @media (max-width: 760px) {
   .properties-page .property-type-intros { grid-template-columns: 1fr; margin-top: 32px; }
 }
+
+/* Shared property typography (NO, EN, DE, ES).
+   Only editorial copy and headings: keep filters, prices, facts, property
+   cards, form controls, map popups, buttons and gallery controls untouched. */
+.property-list-typography > .page-hero > h1,
+.property-detail-typography > .property-detail-hero h1 {
+  font-family: var(--display);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: var(--ze-type-heading-tracking);
+  hyphens: none;
+  overflow-wrap: break-word;
+}
+
+.property-list-typography > .page-hero > h1 {
+  font-size: var(--ze-type-h1);
+}
+
+.property-list-typography > .page-hero > p:not(.eyebrow) {
+  font-family: var(--sans);
+  font-size: var(--ze-type-reading-lead);
+  font-weight: var(--ze-type-body-weight);
+  line-height: 1.65;
+  color: var(--ze-white);
+}
+
+.property-list-typography > .section :is(.list-heading h2, .section-heading > h2) {
+  font-family: var(--display);
+  font-size: var(--ze-type-h2);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: var(--ze-type-heading-tracking);
+}
+
+.property-list-typography .section-heading > h2 {
+  margin-block-end: 18px;
+}
+
+.property-list-typography .property-type-intros h3,
+.property-list-typography .property-next-grid h3 {
+  font-family: var(--display);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.property-list-typography .property-type-intros h3 {
+  font-size: clamp(1.4375rem, 2.4vw, var(--ze-type-h3));
+}
+
+.property-list-typography .property-next-grid h3 {
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+}
+
+.property-detail-typography > .property-detail-hero h1 {
+  /* Dynamic titles are often longer than landing-page headings. */
+  font-size: clamp(2.6rem, 5vw, 4rem);
+}
+
+.property-detail-typography > .detail-layout :is(
+  .property-detail-section > h2, .rich-text > h2, .property-description-group > h2,
+  .premium-gallery > h2, .property-map > h2, .area-context > h2,
+  .buyer-next-steps > h2, .property-project-facts > h2,
+  .property-brochure-box > h2, .property-mortgage-box > h2,
+  .sticky-card > h2
+) {
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: var(--ze-type-heading-tracking);
+  margin-block: 0 18px;
+}
+
+/* The narrow Spanish contact sidebar keeps a compact heading. */
+.property-detail-typography > .detail-layout > aside.sticky-card > h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+/* Source facts use their existing compact label style; only narrative copy
+   and explanatory lists inherit the approved reading typography. */
+.property-list-typography > .section :is(
+  .section-heading > p:not(.eyebrow), .property-type-intros article > p,
+  .property-team-link, .property-next-grid > a > p
+),
+.property-detail-typography > .detail-layout :is(
+  .property-detail-section > p, .rich-text > p, .property-description-group > p,
+  .property-detail-section > ul > li, .property-detail-section > ol > li,
+  .area-context > p, .area-book > p:not(.area-book-lead),
+  .buyer-next-steps > p, .property-brochure-box > p
+) {
+  font-family: var(--sans);
+  font-size: var(--ze-type-reading-body);
+  font-weight: var(--ze-type-body-weight);
+  line-height: var(--ze-type-reading-line);
+  color: var(--ze-ink);
+  hyphens: none;
+  -webkit-hyphens: none;
+  overflow-wrap: break-word;
+}
+
+.property-list-typography .property-type-intros article > p:has(+ p),
+.property-detail-typography > .detail-layout .property-detail-section > p:has(+ p) {
+  margin-block-end: var(--ze-type-paragraph-gap);
+}
+
+.property-detail-typography > .detail-layout :is(
+  .property-detail-section > p, .rich-text > p, .property-description-group > p,
+  .area-context > p, .area-book > p:not(.area-book-lead),
+  .property-brochure-box > p
+) {
+  margin-block-start: 0;
+}
+
+.property-detail-typography .property-description-group + .property-description-group {
+  margin-block-start: clamp(28px, 3vw, 40px);
+}
+
+.property-detail-typography > .detail-layout .property-detail-section > p > small {
+  font-weight: 400;
+}
+
+.property-list-typography :is(.property-type-intros article > p, .property-team-link) a:not(.contact-button):not(.text-button),
+.property-detail-typography > .detail-layout :is(
+  .property-detail-section > p, .rich-text > p, .property-description-group > p,
+  .property-detail-section > ul > li, .property-detail-section > ol > li,
+  .area-context > p, .area-book > p:not(.area-book-lead), .buyer-next-steps > p
+) a:not(.contact-button):not(.text-button) {
+  color: #0B4F59;
+  text-decoration: underline;
+  text-decoration-color: #719497;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 981px) {
+  .property-list-typography > .page-hero > h1 { text-wrap: balance; }
+  .property-list-typography .section-heading > h2 { margin-block-end: 24px; }
+  .property-detail-typography > .detail-layout :is(
+    .property-detail-section > h2, .rich-text > h2, .property-description-group > h2,
+    .premium-gallery > h2, .property-map > h2, .area-context > h2,
+    .buyer-next-steps > h2, .property-project-facts > h2,
+    .property-brochure-box > h2, .property-mortgage-box > h2, .sticky-card > h2
+  ) { margin-block-end: 24px; }
+}
+
+@media (max-width: 900px) {
+  .property-detail-typography > .property-detail-hero h1 {
+    font-size: clamp(1.85rem, 8vw, 3.2rem);
+  }
+}
+
+@media (max-width: 520px) {
+  .property-detail-typography > .detail-layout :is(
+    .property-detail-section > h2, .rich-text > h2, .property-description-group > h2,
+    .premium-gallery > h2, .property-map > h2, .area-context > h2,
+    .buyer-next-steps > h2, .property-project-facts > h2,
+    .property-brochure-box > h2, .property-mortgage-box > h2, .sticky-card > h2
+  ) { font-size: clamp(1.5rem, 6vw, 1.85rem); }
+}

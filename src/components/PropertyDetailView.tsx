@@ -472,7 +472,7 @@ export function PropertyDetailView({ property, locale }: { property: Property; l
   };
 
   return (
-    <main lang={locale === "no" ? undefined : locale}>
+    <main lang={locale === "no" ? undefined : locale} className="property-detail-typography">
       <SiteHeader locale={locale} languageLinks={propertyLanguageLinks(ref, locale)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(propertyJsonLd) }} />
       <section className="property-detail-hero">

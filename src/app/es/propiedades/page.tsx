@@ -89,7 +89,7 @@ export default async function SpanishPropertiesPage({
   const locationLabel = area || regionLabels[region] || "";
 
   return (
-    <main lang="es">
+    <main lang="es" className="property-list-typography">
       <SiteHeader
         locale="es"
         languageLinks={[

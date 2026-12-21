@@ -98,7 +98,7 @@ export default async function EnglishPropertiesPage({
   const locationLabel = area || getEnglishRegionLabel(region);
 
   return (
-    <main lang="en">
+    <main lang="en" className="property-list-typography">
       <SiteHeader
         locale="en"
         languageLinks={[

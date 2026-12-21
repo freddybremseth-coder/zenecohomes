@@ -98,7 +98,7 @@ export default async function GermanPropertiesPage({
   const locationLabel = area || getGermanRegionLabel(region);
 
   return (
-    <main lang="de">
+    <main lang="de" className="property-list-typography">
       <SiteHeader
         locale="de"
         languageLinks={[
