@@ -3,6 +3,7 @@ main.home-v1.home-mediterranean {
   --home-ink: #172027;
   --home-petrol: #18454d;
   --home-gold: #c6a76d;
+  --home-gold-text: #806436;
   --home-cream: #fcfbf8;
   --home-sand: #e8dcc7;
   color: var(--home-ink);
@@ -23,13 +24,8 @@ main.home-v1.home-mediterranean > .hero .hero-overlay {
     linear-gradient(0deg, #161c1ee0, transparent 38%);
 }
 main.home-v1.home-mediterranean > .hero .hero-content > :is(.eyebrow,h1,.hero-copy),
-main.home-v1.home-mediterranean > .hero .hero-editorial-meta,
-main.home-v1.home-mediterranean > .hero .hero-editorial-meta span,
 main.home-v1.home-mediterranean > .hero .text-button.light {
   color: #fff !important;
-}
-main.home-v1.home-mediterranean > .hero .hero-editorial-meta {
-  text-shadow: 0 1px 8px #172027, 0 1px 4px #172027;
 }
 main.home-v1.home-mediterranean > .home-trust-strip {
   display: grid;
@@ -77,8 +73,34 @@ main.home-v1.home-mediterranean > .testimonials {
 }
 main.home-v1.home-mediterranean .testimonial-card {
   background: #fff;
-  border: 1px solid #d9d0bc;
-  box-shadow: 0 8px 24px -20px #17202780;
+  border: 1px solid #d6c8af;
+  border-left: 4px solid var(--home-gold);
+  border-radius: 3px 16px 16px 3px;
+  padding: clamp(24px,4vw,44px) clamp(22px,6vw,54px);
+  text-align: left;
+  box-shadow: 0 12px 28px -23px #17202750;
+}
+main.home-v1.home-mediterranean .testimonial-card .testimonial-mark {
+  color: var(--home-gold-text);
+  width: 38px;
+  height: 38px;
+  opacity: 1;
+  fill: currentColor;
+  stroke-width: 1;
+}
+main.home-v1.home-mediterranean .testimonial-card blockquote {
+  font-family: var(--display) !important;
+  font-weight: 400 !important;
+  font-size: clamp(1.25rem,2.3vw,1.65rem);
+  line-height: 1.4;
+  color: var(--home-ink) !important;
+}
+main.home-v1.home-mediterranean .testimonial-card figcaption {
+  border-top: 0;
+  padding-top: 8px;
+}
+main.home-v1.home-mediterranean .home-carousel-controls button {
+  border-color: #bda97e;
 }
 main.home-v1.home-mediterranean .testimonial-card figcaption > span {
   color: var(--home-ink) !important;
@@ -104,16 +126,65 @@ main.home-v1.home-mediterranean > #omradevalg .area-choice-card {
 main.home-v1.home-mediterranean > #omradevalg .area-choice-card:hover {
   box-shadow: none;
 }
+main.home-v1.home-mediterranean > #omradevalg .area-choice-card > span {
+  color: var(--home-gold-text) !important;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #c6a76d66;
+}
 main.home-v1.home-mediterranean > .home-process {
   background: var(--home-cream);
 }
+main.home-v1.home-mediterranean .home-process-grid {
+  gap: 18px;
+}
 main.home-v1.home-mediterranean .home-process-grid article {
-  background: #fff;
-  border: 1px solid #18454d38;
+  background: #eee8dc;
+  border: 0;
+  border-radius: 16px;
+  padding: clamp(20px,2.2vw,28px);
+  gap: 16px;
   box-shadow: none;
 }
 main.home-v1.home-mediterranean .home-process-grid article:hover {
   box-shadow: none;
+}
+main.home-v1.home-mediterranean .home-step-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: start;
+  gap: 10px;
+  min-height: 76px;
+}
+main.home-v1.home-mediterranean .home-step-number {
+  color: var(--home-gold-text);
+  font-family: var(--display);
+  font-size: 1.65rem;
+  line-height: 1.12;
+  font-weight: 400;
+}
+main.home-v1.home-mediterranean .home-step-heading h3 {
+  position: relative;
+  align-self: stretch;
+  margin: 0;
+  padding-bottom: 13px;
+  font-family: var(--display);
+  font-size: clamp(1.17rem,1.7vw,1.4rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--home-ink);
+  overflow-wrap: break-word;
+}
+main.home-v1.home-mediterranean .home-step-heading h3::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 36px;
+  height: 1px;
+  background: var(--home-gold);
+}
+main.home-v1.home-mediterranean .home-process-grid article .text-button {
+  padding-top: 6px;
 }
 main.home-v1.home-mediterranean > .home-advisors {
   background: var(--home-sand);
@@ -150,8 +221,8 @@ main.home-v1.home-mediterranean .home-advisor-body h3 {
   font-size: clamp(1.6rem,2.3vw,2rem);
 }
 main.home-v1.home-mediterranean > .section .section-heading > :is(.eyebrow,h2),
-main.home-v1.home-mediterranean .area-choice-card > :is(span,h3,p),
-main.home-v1.home-mediterranean .home-process-grid article > :is(strong,h3,p),
+main.home-v1.home-mediterranean .area-choice-card > :is(h3,p),
+main.home-v1.home-mediterranean .home-process-grid article > p,
 main.home-v1.home-mediterranean .home-advisor-body > :is(h3,p),
 main.home-v1.home-mediterranean .property-card .property-body :is(h3,p,.facts span),
 main.home-v1.home-mediterranean .property-type-chip {
@@ -201,6 +272,9 @@ main.home-v1.home-mediterranean > .site-footer-2027 :is(.footer-2027-bottom,.foo
   opacity: 1;
 }
 @media(max-width: 640px) {
+  main.home-v1.home-mediterranean .home-step-heading {
+    min-height: 0;
+  }
   main.home-v1.home-mediterranean > .hero .hero-overlay {
     background: linear-gradient(90deg, rgba(19,22,20,.83), rgba(19,22,20,.68) 65%, rgba(19,22,20,.58)),
       linear-gradient(0deg,#161c1e80,transparent 30%);

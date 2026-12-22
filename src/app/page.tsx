@@ -68,13 +68,6 @@ export default async function Home() {
               Se boliger
             </Link>
           </div>
-          <div className="hero-editorial-meta" aria-label="Zen Eco Homes områder">
-            <span>38°32′ N · Costa Blanca</span>
-            <span>Nord</span>
-            <span>Sør</span>
-            <span>Innlandet</span>
-            <span>Costa Cálida</span>
-          </div>
         </div>
       </section>
 
@@ -147,8 +140,10 @@ export default async function Home() {
             { title: "Etter kjøpet", text: "Vi hjelper deg også med det praktiske rundt boligen når du ikke er i Spania.", label: "Les mer", href: CARE_URL },
           ].map((card, index) => (
             <article key={card.href}>
-              <strong aria-hidden="true">0{index + 1}</strong>
-              <h3>{card.title}</h3>
+              <div className="home-step-heading">
+                <span className="home-step-number" aria-hidden="true">0{index + 1}</span>
+                <h3>{card.title}</h3>
+              </div>
               <p>{card.text}</p>
               {card.href === CARE_URL ? (
                 <a className="text-button" href={card.href} target="_blank" rel="noopener noreferrer">{card.label} <ArrowRight size={16} /></a>
