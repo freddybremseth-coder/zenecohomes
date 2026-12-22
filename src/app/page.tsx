@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Users, MapPin, ShieldCheck } from "lucide-react";
 import { Testimonials } from "@/components/Testimonials";
 import { HomeAdvisors } from "@/components/HomeAdvisors";
 import { Footer } from "@/components/Footer";
@@ -47,11 +47,11 @@ export default async function Home() {
   const properties = await getProperties(6, "zeneco");
 
   return (
-    <main className="home-v1">
+    <main className="home-v1 home-mediterranean">
       <SiteHeader locale="no" languageLinks={homeLanguageLinks("no")} homepage />
 
       <section id="top" className="hero">
-        <Image className="hero-video" src="/assets/areas.jpg" alt="Costa Blanca med moderne boliger, kyst og fjell" fill priority quality={50} sizes="100vw" />
+        <Image className="hero-video" src="/assets/hero-stue.webp" alt="Lys middelhavsstue med åpne dører mot terrassen" fill priority unoptimized sizes="100vw" />
         <div className="hero-overlay" />
         <div className="hero-content">
           <p className="eyebrow">Norsk eiendomsrådgivning · Moderne nybygg på Costa Blanca</p>
@@ -77,6 +77,12 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      <ul className="home-trust-strip" aria-label="Våre styrker">
+        <li><Users aria-hidden="true" /><span>Norske eiendomsrådgivere</span></li>
+        <li><MapPin aria-hidden="true" /><span>Lokal kunnskap</span></li>
+        <li><ShieldCheck aria-hidden="true" /><span>Trygghet hele veien</span></li>
+      </ul>
 
       <Testimonials heading="Dette sier kundene våre" carousel />
 

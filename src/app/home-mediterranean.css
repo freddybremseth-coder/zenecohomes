@@ -1,0 +1,234 @@
+/* Approved Norwegian homepage design. Opt-in scope: no shared page changes. */
+main.home-v1.home-mediterranean {
+  --home-ink: #172027;
+  --home-petrol: #18454d;
+  --home-gold: #c6a76d;
+  --home-cream: #fcfbf8;
+  --home-sand: #e8dcc7;
+  color: var(--home-ink);
+  background: var(--home-cream);
+}
+
+main.home-v1.home-mediterranean > .hero {
+  background: var(--home-ink);
+}
+main.home-v1.home-mediterranean > .hero .hero-video {
+  display: block;
+  filter: none;
+  opacity: 1;
+  object-position: center 52%;
+}
+main.home-v1.home-mediterranean > .hero .hero-overlay {
+  background: linear-gradient(90deg, rgba(19,22,20,.83) 0%, rgba(19,22,20,.68) 30%, rgba(19,22,20,.35) 63%, rgba(19,22,20,.05) 100%),
+    linear-gradient(0deg, #161c1ee0, transparent 38%);
+}
+main.home-v1.home-mediterranean > .hero .hero-content > :is(.eyebrow,h1,.hero-copy),
+main.home-v1.home-mediterranean > .hero .hero-editorial-meta,
+main.home-v1.home-mediterranean > .hero .hero-editorial-meta span,
+main.home-v1.home-mediterranean > .hero .text-button.light {
+  color: #fff !important;
+}
+main.home-v1.home-mediterranean > .hero .hero-editorial-meta {
+  text-shadow: 0 1px 8px #172027, 0 1px 4px #172027;
+}
+main.home-v1.home-mediterranean > .home-trust-strip {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin: 0;
+  padding: 22px max(24px,calc((100% - 1220px)/2));
+  list-style: none;
+  background: #fff;
+  color: var(--home-ink);
+  border-bottom: 1px solid #17202712;
+  text-align: center;
+}
+main.home-v1.home-mediterranean > .home-trust-strip > li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 12px;
+  font-size: clamp(.82rem,1.4vw,1rem);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--home-ink);
+}
+main.home-v1.home-mediterranean > .home-trust-strip > li + li {
+  border-left: 1px solid #17202718;
+}
+main.home-v1.home-mediterranean > .home-trust-strip svg {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  stroke-width: 1.6;
+  color: #806436;
+}
+
+main.home-v1.home-mediterranean > :is(.testimonials,.zeneco-selection,#omradevalg,.home-process,.home-advisors) {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: max(24px,calc((100% - 1220px)/2));
+  padding-block: clamp(52px,6vw,84px);
+}
+main.home-v1.home-mediterranean > .testimonials {
+  background: var(--home-cream);
+}
+main.home-v1.home-mediterranean .testimonial-card {
+  background: #fff;
+  border: 1px solid #d9d0bc;
+  box-shadow: 0 8px 24px -20px #17202780;
+}
+main.home-v1.home-mediterranean .testimonial-card figcaption > span {
+  color: var(--home-ink) !important;
+}
+main.home-v1.home-mediterranean > .zeneco-selection {
+  background: #f4f1ea;
+}
+main.home-v1.home-mediterranean > #omradevalg {
+  background: var(--home-petrol);
+  color: #fff;
+  border-top: 2px solid var(--home-gold);
+}
+main.home-v1.home-mediterranean > #omradevalg.section.proof-section .section-heading > :is(h2,.eyebrow),
+main.home-v1.home-mediterranean > #omradevalg.section.proof-section .section-heading > p:not(.eyebrow) {
+  color: #fff !important;
+}
+main.home-v1.home-mediterranean > #omradevalg .area-choice-card {
+  background: var(--home-cream);
+  color: var(--home-ink);
+  border: 1px solid #c6a76d70;
+  box-shadow: none;
+}
+main.home-v1.home-mediterranean > #omradevalg .area-choice-card:hover {
+  box-shadow: none;
+}
+main.home-v1.home-mediterranean > .home-process {
+  background: var(--home-cream);
+}
+main.home-v1.home-mediterranean .home-process-grid article {
+  background: #fff;
+  border: 1px solid #18454d38;
+  box-shadow: none;
+}
+main.home-v1.home-mediterranean .home-process-grid article:hover {
+  box-shadow: none;
+}
+main.home-v1.home-mediterranean > .home-advisors {
+  background: var(--home-sand);
+}
+main.home-v1.home-mediterranean .home-advisor-grid {
+  max-width: 850px;
+  margin-inline: auto;
+  gap: clamp(20px,3vw,36px);
+}
+main.home-v1.home-mediterranean .home-advisor-grid article {
+  border: 1px solid var(--home-gold);
+  border-radius: 50% 50% 12px 12px / 155px 155px 12px 12px;
+  overflow: hidden;
+  background: var(--home-cream);
+  box-shadow: none;
+}
+main.home-v1.home-mediterranean .home-advisor-photo {
+  display: block;
+  width: 100%;
+  height: clamp(275px,28vw,360px);
+  object-fit: cover;
+  object-position: center 25%;
+  border: 0;
+  border-radius: 0;
+}
+main.home-v1.home-mediterranean .home-advisor-photo-andrea {
+  object-position: center 26%;
+}
+main.home-v1.home-mediterranean .home-advisor-body {
+  align-items: center;
+  text-align: center;
+}
+main.home-v1.home-mediterranean .home-advisor-body h3 {
+  font-size: clamp(1.6rem,2.3vw,2rem);
+}
+main.home-v1.home-mediterranean > .section .section-heading > :is(.eyebrow,h2),
+main.home-v1.home-mediterranean .area-choice-card > :is(span,h3,p),
+main.home-v1.home-mediterranean .home-process-grid article > :is(strong,h3,p),
+main.home-v1.home-mediterranean .home-advisor-body > :is(h3,p),
+main.home-v1.home-mediterranean .property-card .property-body :is(h3,p,.facts span),
+main.home-v1.home-mediterranean .property-type-chip {
+  color: var(--home-ink) !important;
+}
+main.home-v1.home-mediterranean > .section .text-button:not(.light) {
+  color: var(--home-ink) !important;
+  text-decoration: underline;
+  text-decoration-color: var(--home-gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+main.home-v1.home-mediterranean > #kontakt {
+  background: var(--home-petrol);
+  color: #fff;
+  margin-bottom: 0;
+}
+main.home-v1.home-mediterranean > #kontakt > div > :is(h2,p),
+main.home-v1.home-mediterranean > #kontakt .text-button.light {
+  color: #fff !important;
+}
+main.home-v1.home-mediterranean > :is(.hero,#omradevalg,#kontakt) .contact-button {
+  background: var(--home-gold);
+  border-color: var(--home-gold);
+  color: var(--home-ink) !important;
+}
+main.home-v1.home-mediterranean > :is(.hero,#omradevalg,#kontakt) .contact-button:hover {
+  background: #d4b77d;
+  border-color: #d4b77d;
+}
+main.home-v1.home-mediterranean > .site-footer-2027 {
+  margin-top: 0;
+  background: var(--home-sand);
+}
+main.home-v1.home-mediterranean > .site-footer-2027 .footer-2027-main :is(p,small,a,h3) {
+  color: var(--home-ink) !important;
+}
+main.home-v1.home-mediterranean > .site-footer-2027 :is(.footer-2027-bottom,.footer-2027-network) {
+  background: var(--home-petrol);
+  color: #fff;
+}
+main.home-v1.home-mediterranean > .site-footer-2027 .footer-2027-bottom {
+  box-shadow: 0 0 0 100vmax var(--home-petrol);
+}
+main.home-v1.home-mediterranean > .site-footer-2027 :is(.footer-2027-bottom,.footer-2027-network) :is(span,a) {
+  color: #fff !important;
+  opacity: 1;
+}
+@media(max-width: 640px) {
+  main.home-v1.home-mediterranean > .hero .hero-overlay {
+    background: linear-gradient(90deg, rgba(19,22,20,.83), rgba(19,22,20,.68) 65%, rgba(19,22,20,.58)),
+      linear-gradient(0deg,#161c1e80,transparent 30%);
+  }
+  main.home-v1.home-mediterranean > .home-trust-strip {
+    padding: 14px 8px;
+  }
+  main.home-v1.home-mediterranean > .home-trust-strip > li {
+    flex-direction: column;
+    gap: 6px;
+    padding: 5px 3px;
+    font-size: .72rem;
+    overflow-wrap: anywhere;
+  }
+  main.home-v1.home-mediterranean > .home-trust-strip svg {
+    width: 20px;
+    height: 20px;
+  }
+  main.home-v1.home-mediterranean > :is(.testimonials,.zeneco-selection,#omradevalg,.home-process,.home-advisors) {
+    padding-inline: 16px;
+  }
+  main.home-v1.home-mediterranean .home-advisor-grid {
+    max-width: 420px;
+  }
+  main.home-v1.home-mediterranean .home-advisor-grid article {
+    border-radius: 50% 50% 12px 12px / 130px 130px 12px 12px;
+  }
+  main.home-v1.home-mediterranean .home-advisor-photo {
+    height: 320px;
+  }
+}
