@@ -10,7 +10,7 @@ import { CorporateHomeCalculator } from "@/components/CorporateHomeCalculator";
 import { CorporateBoardCalculator } from "@/components/CorporateBoardCalculator";
 import { allArticles, articleBasePath, articlePath, articleSilo, SILO_META } from "@/lib/magazine";
 
-function renderInlineContent(content: string) {
+export function renderInlineContent(content: string) {
   return content.split(/(\[\[[^\]]+\]\]|\*\*[^*]+\*\*)/g).map((part, index) => {
     const linkMatch = part.match(/^\[\[([^|]+)\|([^\]]+)\]\]$/);
     if (linkMatch) {
@@ -199,7 +199,7 @@ const CONTEXTUAL_GUIDE_LINKS: Record<string, ContextualLinkRule[]> = {
   ],
   "finansiere-bolig-i-spania": [
     {
-      headingIncludes: "Norsk bank med pant i bolig i Spania",
+      headingIncludes: "Lån i norsk bank med pant i bolig i Spania",
       links: [
         { label: "Spansk bankkonto og dokumentasjon ved oppgjøret", href: "/guide/spansk-bankkonto-valutaveksling" },
       ],
