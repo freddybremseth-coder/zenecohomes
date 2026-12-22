@@ -7308,3 +7308,155 @@ footer {
 .area-guide-actions .area-property-link {
   margin-top: 0;
 }
+
+
+/* Norwegian buying guide only: editorial rhythm and responsive feature blocks. */
+.buying-guide-refined > .cornerstone-section {
+  width: min(1080px, calc(100% - 48px));
+  padding: clamp(32px, 5vw, 58px) 0;
+  text-align: left;
+}
+.buying-guide-refined > .buying-guide-intro { padding-top: 24px; padding-bottom: 12px; }
+.buying-guide-refined > .cornerstone-section > .section-heading {
+  width: 100%; max-width: none; margin: 0; text-align: left;
+}
+.buying-guide-refined .section-heading > :is(h1,h2,h3,h4,p,ul),
+.buying-guide-refined .section-heading > [id^="kjopssteg-"] > :is(h3,h4,p,ul),
+.buying-guide-refined #boligannonse > .section-heading { max-width: 780px; }
+.buying-guide-refined .buying-guide-breadcrumb {
+  margin: 0 0 18px; font-size: .82rem; gap: 7px; color: var(--ze-muted, #52605e);
+}
+.buying-guide-refined .buying-guide-breadcrumb a { font-weight: 500; }
+.buying-guide-refined .buying-guide-intro h1 {
+  font-family: var(--display); font-size: clamp(2.15rem, 4.5vw, 3.75rem);
+  font-weight: 500; line-height: 1.12; letter-spacing: -.025em; margin: 0 0 16px;
+  color: var(--ze-ink, #172027);
+}
+.buying-guide-refined .buying-guide-byline {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+  font-size: .9rem; line-height: 1.5;
+}
+.buying-guide-refined .buying-guide-byline img { flex: 0 0 44px; }
+.buying-guide-refined .buying-guide-byline small { color: var(--ze-muted, #52605e); }
+.buying-guide-refined .section-heading > [id^="kjopssteg-"] > h3,
+.buying-guide-refined #boligannonse h3 {
+  font-family: var(--display); font-weight: 500; font-size: clamp(1.45rem, 2.4vw, 1.75rem);
+  color: var(--ze-ink, #172027); line-height: 1.25; margin: 0 0 14px;
+}
+.buying-guide-refined .section-heading > [id^="kjopssteg-"] > h4 {
+  font-family: var(--sans); font-weight: 650; font-size: clamp(1.125rem, 1.8vw, 1.25rem);
+  color: var(--ze-ink, #172027); line-height: 1.4; margin: 26px 0 10px;
+}
+.buying-guide-refined .section-heading > [id^="kjopssteg-"] > p {
+  margin: 0 0 16px; color: var(--ze-ink, #172027); line-height: 1.8;
+}
+.buying-guide-refined .buying-guide-actions {
+  display: flex; flex-wrap: wrap; align-items: stretch; justify-content: flex-start;
+  gap: 12px; margin: 20px 0;
+}
+.buying-guide-refined .buying-guide-actions > :is(.contact-button,.text-button) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 12px 20px; border-radius: 6px; text-decoration: none;
+  text-align: center; font-weight: 700;
+}
+.buying-guide-refined .buying-guide-actions > .contact-button {
+  background: var(--ze-sea, #084a4e); border: 1px solid var(--ze-sea, #084a4e); color: #fff;
+}
+.buying-guide-refined .buying-guide-actions > .text-button {
+  border: 1px solid var(--ze-sea, #084a4e); color: var(--ze-sea, #084a4e); background: transparent;
+}
+.buying-guide-refined .buying-guide-toc-wrap {
+  width: min(1080px, calc(100% - 48px)); margin: 0 auto;
+}
+.buying-guide-refined .buying-guide-toc {
+  max-width: 780px; border: 1px solid var(--ze-line, #d6ded9); border-radius: 8px; background: #f7f8f6;
+}
+.buying-guide-refined .buying-guide-toc summary {
+  cursor: pointer; padding: 15px 20px; font-weight: 650; color: var(--ze-ink, #172027);
+}
+.buying-guide-refined .buying-guide-toc ul { padding: 0 22px 18px 42px; margin: 0; }
+.buying-guide-refined .buying-guide-toc li { margin: 8px 0; }
+.buying-guide-refined .buying-guide-toc a { color: var(--ze-sea, #084a4e); text-decoration: underline; }
+.buying-guide-refined .buying-guide-steps,
+.buying-guide-refined .buying-guide-more {
+  max-width: 780px; padding: clamp(18px, 3vw, 28px); margin: 24px 0;
+  border: 1px solid #c8d8d1; border-radius: 10px; background: #f0f5f2;
+}
+.buying-guide-refined .buying-guide-steps > p { margin: 0 0 14px; }
+.buying-guide-refined .buying-guide-steps ol { padding: 0; margin: 0; list-style: none; counter-reset: guide-step; }
+.buying-guide-refined .buying-guide-steps li { counter-increment: guide-step; border-top: 1px solid #d5e0da; }
+.buying-guide-refined .buying-guide-steps li a {
+  display: flex; align-items: center; gap: 12px; padding: 12px 0; font-weight: 650;
+  color: var(--ze-sea, #084a4e); text-decoration: none;
+}
+.buying-guide-refined .buying-guide-steps li a::before {
+  content: counter(guide-step); display: grid; place-items: center; width: 30px; height: 30px;
+  flex: 0 0 30px; border-radius: 50%; color: #fff; background: var(--ze-sea, #084a4e);
+}
+.buying-guide-refined .buying-guide-steps li a::after { content: "↓"; margin-left: auto; }
+.buying-guide-refined .buying-guide-steps li a:hover { text-decoration: underline; }
+.buying-guide-refined .buying-guide-people {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 24px 0; max-width: 900px;
+}
+.buying-guide-refined .buying-guide-person {
+  display: flex; align-items: flex-start; gap: 16px; padding: 24px;
+  border: 1px solid var(--ze-line, #d6ded9); background: #f7f8f6; border-radius: 12px;
+}
+.buying-guide-refined .buying-guide-person > div { min-width: 0; }
+.buying-guide-refined .buying-guide-person strong { font-size: 1.12rem; }
+.buying-guide-refined .buying-guide-person p { font-size: .96rem; line-height: 1.65; }
+.buying-guide-refined .buying-guide-author { max-width: 780px; margin: 30px 0; }
+.buying-guide-refined .buying-guide-callout {
+  max-width: 900px; border-radius: 12px; padding: clamp(22px, 4vw, 38px);
+  margin: 30px 0; background: var(--ze-sea, #084a4e); color: #fff;
+}
+.buying-guide-refined .buying-guide-callout p,
+.buying-guide-refined .buying-guide-callout p strong { color: #fff !important; }
+.buying-guide-refined .buying-guide-box-title,
+.buying-guide-refined .buying-guide-info-meeting > p:first-child { font-size: 1.35rem; font-weight: 700; margin: 0 0 12px; }
+.buying-guide-refined .buying-guide-callout .contact-button {
+  background: #e6d2a7; color: #172027; border: 1px solid #e6d2a7; text-decoration: none;
+}
+.buying-guide-refined .buying-guide-callout .text-button { color: #fff; border-color: #fff; }
+.buying-guide-refined .buying-guide-final .buying-guide-actions { margin-bottom: 0; }
+.buying-guide-refined #boligannonse { margin-top: 36px; }
+.buying-guide-refined #boligannonse .proof-grid {
+  grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin: 24px 0 0;
+}
+.buying-guide-refined #boligannonse .proof-grid article {
+  border: 1px solid var(--ze-line, #d6ded9); border-radius: 10px; padding: 22px;
+  background: #f7f8f6; box-shadow: none; transform: none;
+}
+.buying-guide-refined #boligannonse .proof-grid h4 {
+  font-family: var(--sans); font-size: 1.12rem; font-weight: 700; margin: 0 0 9px;
+  color: var(--ze-ink, #172027); line-height: 1.35;
+}
+.buying-guide-refined .table-wrap:not(.buy-guide-comparison) {
+  width: 100%; max-width: 100%; border: 1px solid var(--ze-line, #d6ded9); border-radius: 10px;
+  overflow-x: auto; margin: 24px 0;
+}
+.buying-guide-refined .table-wrap:not(.buy-guide-comparison) table { margin: 0; border-collapse: collapse; }
+.buying-guide-refined .table-wrap:not(.buy-guide-comparison) :is(th,td) { padding: 14px; text-align: left; }
+.buying-guide-refined .table-wrap:not(.buy-guide-comparison) thead th {
+  color: #fff; background: var(--ze-sea, #084a4e);
+}
+.buying-guide-refined .table-wrap:not(.buy-guide-comparison) tbody tr:nth-child(even) { background: #f3f5f3; }
+.buying-guide-refined #kjopssteg-1 .table-wrap tbody tr:nth-last-child(-n+2) { background: #e4eee8; }
+.buying-guide-refined .purchase-budget-calc { width: 100%; max-width: 100%; box-sizing: border-box; }
+.buying-guide-refined .property-body .buying-guide-card-title {
+  margin: 0 0 16px; color: var(--dark); font-family: var(--font-playfair), serif;
+  font-size: 1.35rem; font-weight: 500; line-height: 1.25; letter-spacing: normal; text-transform: none;
+}
+.buying-guide-refined #faq .faq-accordion { display: grid; gap: 10px; border: 0; }
+.buying-guide-refined #faq .faq-accordion details { border: 1px solid var(--ze-line, #d6ded9); border-radius: 8px; padding: 0 18px; }
+.buying-guide-refined #faq .faq-accordion details[open] { background: #f7f8f6; }
+.buying-guide-refined #faq .buying-guide-more p { max-width: 70ch; line-height: 1.7; }
+.buying-guide-refined :is(a,summary):focus-visible { outline: 2px solid var(--ze-sea, #084a4e); outline-offset: 4px; }
+@media (max-width: 760px) {
+  .buying-guide-refined > .cornerstone-section,
+  .buying-guide-refined .buying-guide-toc-wrap { width: calc(100% - 32px); }
+  .buying-guide-refined .buying-guide-people,
+  .buying-guide-refined #boligannonse .proof-grid { grid-template-columns: minmax(0,1fr); }
+  .buying-guide-refined .buying-guide-person { padding: 18px; }
+  .buying-guide-refined .buying-guide-actions > :is(.contact-button,.text-button) { width: 100%; box-sizing: border-box; }
+}

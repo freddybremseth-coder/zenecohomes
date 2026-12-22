@@ -111,7 +111,7 @@ export function PropertyCard({
       </div>
       <div className="property-body">
         {contextLabel ? <p>{contextLabel}</p> : null}
-        {titleAsHeading ? <h3>{heading}</h3> : <p style={{fontWeight:700,fontSize:"1.1rem",margin:0}}>{heading}</p>}
+        {titleAsHeading ? <h3>{heading}</h3> : <p className="buying-guide-card-title">{heading}</p>}
         {facts.length > 0 && (
           <div className="facts">
             {facts.map((fact) => (
