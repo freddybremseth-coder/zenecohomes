@@ -12,6 +12,7 @@ const labels: Record<SiteLocale, Record<string, string>> = {
     magasin: "Magasin",
     kjopsprosessen: "Kjøpsprosessen",
     kjopsprosess: "Kjøpsprosessen",
+    "omradeguide-eiendomskjop-i-spania": "Hvor er det best å kjøpe eiendom i Spania?",
     visningstur: "Visningstur",
     kundeomtaler: "Kundeomtaler",
     "om-oss": "Om oss",
@@ -144,12 +145,19 @@ export function Breadcrumbs({ locale = "no", currentLabel }: { locale?: SiteLoca
         { label: homeLabel[locale], href: localePrefix || "/" },
         ...segments.map((segment, index) => {
           const path = segments.slice(0, index + 1).join("/");
+          const parentPath = locale === "no" && path === "kjopsprosess" ? "kjopsprosessen" : path;
           return {
             label: humanize(segment, locale, index, segments),
-            href: `${localePrefix}/${path}`,
+            href: `${localePrefix}/${parentPath}`,
           };
         }),
       ];
+
+  // Explicit titles are also useful for non-corporate articles.
+  // Keep the hierarchy intact; only the final label is replaced.
+  if (currentLabel && items.length > 1) {
+    items[items.length - 1] = { ...items[items.length - 1], label: currentLabel };
+  }
 
   return (
     <nav className="global-breadcrumbs" aria-label={locale === "no" ? "Brødsmuler" : "Breadcrumb"}>
