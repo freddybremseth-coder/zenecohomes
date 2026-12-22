@@ -48,12 +48,14 @@ export function PropertyCard({
   locale = "no",
   detailBasePath = "/eiendommer",
   contextLabel,
+  titleAsHeading = true,
 }: {
   property: Property;
   priority?: boolean;
   locale?: PropertyLocale;
   detailBasePath?: string;
   contextLabel?: string;
+  titleAsHeading?: boolean;
 }) {
   const href = `${detailBasePath}/${encodeURIComponent(getPropertyRef(property))}`;
   const image = getPrimaryImage(property);
@@ -109,7 +111,7 @@ export function PropertyCard({
       </div>
       <div className="property-body">
         {contextLabel ? <p>{contextLabel}</p> : null}
-        <h3>{heading}</h3>
+        {titleAsHeading ? <h3>{heading}</h3> : <p style={{fontWeight:700,fontSize:"1.1rem",margin:0}}>{heading}</p>}
         {facts.length > 0 && (
           <div className="facts">
             {facts.map((fact) => (
