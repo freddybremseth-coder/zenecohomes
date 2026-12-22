@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { RefinedGuide } from "@/components/RefinedGuide";
+import { ANDREA_PORTRAIT_DATA_URI } from "@/lib/andreaPortrait";
 import { SpainAreaGuide } from "@/components/SpainAreaGuide";
 import { notFound } from "next/navigation";
 
@@ -33,6 +35,8 @@ export default async function GuideArticlePage({ params }: PageProps) {
   if (!article || articleSilo(article) !== "guide") {
     notFound();
   }
+
+  if (slug === "finansiere-bolig-i-spania") return <RefinedGuide article={article} author={{name:"Andrea Thorsnes Karlsen",href:"/om-oss/andrea",image:ANDREA_PORTRAIT_DATA_URI,role:"Zen Eco Homes",bio:"Andrea har selv erfaring med boligkjøp i Spania og er i gang med forberedelsene til å flytte permanent til landet. Hun har førstehåndserfaring med finansiering gjennom spansk bank, dokumentasjonskrav og praktiske avklaringer i forbindelse med boligkjøp og flytting."}} />;
 
   return (
     <main>
