@@ -7467,3 +7467,48 @@ footer {
   .buying-guide-refined .buying-guide-person { padding: 18px; }
   .buying-guide-refined .buying-guide-actions > :is(.contact-button,.text-button) { width: 100%; box-sizing: border-box; }
 }
+
+
+/* Keep the shared breadcrumb component visible and in flow only inside the buying guide. */
+.buying-guide-refined > .buying-guide-intro > .buying-guide-breadcrumb {
+  display: block;
+  position: static;
+  margin: 0 0 20px;
+  min-height: 1.5em;
+}
+.buying-guide-refined > .buying-guide-intro > .buying-guide-breadcrumb > .global-breadcrumbs {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  color: var(--ze-ink, #172027);
+  background: transparent;
+  overflow: visible;
+}
+.buying-guide-refined .buying-guide-breadcrumb > .global-breadcrumbs > ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  line-height: 1.5;
+}
+.buying-guide-refined .buying-guide-breadcrumb > .global-breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+}
+.buying-guide-refined .buying-guide-breadcrumb > .global-breadcrumbs a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--ze-sea, #084a4e);
+}
