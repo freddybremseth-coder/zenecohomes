@@ -36,6 +36,8 @@ export default async function GuideArticlePage({ params }: PageProps) {
     notFound();
   }
 
+  if (slug === "boliglan-spansk-bank-nordmenn") return <RefinedGuide article={article} author={{name:"Freddy Bremseth",href:"/om-oss/freddy",image:"/assets/freddy-bremseth.jpg",role:"Eiendomsrådgiver i Zen Eco Homes",bio:"Freddy har selv gjennomført flere boligkjøp i Spania og har personlig erfaring med boliglån gjennom spansk bank. Han har erfaring med eierskap, boligutleie og det å bo fast i landet. Som eiendomsrådgiver hjelper han norske boligkjøpere med å finne aktuelle boliger og navigere i den spanske kjøpsprosessen."}} />;
+
   if (slug === "finansiere-bolig-i-spania") return <RefinedGuide article={article} author={{name:"Andrea Thorsnes Karlsen",href:"/om-oss/andrea",image:ANDREA_PORTRAIT_DATA_URI,role:"Zen Eco Homes",bio:"Andrea har selv erfaring med boligkjøp i Spania og er i gang med forberedelsene til å flytte permanent til landet. Hun har førstehåndserfaring med finansiering gjennom spansk bank, dokumentasjonskrav og praktiske avklaringer i forbindelse med boligkjøp og flytting."}} />;
 
   return (

@@ -339,19 +339,19 @@ const CONTEXTUAL_GUIDE_LINKS: Record<string, ContextualLinkRule[]> = {
   ],
   "boliglan-spansk-bank-nordmenn": [
     {
-      headingIncludes: "Kan jeg låne penger",
+      headingIncludes: "Kan nordmenn få boliglån",
       links: [
         { label: "Finansiere bolig i Spania – lån og egenkapital", href: "/guide/finansiere-bolig-i-spania" },
       ],
     },
     {
-      headingIncludes: "Viktige krav",
+      headingIncludes: "Hvilken dokumentasjon",
       links: [
         { label: "NIE i Spania – steg for steg", href: "/guide/nie-skattenummer-spania" },
       ],
     },
     {
-      headingIncludes: "søknadsprosess",
+      headingIncludes: "Slik søker du om boliglån",
       links: [
         { label: "Finansiere bolig i Spania – lån og egenkapital", href: "/guide/finansiere-bolig-i-spania" },
       ],
@@ -363,7 +363,7 @@ const CONTEXTUAL_GUIDE_LINKS: Record<string, ContextualLinkRule[]> = {
       ],
     },
     {
-      headingIncludes: "Husk dette",
+      headingIncludes: "Mine råd til norske lånesøkere",
       links: [
         { label: "Kjøpe bolig i Spania – komplett guide", href: "/guide/kjope-bolig-i-spania" },
       ],
