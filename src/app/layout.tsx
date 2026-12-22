@@ -31,6 +31,7 @@ import "./area-facts.css";
 import "./cookie-consent.css";
 import "./brand-logo-update.css";
 import "./sitewide-contrast.css";
+import "./home-mediterranean.css";
 
 const zenecoSans = Inter({
   subsets: ["latin"],
