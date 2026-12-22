@@ -7,7 +7,9 @@ export type ArticleTable = {
 export type ArticleSection = {
   heading: string;
   headingLevel?: 2 | 3 | 4;
-  calculator?: "mortgage";
+  calculator?: "mortgage" | "affordability";
+  calculatorNote?: string;
+  stepOverview?: boolean;
   extraBullets?: string[];
   showCta?: boolean;
   body?: string[];
@@ -2936,266 +2938,1185 @@ export const articles: Article[] = [
     cta: { label: "Ta en prat om budsjett og betaling", href: "/booking" },
   },
   {
-    slug: "boliglan-spansk-bank-nordmenn",
-    title: "Boliglån i Spania: Slik får du lån i spansk bank",
-    excerpt:
-      "Kan nordmenn få boliglån i Spania? Om bankens vurdering, belåningsgrad, takst og kostnadene ved å låne til bolig i Spania.",
-    date: "2026-09-08",
-    updated: "2026-10-10",
-    category: "Kjøpsprosess",
-    readingTime: "16 min lesing",
-    image: "/assets/magasin-covers/boliglan-bank.svg",
-    imageAlt: "Illustrasjon av bolig og spansk bank med boliglån",
-    seoTitle: "Boliglån i Spania | Slik får nordmenn lån i spansk bank",
-    seoDescription:
-      "Boliglån i Spania for nordmenn: Les om belåningsgrad, renter, Euribor, TAE, egenkapital, lånekostnader og hvordan du søker boliglån i spansk bank.",
-    keywords: [
-      "boliglån i Spania",
-      "låne penger i spansk bank",
-      "lån i spansk bank",
-      "Hva er renten på boliglån i Spania",
-      "kalkulator for boliglån i Spania",
-      "spansk lånekalkulator",
-      "belåningsgrad ikke-resident Spania",
-      "finansiering bolig Spania",
+    "slug": "boliglan-spansk-bank-nordmenn",
+    "title": "Boliglån i Spania – slik får nordmenn lån i spansk bank",
+    "excerpt": "Se hvilke spanske banker som tilbyr boliglån til nordmenn, krav til dokumentasjon, renter og lånevilkår. Beregn lånekostnader og betalingsevne.",
+    "date": "2026-09-08",
+    "updated": "2026-12-22",
+    "category": "Kjøpsprosess",
+    "readingTime": "25 min lesing",
+    "image": "/assets/magasin-covers/boliglan-bank.svg",
+    "imageAlt": "Illustrasjon av bolig og spansk bank med boliglån",
+    "seoTitle": "Boliglån i Spania – slik får nordmenn lån i spansk bank",
+    "seoDescription": "Slik får du boliglån i Spania. Se hvilke banker som tilbyr lån til nordmenn, krav til dokumentasjon, renter og egenkapital. Beregn lånekostnadene.",
+    "keywords": [
+      "boliglån i Spania"
     ],
-    intro: [
-      "Boliglån i Spania er fullt mulig for nordmenn, også dersom du bor og skatter i Norge. Men prosessen fungerer ikke helt som i en norsk bank. Hvor mye du kan låne avhenger blant annet av om boligen skal være fast bolig eller feriebolig, inntekten og gjelden din, bankens takst av eiendommen og hvilken bank du søker hos.",
-      "Jeg har selv spansk boliglån og har fulgt boligkjøpsprosessen både som privat kjøper og som rådgiver for nordmenn som [[kjøper bolig i Spania|/guide/kjope-bolig-i-spania]]. Mitt viktigste råd er å ikke behandle finansieringen som noe man ordner helt til slutt. Får du oversikt over lånemuligheter, egenkapital og totale kjøpskostnader tidlig, blir resten av boligjakten betydelig enklere – og du står sterkere når du finner boligen du faktisk ønsker å kjøpe.",
+    "author": {
+      "name": "Freddy Bremseth",
+      "href": "/om-oss/freddy"
+    },
+    "intro": [
+      "Nordmenn kan få boliglån i Spania selv om de ikke er fast bosatt i landet. Kravene til egenkapital, dokumentasjon og betalingsevne kan imidlertid være annerledes enn i Norge.",
+      "Jeg har selv boliglån i en spansk bank, og mitt viktigste råd er å innhente tilbud fra flere banker før du bestemmer deg.",
+      "Her forklarer jeg hvilke banker du kan kontakte, hva du kan forvente av renter og lånevilkår, og hvordan du søker om boliglån i Spania."
     ],
-    sections: [
+    "sections": [
       {
-        heading: "Kan jeg låne penger i spansk bank?",
-        body: [
-          "Ja. Norske statsborgere kan låne penger i spansk bank uten å være residenter i Spania. Det første jeg ville vært forsiktig med, er likevel påstander som «residenter får 80 prosent og ikke-residenter får 70 prosent». Virkeligheten er mer nyansert. Flere banker oppgir opptil 80 prosent finansiering for primærbolig og opptil 70 prosent for andrebolig, mens egne produkter for ikke-residenter også kan ligge på opptil 70 prosent. Dette er maksimumsgrenser – ikke et løfte om at du faktisk får låne så mye.",
-          "Banken foretar alltid en individuell vurdering, og taksten kan påvirke finansieringen betydelig. Dersom du avtaler å kjøpe en bolig for 500.000 euro, men bankens godkjente takstmann vurderer den lavere, må du være forberedt på at bankens finansieringsgrunnlag kan bli lavere enn kjøpesummen. Derfor anbefaler jeg å få finansieringen vurdert før du binder deg økonomisk til en bolig.",
-          "Jeg ville nesten aldri vurdert et spansk boliglån på grunnlag av ett tilbud alene. Be minst to banker om å regne på den samme finansieringen. Når Bank A har gitt deg et skriftlig tilbud, kan du vise de relevante betingelsene til Bank B og spørre om de kan gi deg et bedre totaltilbud. Hvis Bank B forbedrer tilbudet, kan du gå tilbake til Bank A. Det viktigste er at du sammenligner hele pakken, ikke bare den annonserte renten.",
+        "heading": "Kan nordmenn få boliglån i Spania?",
+        "headingLevel": 2,
+        "body": [
+          "Ja, norske statsborgere kan søke om boliglån i spanske banker, uavhengig av om de er fast bosatt i Spania eller Norge. Banken tar normalt pant i eiendommen du kjøper og vurderer inntekten, gjelden og betalingsevnen din på samme måte som ved andre boliglån.",
+          "Det er imidlertid ikke alle spanske banker som tilbyr finansiering til utenlandske boligkjøpere. Bankene kan også ha forskjellige krav avhengig av hvilket land du bor i, hvilken valuta du mottar inntekten din i, og hvordan boligen skal brukes.",
+          "Dersom du ennå ikke har bestemt deg for om du skal låne penger i Norge eller Spania, anbefaler jeg at du først leser vår guide til [[finansiering av bolig i Spania|/guide/finansiere-bolig-i-spania]]."
+        ]
+      },
+      {
+        "heading": "Forskjellen mellom residenter og ikke-residenter",
+        "headingLevel": 3,
+        "body": [
+          "I det spanske bankmarkedet skilles det gjerne mellom residenter, altså personer som er bosatt i Spania, og ikke-residenter, som er bosatt i et annet land.",
+          "Som ikke-resident må du ofte stille med mer egenkapital og dokumentere økonomien din mer omfattende. Dette skyldes blant annet at banken må vurdere inntekts- og gjeldsopplysninger fra et annet land, og at inntekten din kan være i en annen valuta enn lånet.",
+          "[[Banco Sabadell opplyser|https://www.bancsabadell.com/bsnacional/es/blog/hipoteca-para-no-residentes-en-espana-como-comprar-vivienda-siendo-extranjero/]] at boliglån til ikke-residenter vanligvis dekker mellom 50 og 70 prosent av boligens verdi. For fastboende som kjøper primærbolig, kan finansieringen komme opp mot 80 prosent.",
+          "Dette er imidlertid ikke faste utlånsgrenser som gjelder for alle banker."
         ],
-        table: {
-          headers: ["Situasjon", "Eksempler på maksimal finansiering"],
-          rows: [
-            ["Primærbolig", "Opptil ca. 80 %"],
-            ["Andrebolig", "Opptil ca. 70 %"],
-            ["Ikke-residentprodukt", "Opptil ca. 70 %"],
+        "table": {
+          "headers": [
+            "Kjøperens situasjon",
+            "Eksempler på belåningsgrad"
           ],
-          caption:
-            "Dette er eksempler på maksimale nivåer i markedet. Bankens konkrete tilbud avhenger av kunden, boligen og bankens kredittregler.",
+          "rows": [
+            [
+              "Resident som kjøper primærbolig",
+              "Opptil 80 %"
+            ],
+            [
+              "Resident som kjøper andrebolig",
+              "Ofte opptil 60–70 %"
+            ],
+            [
+              "Ikke-resident",
+              "Vanligvis 50–70 %"
+            ]
+          ]
         },
+        "tableNote": "Bankens individuelle kredittvurdering avgjør hvor mye du faktisk får låne."
       },
       {
-        heading: "Viktige krav for å få lån i Spania",
-        body: [
-          "Når du søker om lån i spansk bank, er bankens hovedspørsmål i praksis hvor stor risiko den tar ved å låne deg penger. Det skiller seg ikke grunnleggende fra Norge, men dokumentasjonen kan oppleves mer omfattende. En norsk bank kjenner ofte økonomien din fra før og arbeider i de samme norske systemene som skatte- og inntektsopplysningene dine. En spansk bank må forstå en norsk kundes økonomi gjennom dokumentasjonen du sender inn.",
-          "Banco de España bruker rundt 40 prosent av nettoinntekt som en viktig referanse i informasjonen sin om samlet gjeldsbelastning. Det betyr ikke at alle banker vil godta 40 prosent. Banken kan legge seg lavere ut fra kundens profil, valuta, alder, eksisterende gjeld og egne risikoregler.",
-          "Min erfaring er at det er mye lettere å få en effektiv bankprosess når dokumentasjonen leveres komplett og ryddig fra starten. Jeg ville samlet alt i én strukturert mappe før søknaden sendes, i stedet for å vente på at banken etterspør ett dokument om gangen. Er du selvstendig næringsdrivende eller har flere selskaper og inntektskilder, må du regne med at banken stiller flere spørsmål.",
-        ],
-        bullets: [
-          "Fast og dokumenterbar inntekt og hvor stabil den er.",
-          "Eksisterende boliglån, kreditter og andre månedlige forpliktelser.",
-          "Alder og ønsket løpetid.",
-          "Arbeidsforhold, pensjon eller næringsinntekt.",
-          "Skattemessig bosted og valutaen inntekten mottas i.",
-          "Egenkapital, formue og dokumentasjon på hvor pengene kommer fra.",
-          "Boligen som skal stilles som sikkerhet og bankens takst av eiendommen.",
-          "Pass, NIE, skattemelding, lønnsslipper eller pensjonsdokumentasjon, kontoutskrifter og låneoversikt etter bankens krav.",
-        ],
+        "heading": "Boliglån til feriebolig eller primærbolig",
+        "headingLevel": 3,
+        "body": [
+          "Hvordan du skal bruke eiendommen, kan også påvirke lånevilkårene. En person som er fast bosatt i Spania og kjøper en feriebolig, får ikke nødvendigvis samme finansieringsgrad som ved kjøp av primærbolig.",
+          "Skal du [[flytte permanent til Spania|/guide/flytte-til-spania]], bør du derfor undersøke hvordan banken vurderer bostedsstatusen din på søknadstidspunktet.",
+          "En planlagt flytting gir ikke automatisk samme finansieringsvilkår som personer som allerede er bosatt i landet."
+        ]
       },
       {
-        heading: "Slik foregår en vanlig søknadsprosess",
-        body: [
-          "En typisk søknad om boliglån i Spania starter med økonomien din og avsluttes med den konkrete boligen. Først vurderer banken inntekt, gjeld, egenkapital og øvrig økonomi. Når du har funnet en aktuell bolig blant [[boliger til salgs i Spania|/eiendommer]], må eiendommen normalt takseres av en godkjent takstmann. Banken vurderer deretter både kunden og sikkerheten før den gir endelig lånetilbud.",
-          "Etter den spanske boliglånsloven skal kunden blant annet få FEIN, den standardiserte europeiske låneinformasjonen, og FiAE med viktige vilkår og advarsler. Dokumentasjonen skal normalt være tilgjengelig minst ti kalenderdager før signering. Notaren skal kontrollere informasjonen og gi kunden individuell rådgivning før boliglånet kan gjennomføres.",
-          "Her er det en tydelig forskjell fra det mange er vant til i Norge. Flere spanske banker har digitalisert selve søknaden og lar utenlandske kunder sende inn dokumentasjon elektronisk, så det er ikke riktig at du alltid må møte fysisk i banken. Notarprosessen er derimot en egen del av gjennomføringen. Låntakeren eller en behørig representant må oppfylle kravene til notarial behandling og rådgivning. En advokat, gestor eller annen representant med korrekt fullmakt kan håndtere mye praktisk, men en fullmakt må dekke det som faktisk skal gjøres.",
+        "heading": "Hvilke spanske banker tilbyr boliglån til nordmenn?",
+        "headingLevel": 2,
+        "body": [
+          "Flere større spanske banker har egne tjenester for internasjonale kunder. Som norsk boligkjøper er det særlig viktig å undersøke om banken tilbyr finansiering til personer som bor i Norge eller mottar inntekt i norske kroner.",
+          "Nedenfor ser vi nærmere på tre aktuelle banker."
         ],
-        bullets: [
-          "Økonomisk forhåndsvurdering.",
-          "Innsending og kontroll av dokumentasjon.",
-          "Valg av konkret eiendom.",
-          "Bankens takst – tasación.",
-          "Endelig kredittgodkjenning.",
-          "Lånetilbud og FEIN/FiAE.",
-          "Obligatorisk notarkontroll.",
-          "Signering av boliglån og kjøp.",
-        ],
-      },
-      {
-        heading: "Hva er renten på boliglån i Spania?",
-        body: [
-          "Det korte svaret er at det ikke finnes én rente på boliglån i Spania. Renten avhenger av banken, belåningsgraden, økonomien din, løpetiden og om du velger fast, variabel eller blandet rente. Derfor bør et banktilbud alltid leses som en helhet.",
-          "For å forstå variable spanske boliglån bør du kjenne Euribor. Euribor – Euro Interbank Offered Rate – er en markedsbasert referanserente for euroområdet. 12-måneders Euribor er den viktigste referansen for mange spanske boliglån med variabel rente. Et lån kan for eksempel prises som 12-måneders Euribor pluss bankens avtalte margin. Dersom Euribor er 3,0 prosent og bankens margin er 1,0 prosentpoeng, vil den nominelle renten i et forenklet eksempel ligge rundt 4,0 prosent frem til neste renteregulering.",
-          "I september 2026 var 12-måneders Euribor 3,247 prosent, ifølge Banco de España. Euribor er ikke det samme som styringsrenten til Den europeiske sentralbanken. For norske lesere er den nærmeste sammenligningen egentlig NIBOR: Norges Bank setter styringsrenten, som påvirker pengemarkedsrentene og bankenes finansiering; i euroområdet påvirker ECBs renter blant annet Euribor. Banken setter til slutt renten du som kunde får.",
-        ],
-        table: {
-          headers: ["Rentetype", "Hvordan fungerer den?", "Hva bør du tenke på?"],
-          rows: [
-            ["Fast rente", "Renten avtales for hele eller store deler av lånetiden.", "Gir forutsigbar månedskostnad."],
-            ["Variabel rente", "Ofte Euribor + bankens margin.", "Kostnaden kan både stige og falle."],
-            ["Blandet rente", "Fast rente først, variabel senere.", "Kombinerer forutsigbarhet med senere renterisiko."],
+        "table": {
+          "headers": [
+            "Bank",
+            "Finansiering til utenlandske kjøpere",
+            "Særlig relevant å undersøke"
           ],
+          "rows": [
+            [
+              "Banco Sabadell",
+              "Boliglån til ikke-residenter",
+              "Belåningsgrad og dokumentasjonskrav"
+            ],
+            [
+              "CaixaBank – HolaBank",
+              "Egne boliglån for internasjonale kunder",
+              "Inntektsvaluta, renterabatter og digitale tjenester"
+            ],
+            [
+              "Bankinter",
+              "Bank- og finansieringstjenester for ikke-residenter",
+              "Begrensninger knyttet til inntektsvaluta og lånetype"
+            ]
+          ]
         },
+        "tableNote": "Bankene er ikke rangert etter pris eller kvalitet. Hvilken bank som passer best, avhenger av din økonomiske situasjon og vilkårene du får tilbud om."
       },
       {
-        heading: "Hva betyr TAE – og hvorfor er det viktig?",
-        body: [
-          "Når jeg sammenligner spanske lånetilbud, er TAE et av de første tallene jeg ser etter. TAE står for Tasa Anual Equivalente og kan sammenlignes med effektiv rente i Norge. Den nominelle renten – ofte omtalt som TIN i Spania – forteller hvilken rente banken beregner på lånet, mens TAE forsøker å uttrykke den årlige samlede kostnaden når relevante gebyrer og kostnader tas med etter reglene for beregningen.",
-          "Det betyr at Bank A kan ha lavere nominell rente enn Bank B, men likevel være dyrere totalt dersom den krever kostbare forsikringer, konto, kort eller andre produkter. CaixaBanks offentlig tilgjengelige ikke-residenteksempel i oktober 2026 illustrerer dette godt: Et lån på 150.000 euro over 20 år vises med 2,80 prosent fast nominell rente og 4,374 prosent APR/TAE med maksimal rabatt, mens varianten uten rabattene har 3,80 prosent nominell rente og 4,398 prosent APR/TAE. Forskjellen i nominell rente er stor, men forskjellen i oppgitt samlet lånekostnad er langt mindre fordi bonusalternativet er knyttet til andre produkter og kostnader.",
-          "Derfor ville jeg alltid regnet om tilbudene til faktiske euro per måned og per år. Se på TAE, men kontroller også kostnaden på konto, kort, boligforsikring, livsforsikring, alarm- eller sikkerhetstjenester og andre betingelser. Det hjelper lite med en lavere rente dersom de andre månedlige kostnadene spiser opp gevinsten.",
+        "heading": "Banco Sabadell",
+        "headingLevel": 3,
+        "body": [
+          "Banco Sabadell er en spansk bank som tilbyr boliglån til både fastboende og utenlandske boligkjøpere.",
+          "Banken oppgir at ikke-residenter normalt kan få finansiert mellom 50 og 70 prosent av boligens verdi, avhengig av kredittvurderingen. Lånesøkerne må dokumentere inntekt, økonomisk situasjon og tilgjengelige midler.",
+          "Min kollega [[Andrea Thorsnes Karlsen|/om-oss/andrea]] har selv erfaring med å søke om boliglån hos Sabadell i Aspe. Hun måtte møte fysisk på bankkontoret og legge frem lønnsslipper, skatteoppgjør og annen relevant dokumentasjon.",
+          "Du kan lese mer om hennes erfaring i vår [[finansieringsguide|/guide/finansiere-bolig-i-spania]].",
+          "[[Besøk Banco Sabadell|https://www.bancsabadell.com/bsnacional/es/blog/hipoteca-para-no-residentes-en-espana-como-comprar-vivienda-siendo-extranjero/]]."
+        ]
+      },
+      {
+        "heading": "CaixaBank – HolaBank",
+        "headingLevel": 3,
+        "body": [
+          "CaixaBank har gjennom HolaBank et tilbud som er spesielt rettet mot internasjonale kunder som ønsker å kjøpe bolig eller etablere seg i Spania.",
+          "Banken tilbyr blant annet informasjon om boliglån, digitale banktjenester og en egen lånekalkulator for ikke-residenter.",
+          "En fordel for norske lånesøkere er at CaixaBank uttrykkelig oppgir norske kroner som en av inntektsvalutaene banken aksepterer ved søknad om boliglån for ikke-residenter.",
+          "Dette betyr ikke at alle norske søkere automatisk får lån, men at inntekt i norske kroner ikke i seg selv utelukker en søknad til dette tilbudet.",
+          "[[Besøk CaixaBank HolaBank|https://www.caixabank.es/en/particular/holabank/holabank-mortgage.html]]."
+        ]
+      },
+      {
+        "heading": "Bankinter",
+        "headingLevel": 3,
+        "body": [
+          "Bankinter tilbyr banktjenester rettet mot utenlandske kunder og har egen informasjon om finansiering for personer som ikke er fast bosatt i Spania.",
+          "Banken gir også en detaljert oversikt over hvilke dokumenter en utenlandsk boligkjøper kan måtte levere ved en lånesøknad.",
+          "Vær imidlertid oppmerksom på at Bankinter oppgir særskilte valutakrav for sitt aktuelle fastrentetilbud til ikke-residenter. Dersom du bor i Norge og hovedsakelig mottar inntekt i norske kroner, bør du derfor undersøke hvilke låneprodukter banken faktisk kan tilby deg.",
+          "[[Besøk Bankinter|https://www.bankinter.com/banca/en/nav/banking-products-foreigners-expatriates/foreign-non-residents]]."
+        ]
+      },
+      {
+        "heading": "Slik sammenligner du spanske banker",
+        "headingLevel": 3,
+        "body": [
+          "Jeg ville sjelden valgt et spansk boliglån på grunnlag av kun ett tilbud.",
+          "Ta kontakt med flere banker og be dem regne på samme lånebeløp, boligpris og nedbetalingstid. Da blir det enklere å sammenligne tilbudene.",
+          "Undersøk særlig følgende:"
         ],
-        table: {
-          headers: ["Sammenlign", "Bank A", "Bank B"],
-          rows: [
-            ["Lånebeløp", "", ""],
-            ["Løpetid", "", ""],
-            ["TIN / nominell rente", "", ""],
-            ["TAE / effektiv kostnad", "", ""],
-            ["Månedlig lånebetaling", "", ""],
-            ["Konto og kort", "", ""],
-            ["Bolig- og livsforsikring", "", ""],
-            ["Andre produkter", "", ""],
-            ["Kostnad ved ekstra nedbetaling", "", ""],
-            ["Total årlig kostnad", "", ""],
+        "bullets": [
+          "Hvor stor andel av boligens verdi banken finansierer.",
+          "Om banken aksepterer inntekt i norske kroner.",
+          "Hvilke rentetyper banken tilbyr.",
+          "Maksimal nedbetalingstid.",
+          "Krav til forsikringer og andre bankprodukter.",
+          "Effektiv rente og samlede lånekostnader.",
+          "Kostnader ved ekstra nedbetaling eller innfrielse av lånet.",
+          "Muligheten for å gjennomføre deler av søknaden digitalt."
+        ],
+        "afterBullets": [
+          "Dersom én bank gir deg bedre vilkår enn en annen, kan du bruke dette som utgangspunkt for videre forhandlinger."
+        ]
+      },
+      {
+        "heading": "Hvilke krav må du oppfylle for å få boliglån i Spania?",
+        "headingLevel": 2,
+        "body": [
+          "Det er i hovedsak to forhold banken vurderer når du søker om boliglån: om du har økonomi til å betjene lånet over tid, og om eiendommen gir tilstrekkelig sikkerhet for pengene banken låner deg.",
+          "Selv om du har nok egenkapital til å dekke bankens minimumskrav, er det derfor ikke gitt at lånesøknaden blir godkjent."
+        ]
+      },
+      {
+        "heading": "Inntekt og betalingsevne",
+        "headingLevel": 3,
+        "body": [
+          "Spanske banker vurderer hvor stor del av den månedlige inntekten din som går til å betjene gjeld.",
+          "Denne beregningen omtales gjerne som gjeldsbelastning eller ratio de endeudamiento. Banken ser på terminbeløpet på det nye boliglånet sammen med de økonomiske forpliktelsene du allerede har.",
+          "[[Banco de España|https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/consultasreclama/consultasreclama/?producto=%2Fwebcb%2FServiciosProductosBancarios%2FFinanciacion%2FHipotecas]] anbefaler at de samlede månedlige gjeldsbetalingene ikke overstiger 40 prosent av nettoinntekten.",
+          "Dette er en anbefalt øvre grense for gjeldsbelastning, ikke en lovbestemt belåningsregel eller garanti for at banken vil godkjenne lånet.",
+          "Bankene kan benytte strengere kriterier, særlig ved finansiering av utenlandske boligkjøpere."
+        ]
+      },
+      {
+        "heading": "Regneeksempel: Slik beregnes gjeldsbelastningen",
+        "headingLevel": 4,
+        "body": [
+          "La oss si at du har en månedlig nettoinntekt tilsvarende 4 500 euro og allerede betaler 600 euro i måneden på eksisterende gjeld."
+        ],
+        "table": {
+          "headers": [
+            "Månedlig økonomi",
+            "Beløp"
           ],
-          caption: "Bruk samme sammenligningsgrunnlag hos begge banker. Da blir det enklere å forhandle og se hva tilbudet faktisk koster.",
+          "rows": [
+            [
+              "Netto månedsinntekt",
+              "€4 500"
+            ],
+            [
+              "40 % av nettoinntekten",
+              "€1 800"
+            ],
+            [
+              "Eksisterende gjeldsbetalinger",
+              "€600"
+            ],
+            [
+              "Teoretisk rom for nye lånebetalinger",
+              "€1 200"
+            ]
+          ]
         },
+        "tableNote": "Med en gjeldsbelastning på maksimalt 40 prosent vil du i dette eksempelet ha et teoretisk rom for nye lånebetalinger på 1 200 euro i måneden. Dersom banken i stedet legger til grunn en grense på 35 prosent, reduseres dette beløpet til 975 euro. Banken vurderer imidlertid også levekostnader, inntektens stabilitet, alder, forsørgeransvar og andre økonomiske forhold."
       },
       {
-        heading: "Kalkulator for boliglån i Spania",
-        body: [
-          "En kalkulator for boliglån i Spania bør vise mer enn bare månedlig avdrag. For en norsk boligkjøper er det minst like viktig å vite hvor mye kapital som faktisk må være tilgjengelig for å gjennomføre kjøpet. En god spansk lånekalkulator bør derfor regne på kjøpesum, bruktbolig eller nybygg, region, belåningsgrad, lånebeløp, rente, løpetid, månedlig betaling, skatter, øvrige kjøpskostnader og total egen kapital som kreves.",
-          "La oss bruke en bolig til 500.000 euro som eksempel. Dersom banken godkjenner 70 prosent finansiering, blir boliglånet 350.000 euro og egenkapitalen til selve kjøpesummen 150.000 euro. Men det betyr ikke at 150.000 euro er nok til å kjøpe boligen. Skatter og andre kjøpskostnader kommer i tillegg.",
-          "CaixaBank bruker i sitt generelle ikke-residenteksempel ytterligere omtrent 12–15 prosent av boligverdien til skatter og andre kostnader. På en bolig til 500.000 euro tilsvarer det omtrent 60.000–75.000 euro. Samlet kapitalbehov blir da omtrent 210.000–225.000 euro. Det er dette tallet jeg mener en boliglånskalkulator bør vise tydelig, fordi det gir et langt mer realistisk bilde enn bare å si at du trenger 30 prosent egenkapital.",
-          "På Costa Blanca er det også nyttig å se hva skatten alene kan gjøre med regnestykket. For ordinær bruktbolig i Comunitat Valenciana er den generelle ITP-satsen 9 prosent for eiendommer under én million euro fra 1. juni 2026. På en bruktbolig til 500.000 euro utgjør det 45.000 euro i ITP før øvrige kjøpskostnader. Ved ordinært nybygg gjelder normalt 10 prosent IVA, og andre skatter og kostnader kommer i tillegg.",
+        "heading": "Gjeld og andre økonomiske forpliktelser",
+        "headingLevel": 3,
+        "body": [
+          "Har du boliglån, billån, studielån eller annen gjeld i Norge, vil dette normalt inngå i den spanske bankens vurdering.",
+          "Det samme gjelder dersom du har økt boliglånet i Norge for å finansiere egenkapitalen til eiendommen i Spania.",
+          "Det er derfor viktig å gi banken en fullstendig oversikt over økonomien din. Selv om eiendommen du kjøper i Spania gir god sikkerhet for lånet, kan eksisterende gjeld begrense hvor mye banken er villig til å låne deg."
+        ]
+      },
+      {
+        "heading": "Alder og nedbetalingstid",
+        "headingLevel": 3,
+        "body": [
+          "Spanske banker kan ha egne aldersgrenser for hvor gammel låntakeren kan være når boliglånet skal være ferdig nedbetalt.",
+          "Dette kan påvirke hvilken nedbetalingstid du får tilbud om, særlig dersom du nærmer deg pensjonsalderen.",
+          "En kortere nedbetalingstid gir normalt høyere månedlige terminbeløp. Det kan igjen redusere hvor mye banken mener du har økonomi til å låne.",
+          "Er dere to personer som søker sammen, bør dere undersøke hvordan banken vurderer alderen og inntekten til begge låntakerne."
+        ]
+      },
+      {
+        "heading": "Egenkapital og bankens takst",
+        "headingLevel": 3,
+        "body": [
+          "Hvor mye egenkapital du trenger, avhenger blant annet av hvilken belåningsgrad banken godkjenner, og hvilken verdi den legger til grunn for eiendommen.",
+          "Spanske banker benytter ofte den laveste verdien av kjøpesummen og bankens godkjente takst.",
+          "Denne takseringen kalles tasación.",
+          "Dersom en bolig koster 400 000 euro og banken godkjenner 70 prosent finansiering, vil en lavere takst påvirke lånebeløpet på følgende måte:"
         ],
-        table: {
-          headers: ["Eksempel: bolig til 500.000 €", "Beløp"],
-          rows: [
-            ["Kjøpesum", "500.000 €"],
-            ["Boliglån 70 %", "350.000 €"],
-            ["Egenkapital til kjøpesummen", "150.000 €"],
-            ["Skatter og øvrige kjøpskostnader, ca. 12–15 %", "60.000–75.000 €"],
-            ["Estimert kapital du bør ha tilgjengelig", "210.000–225.000 €"],
+        "table": {
+          "headers": [
+            "Bankens finansieringsgrunnlag",
+            "Lån ved 70 %",
+            "Kapitalbehov til kjøpesum"
           ],
-          caption:
-            "12–15 prosent er et generelt bankeksempel for ikke-residenter. Den faktiske kostnaden avhenger blant annet av bruktbolig eller nybygg, region, boligverdi og hvilke tjenester du bruker.",
+          "rows": [
+            [
+              "€400 000",
+              "€280 000",
+              "€120 000"
+            ],
+            [
+              "€380 000",
+              "€266 000",
+              "€134 000"
+            ],
+            [
+              "€360 000",
+              "€252 000",
+              "€148 000"
+            ]
+          ]
         },
+        "tableNote": "Kjøpsomkostninger kommer i tillegg. Du kan altså oppfylle bankens krav til betalingsevne, men likevel få innvilget et lavere lånebeløp enn forventet dersom taksten av boligen blir lavere enn kjøpesummen."
       },
       {
-        heading: "Hva koster et spansk boliglån?",
-        body: [
-          "Her må vi skille mellom kostnadene ved å kjøpe boligen og kostnadene ved selve boliglånet. Etter den spanske boliglånsloven betaler kunden normalt taksten av boligen. Banken betaler blant annet kostnadene til notar, eiendomsregister, gestoría og skatt knyttet til etableringen av selve pantelånet. Dette gjelder boliglånet – ikke kjøpsskatter og andre kostnader ved eiendomsoverdragelsen.",
-          "Det som ofte blir dyrt over tid er derfor ikke etableringen av pantet, men renten og de løpende produktene banken knytter til lånet. Hvis én bank gir deg 0,3 prosentpoeng lavere rente, men krever forsikringer og produkter som koster betydelig mer per år, må du regne på om rentebesparelsen faktisk er større enn merkostnaden.",
-          "TAE hjelper deg med å sammenligne, men jeg ville likevel sett på de faktiske eurobeløpene produkt for produkt. Spør banken hva du betaler i året med og uten rabatter, og hvilke produkter som er obligatoriske, valgfrie eller bare nødvendige for å få den annonserte renten.",
+        "heading": "Hvilken dokumentasjon trenger du for å søke om boliglån?",
+        "headingLevel": 2,
+        "body": [
+          "Som norsk lånesøker må du være forberedt på å legge frem dokumentasjon som gjør det mulig for en spansk bank å vurdere økonomien din.",
+          "En norsk bank har gjerne enklere tilgang til opplysninger gjennom norske systemer og etablerte kundeforhold. En spansk bank er i større grad avhengig av dokumentasjonen du selv leverer.",
+          "Jeg anbefaler derfor å samle alle relevante dokumenter før du starter søknadsprosessen."
+        ]
+      },
+      {
+        "heading": "Dokumenter banken normalt kan kreve",
+        "headingLevel": 3,
+        "body": [
+          "Nøyaktig hvilke dokumenter du trenger, varierer mellom bankene. Tabellen nedenfor gir en oversikt over dokumentasjon som kan være relevant for norske boligkjøpere."
         ],
-        table: {
-          headers: ["Kostnad ved selve boliglånet", "Normalt betaler"],
-          rows: [
-            ["Takst – tasación", "Kunde"],
-            ["Notar for låneskjøtet", "Bank"],
-            ["Registrering av pant", "Bank"],
-            ["Gestoría knyttet til pantelånet", "Bank"],
-            ["AJD på selve pantelånet", "Bank"],
-            ["Eventuelt etableringsgebyr", "Avhenger av tilbudet"],
-            ["Forsikringer og tilleggsprodukter", "Avhenger av vilkårene"],
+        "table": {
+          "headers": [
+            "Dokument",
+            "Hva banken bruker det til"
           ],
+          "rows": [
+            [
+              "Gyldig pass",
+              "Identitetskontroll"
+            ],
+            [
+              "NIE-nummer",
+              "Identifikasjon i Spania"
+            ],
+            [
+              "Arbeidskontrakt",
+              "Kontroll av arbeidsforhold og inntektsgrunnlag"
+            ],
+            [
+              "Lønnsslipper",
+              "Dokumentasjon på løpende inntekt"
+            ],
+            [
+              "Skattemelding og skatteoppgjør",
+              "Kontroll av inntekt, formue og skatteopplysninger"
+            ],
+            [
+              "Kontoutskrifter",
+              "Oversikt over innbetalinger, utgifter og tilgjengelige midler"
+            ],
+            [
+              "Gjeldsoversikt",
+              "Vurdering av samlet gjeld og betalingsevne"
+            ],
+            [
+              "Dokumentasjon på sparekapital",
+              "Kontroll av tilgjengelig egenkapital"
+            ],
+            [
+              "Dokumentasjon på skattebosted",
+              "Avklaring av skattemessig bosted"
+            ],
+            [
+              "Dokumentasjon på pengenes opprinnelse",
+              "Kontroll etter hvitvaskingsregelverket"
+            ],
+            [
+              "Nota simple",
+              "Informasjon om eiendommens registrerte forhold"
+            ],
+            [
+              "Reservasjonsavtale eller kjøpekontrakt",
+              "Dokumentasjon på det planlagte boligkjøpet"
+            ]
+          ]
         },
+        "tableNote": "[[Bankinter har en egen oversikt over dokumentasjon ved boliglån|https://www.bankinter.com/banca/en/faqs/mortgages/what-documents-do-i-need-to-supply-to-apply-for-a-mortgage]]. Husk at enkelte dokumenter først blir aktuelle når du har valgt en konkret eiendom. Har du ennå ikke fått et spansk identifikasjonsnummer, kan du lese vår guide til [[hvordan du skaffer NIE-nummer i Spania|/guide/nie-skattenummer-spania]]."
       },
       {
-        heading: "Husk dette når du søker boliglån i Spania",
-        body: [
-          "Jeg har selv spansk boliglån, og hvis jeg skulle redusere hele guiden til ett praktisk råd, ville det være dette: Begynn med banken før du forelsker deg i boligen. Det er lett å starte på boligportalene, finne en fantastisk leilighet eller villa og først deretter tenke finansiering. Dersom du trenger lån, mener jeg rekkefølgen bør være motsatt.",
-          "Finn først ut hva du komfortabelt kan bruke totalt, inkludert skatt, omkostninger og reserve, og få en realistisk forhåndsvurdering fra banken. Da vet du hvilken prisklasse du faktisk bør lete i, og du står sterkere når du finner riktig bolig.",
-          "Jeg ville heller ikke valgt et lån bare fordi banken gir deg muligheten til å låne maksimalt. At banken sier at du kan låne 350.000 euro, betyr ikke nødvendigvis at du bør låne 350.000 euro. Boligen skal fortsatt være økonomisk komfortabel dersom renten endrer seg, euroen blir dyrere mot norske kroner, fellesutgiftene øker eller det oppstår andre kostnader. Det er forskjellen mellom å få finansiering og å ha en god finansieringsplan.",
+        "heading": "Dokumentasjonskrav for ansatte",
+        "headingLevel": 3,
+        "body": [
+          "Er du fast ansatt, vil banken normalt ønske dokumentasjon på arbeidsforholdet og hvor mye du tjener.",
+          "Du bør være forberedt på å levere:"
         ],
-        bullets: [
-          "Innhent tilbud fra minst to banker.",
-          "Sammenlign TAE og total kostnad – ikke bare nominell rente.",
-          "Regn ut kostnaden på forsikringer, konto, kort og andre produkter i euro.",
-          "Vis bankene konkurrentens tilbud og spør om de kan forbedre vilkårene.",
-          "Kontroller hva banken finansierer dersom taksten blir lavere enn kjøpesummen.",
-          "Avklar kostnader ved ekstraordinær nedbetaling eller førtidig innfrielse.",
-          "Regn egenkapital pluss alle kjøpskostnader før boligbudsjettet fastsettes.",
-          "Planlegg valutavekslingen dersom kapitalen eller inntekten din er i NOK.",
-          "Sørg for at reservasjons- eller kjøpekontrakten håndterer finansieringsrisikoen på riktig måte.",
-          "Bruk kvalifisert juridisk og skattemessig rådgivning når situasjonen krever det.",
+        "bullets": [
+          "Arbeidskontrakt.",
+          "De siste lønnsslippene.",
+          "Skattemelding og skatteoppgjør.",
+          "Kontoutskrifter som viser lønnsinnbetalinger.",
+          "Eventuell dokumentasjon på bonus eller andre inntekter."
         ],
+        "afterBullets": [
+          "Har du nylig byttet jobb, eller har du en midlertidig stilling, kan banken be om ytterligere dokumentasjon.",
+          "Skal du flytte til Spania og begynne i en ny jobb, bør du undersøke om banken kan legge den fremtidige inntekten din til grunn for kredittvurderingen."
+        ]
       },
       {
-        heading: "Skal du kjøpe bolig i Spania med finansiering?",
-        body: [
-          "Hvis du vurderer boliglån i Spania, anbefaler jeg å se finansieringen som en del av hele boligvalget – ikke som en separat bankoppgave. Boligpris, egenkapital, skatt, omkostninger, valuta, bankvilkår og månedlige kostnader henger sammen.",
-          "Hos Zen Eco Homes kan vi hjelpe deg med å forstå hvordan boligbudsjettet og kjøpsprosessen henger sammen, finne boliger innenfor den reelle økonomiske rammen din og koordinere de praktiske delene rundt kjøpet. Banken tar selve kredittbeslutningen, og juridisk og skattemessig rådgivning må gis av kvalifiserte fagpersoner på de respektive områdene.",
+        "heading": "Dokumentasjonskrav for pensjonister",
+        "headingLevel": 3,
+        "body": [
+          "Pensjon kan også inngå i bankens vurdering av betalingsevnen din.",
+          "Som norsk pensjonist bør du blant annet kunne dokumentere:"
         ],
+        "bullets": [
+          "Pensjonsvedtak eller annen bekreftelse på pensjonsinntekt.",
+          "Utbetalinger fra NAV.",
+          "Eventuell tjenestepensjon og privat pensjon.",
+          "Skattemelding og skatteoppgjør.",
+          "Eksisterende gjeld og øvrige økonomiske forpliktelser."
+        ],
+        "afterBullets": [
+          "Banken vil vurdere hvor stabil inntekten er, hvor lenge den utbetales, og hvilken nedbetalingstid som kan tilbys."
+        ]
       },
+      {
+        "heading": "Dokumentasjonskrav for selvstendig næringsdrivende",
+        "headingLevel": 3,
+        "body": [
+          "Dersom du driver eget selskap eller er selvstendig næringsdrivende, kan bankens vurdering bli mer omfattende enn for en person med fast månedslønn.",
+          "Banken kan blant annet be om årsregnskap, næringsopplysninger, skattemeldinger, dokumentasjon på lønnsuttak eller utbytte og oppdaterte regnskapstall.",
+          "Det er ikke nødvendigvis selskapets omsetning som avgjør hvor mye du kan låne privat. Banken vil også undersøke hvilken personlig inntekt du har tilgjengelig til å betjene boliglånet.",
+          "Har du flere selskaper eller ulike inntektskilder, bør du avklare dokumentasjonskravene med banken tidlig i prosessen."
+        ]
+      },
+      {
+        "heading": "Må norske dokumenter oversettes til spansk?",
+        "headingLevel": 3,
+        "body": [
+          "Enkelte banker godtar dokumenter på engelsk, mens andre kan kreve at dokumentasjonen oversettes til spansk. I noen tilfeller kan banken også stille krav om autorisert oversettelse.",
+          "Før du bruker penger på oversettelse av skattemeldinger, arbeidskontrakter eller andre dokumenter, bør du derfor be banken om å bekrefte hvilke språk og dokumentformater den godtar."
+        ]
+      },
+      {
+        "heading": "Slik søker du om boliglån i Spania – steg for steg",
+        "headingLevel": 2,
+        "body": [
+          "Søknadsprosessen for boliglån i Spania består av flere trinn. Selv om de overordnede prinsippene ligner på det norske banksystemet, er det enkelte forskjeller knyttet til taksering, dokumentasjon og notarial behandling."
+        ],
+        "stepOverview": true
+      },
+      {
+        "heading": "1. Kontakt aktuelle banker",
+        "headingLevel": 3,
+        "body": [
+          "Start med å undersøke hvilke banker som kan tilby boliglån til personer med din bosteds- og inntektssituasjon.",
+          "Du trenger ikke nødvendigvis å ha funnet en konkret bolig før du tar kontakt.",
+          "Fortell banken omtrent hvilken prisklasse du vurderer, hvor mye egenkapital du har, om boligen skal brukes som feriebolig eller primærbolig, og hvilken valuta du mottar inntekten din i.",
+          "Be gjerne om en oversikt over dokumentasjonskrav og aktuelle lånevilkår allerede i den første samtalen."
+        ]
+      },
+      {
+        "heading": "2. Få en foreløpig kredittvurdering",
+        "headingLevel": 3,
+        "body": [
+          "Banken foretar en innledende vurdering av inntekt, gjeld, egenkapital og betalingsevne.",
+          "Dersom banken mener du har økonomi til å betjene et boliglån, kan du få en foreløpig indikasjon på hvor mye du kan låne.",
+          "Denne vurderingen gir deg et bedre utgangspunkt for boligjakten, men er ikke det samme som et endelig og bindende lånetilbud."
+        ]
+      },
+      {
+        "heading": "3. Lever nødvendig dokumentasjon",
+        "headingLevel": 3,
+        "body": [
+          "Banken trenger tilstrekkelig dokumentasjon til å kontrollere opplysningene i lånesøknaden.",
+          "Lever dokumentene så komplett som mulig, og avklar eventuelle spørsmål om oversettelser eller dokumentasjon på inntekt fra Norge.",
+          "Dersom dere er to personer som skal stå ansvarlige for lånet, må banken normalt ha økonomiske opplysninger fra begge.",
+          "Du må også undersøke om banken krever at du oppretter en [[spansk bankkonto|/guide/spansk-bankkonto-valutaveksling]] i forbindelse med lånesøknaden eller før utbetaling."
+        ]
+      },
+      {
+        "heading": "4. Velg eiendommen som skal finansieres",
+        "headingLevel": 3,
+        "body": [
+          "Når du har fått en foreløpig vurdering av lånemulighetene dine, er det enklere å vurdere hvilke [[boliger til salgs i Spania|/eiendommer]] som er innenfor budsjettet ditt.",
+          "Banken vil deretter trenge opplysninger om den konkrete eiendommen, blant annet kjøpesum og relevant eiendomsdokumentasjon.",
+          "Dersom du reserverer boligen før lånet er endelig godkjent, bør en uavhengig advokat vurdere hvordan reservasjonsavtalen håndterer et eventuelt avslag på lånesøknaden.",
+          "I vår guide til å [[kjøpe bolig i Spania|/guide/kjope-bolig-i-spania]] kan du lese mer om hvordan boligjakten, reservasjonen og resten av kjøpsprosessen foregår."
+        ]
+      },
+      {
+        "heading": "5. Gjennomfør taksering av boligen",
+        "headingLevel": 3,
+        "body": [
+          "Eiendommen skal normalt vurderes av en godkjent takstvirksomhet før banken ferdigstiller lånetilbudet.",
+          "Takseringen gir banken et grunnlag for å vurdere verdien på eiendommen som skal stilles som sikkerhet.",
+          "Du betaler normalt selv for taksten. Be banken opplyse om kostnaden, hvilken takstvirksomhet som kan benyttes, og hvor lenge taksten er gyldig.",
+          "En gyldig takst utført av en godkjent takstvirksomhet kan også være relevant dersom du søker finansiering hos flere banker."
+        ]
+      },
+      {
+        "heading": "6. Motta og gjennomgå lånetilbudet",
+        "headingLevel": 3,
+        "body": [
+          "Når banken har godkjent både økonomien din og eiendommen, mottar du informasjon om de endelige lånevilkårene.",
+          "For boliglån som omfattes av den spanske boliglånsloven, skal banken blant annet gi deg FEIN og FiAE.",
+          "Disse dokumentene inneholder informasjon om lånets kostnader, rentebetingelser, nedbetalingstid, risikoer og andre viktige avtalevilkår.",
+          "Ta deg tid til å gjennomgå dokumentene grundig. Det er på dette tidspunktet du bør kontrollere at tilbudet faktisk samsvarer med vilkårene du tidligere har diskutert med banken."
+        ]
+      },
+      {
+        "heading": "7. Gjennomfør den obligatoriske notarkontrollen",
+        "headingLevel": 3,
+        "body": [
+          "I Spania skal du normalt gjennom en egen notarial kontroll før du signerer boliglånet.",
+          "Notaren kontrollerer at banken har oppfylt kravene til informasjon, og gir deg en upartisk gjennomgang av sentrale lånevilkår.",
+          "Denne gjennomgangen skal gjennomføres senest dagen før låneavtalen formaliseres.",
+          "Låntakeren eller en representant med tilstrekkelig fullmakt må oppfylle kravene til fremmøte og rådgivning.",
+          "Du kan lese mer om dette hos [[Banco de España|https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Contratacion_de_la_hipoteca.html]]."
+        ]
+      },
+      {
+        "heading": "8. Signer boliglånet",
+        "headingLevel": 3,
+        "body": [
+          "Når alle nødvendige kontroller er gjennomført, kan boliglånet formaliseres hos notar.",
+          "Ved finansiering av et ordinært boligkjøp gjennomføres dette gjerne i forbindelse med signeringen av det offentlige skjøtet og sluttoppgjøret.",
+          "Bankens pant registreres deretter i det spanske eiendomsregisteret."
+        ]
+      },
+      {
+        "heading": "Hvor lang tid tar det å få boliglån i Spania?",
+        "headingLevel": 3,
+        "body": [
+          "Det finnes ingen fast behandlingstid for boliglån i Spania. Hvor lang tid prosessen tar, avhenger blant annet av banken, dokumentasjonen din, takseringen og hvor komplisert kredittvurderingen er.",
+          "Forsinkelser kan blant annet skyldes:"
+        ],
+        "bullets": [
+          "Manglende dokumentasjon.",
+          "Behov for oversettelser.",
+          "Flere inntektskilder eller kompliserte selskapsforhold.",
+          "Uavklarte forhold ved eiendommen.",
+          "Ventetid på taksering.",
+          "Behov for ytterligere kredittgodkjenning."
+        ],
+        "afterBullets": [
+          "Når banken har utarbeidet de endelige lånedokumentene, må du også ta høyde for den lovbestemte informasjonsfristen på minst ti kalenderdager før signering, for lån som omfattes av disse reglene.",
+          "Jeg anbefaler derfor å starte prosessen før du forplikter deg til en konkret eiendom, fremfor å forsøke å ordne hele boliglånet rett før overtakelsen."
+        ]
+      },
+      {
+        "heading": "Hva er renten på boliglån i Spania?",
+        "headingLevel": 2,
+        "body": [
+          "Renten på boliglån i Spania varierer mellom bankene og avhenger blant annet av økonomien din, belåningsgraden, nedbetalingstiden og hvilken rentetype du velger.",
+          "For å forstå rentenivået i Spania er det nyttig å kjenne både den gjennomsnittlige boliglånsrenten og referanserenten Euribor."
+        ]
+      },
+      {
+        "heading": "Dagens rentenivå i Spania",
+        "headingLevel": 3,
+        "body": [
+          "Ifølge Spanias nasjonale statistikkbyrå, Instituto Nacional de Estadística (INE), var gjennomsnittlig rente på nye boliglån til bolig 3,03 prosent i oktober 2026. Den gjennomsnittlige nedbetalingstiden var 25 år.",
+          "Samtidig lå 12-måneders Euribor på 3,314 prosent i november 2026, ifølge Banco de España."
+        ],
+        "table": {
+          "headers": [
+            "Renteindikator",
+            "Nivå",
+            "Periode"
+          ],
+          "rows": [
+            [
+              "Gjennomsnittlig boliglånsrente",
+              "3,03 %",
+              "Oktober 2026"
+            ],
+            [
+              "12-måneders Euribor",
+              "3,314 %",
+              "November 2026"
+            ]
+          ]
+        },
+        "tableNote": "Kilder: [[INE – boliglånsstatistikk|https://www.ine.es/dyngs/Prensa/H1026.htm]] og [[Banco de España – Euribor|https://www.bde.es/wbe/en/noticias-eventos/actualidad-banco-espana/notas-banco-espana/el-euribor-se-situa-en-el-3314-en-noviembre-1097-puntos-mas-que-hace-un-ano.html]]. Rentetallene er datert oktober og november 2026. Den gjennomsnittlige boliglånsrenten gjelder boligmarkedet generelt, ikke spesifikt norske boligkjøpere. Som utenlandsk lånesøker kan du få tilbud om både høyere og lavere rente, avhengig av bankens vurdering og vilkårene i det konkrete tilbudet."
+      },
+      {
+        "heading": "Hva er Euribor?",
+        "headingLevel": 3,
+        "body": [
+          "Euribor står for Euro Interbank Offered Rate og er en referanserente i det europeiske pengemarkedet.",
+          "Mange spanske boliglån med flytende rente er knyttet til 12-måneders Euribor, med et avtalt rentepåslag fra banken.",
+          "Dersom Euribor ligger på 3 prosent og bankens rentepåslag er ett prosentpoeng, vil den nominelle renten på lånet i et forenklet eksempel være 4 prosent."
+        ],
+        "table": {
+          "headers": [
+            "Del av boliglånsrenten",
+            "Eksempel"
+          ],
+          "rows": [
+            [
+              "12-måneders Euribor",
+              "3,00 %"
+            ],
+            [
+              "Bankens rentepåslag",
+              "1,00 prosentpoeng"
+            ],
+            [
+              "Nominell boliglånsrente",
+              "4,00 %"
+            ]
+          ]
+        },
+        "tableNote": "Euribor påvirkes blant annet av pengepolitikken til Den europeiske sentralbanken (ECB) og forventningene i finansmarkedene. Referanserenten er imidlertid ikke det samme som ECBs styringsrenter eller renten du får tilbud om fra banken."
+      },
+      {
+        "heading": "Fast, flytende eller kombinert rente",
+        "headingLevel": 3,
+        "body": [
+          "Spanske banker tilbyr normalt tre hovedtyper boliglån: fastrentelån, lån med flytende rente og lån med en kombinasjon av fast og flytende rente."
+        ],
+        "table": {
+          "headers": [
+            "Rentetype",
+            "Spansk betegnelse",
+            "Hvordan fungerer den?"
+          ],
+          "rows": [
+            [
+              "Fast rente",
+              "Hipoteca fija",
+              "Renten er fast i den avtalte perioden"
+            ],
+            [
+              "Flytende rente",
+              "Hipoteca variable",
+              "Renten justeres etter en referanserente og avtalte vilkår"
+            ],
+            [
+              "Kombinert rente",
+              "Hipoteca mixta",
+              "Fast rente i starten, deretter normalt flytende rente"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Boliglån med fast rente",
+        "headingLevel": 4,
+        "body": [
+          "Med fast rente vet du hvor stor den avtalte renten vil være i bindingsperioden.",
+          "Det gir større forutsigbarhet i privatøkonomien, særlig dersom du har et langsiktig perspektiv på boligen.",
+          "Du får imidlertid ikke automatisk glede av eventuelle rentenedsettelser i markedet. Det kan også påløpe kostnader dersom du ønsker å innfri eller refinansiere lånet før den avtalte perioden utløper."
+        ]
+      },
+      {
+        "heading": "Boliglån med flytende rente",
+        "headingLevel": 4,
+        "body": [
+          "Med flytende rente vil lånekostnadene kunne endre seg gjennom nedbetalingstiden.",
+          "Renten er gjerne knyttet til Euribor, med et rentepåslag som avtales med banken.",
+          "Dersom referanserenten faller, kan de månedlige lånekostnadene bli lavere ved neste renteregulering. Stiger Euribor, kan terminbeløpet øke."
+        ]
+      },
+      {
+        "heading": "Boliglån med kombinert rente",
+        "headingLevel": 4,
+        "body": [
+          "Et kombinert boliglån har normalt fast rente i en innledende periode, før lånet går over til flytende rente.",
+          "Dette gir forutsigbarhet i starten av låneperioden, men du må være oppmerksom på hvilke vilkår som gjelder etter at fastrenteperioden er avsluttet.",
+          "Undersøk særlig hvor stort rentepåslag banken krever når lånet går over til flytende rente."
+        ]
+      },
+      {
+        "heading": "Hvordan reguleres renten på spanske boliglån?",
+        "headingLevel": 3,
+        "body": [
+          "En viktig forskjell fra det norske lånemarkedet er at mange spanske boliglån med flytende rente reguleres på bestemte tidspunkter.",
+          "Dette kan for eksempel være hver sjette eller tolvte måned, avhengig av låneavtalen.",
+          "Dersom Euribor endrer seg i perioden mellom to rentereguleringer, vil det derfor ikke nødvendigvis påvirke terminbeløpet ditt umiddelbart.",
+          "Kontroller hvilken referanserente banken bruker, hvor ofte lånerenten justeres, hvilken referanseperiode som legges til grunn, og om rentepåslaget kan endres dersom du avslutter enkelte bankprodukter."
+        ]
+      },
+      {
+        "heading": "Kalkulator for boliglån i Spania",
+        "headingLevel": 2,
+        "body": [
+          "Før du søker om boliglån, bør du ha en realistisk oppfatning av hvor mye lånet kan koste deg hver måned.",
+          "Ved hjelp av kalkulatoren nedenfor kan du undersøke hvordan boligpris, egenkapital, rente og nedbetalingstid påvirker lånekostnadene."
+        ]
+      },
+      {
+        "heading": "Beregn månedlige lånekostnader",
+        "headingLevel": 3,
+        "body": [
+          "Kalkulatoren gir et veiledende estimat på lånebeløp, månedlige renter og avdrag, samt hvor mye du totalt betaler tilbake gjennom nedbetalingstiden."
+        ],
+        "calculator": "mortgage"
+      },
+      {
+        "heading": "Beregn betalingsevnen din",
+        "headingLevel": 3,
+        "body": [
+          "Selv om du har tilstrekkelig egenkapital, må du også ha nok inntekt til å betjene lånet.",
+          "Kalkulatoren nedenfor hjelper deg med å beregne hvor stor del av den månedlige nettoinntekten din som går til eksisterende gjeld og et eventuelt nytt boliglån."
+        ],
+        "calculator": "affordability",
+        "calculatorNote": "Ønsker du å beregne hvor mye egenkapital du trenger inkludert kjøpsomkostningene, finner du en mer omfattende budsjettberegning i vår guide til [[finansiering av bolig i Spania|/guide/finansiere-bolig-i-spania]]."
+      },
+      {
+        "heading": "Hva koster et spansk boliglån?",
+        "headingLevel": 2,
+        "body": [
+          "Når du sammenligner spanske boliglån, er det viktig å se på mer enn den nominelle renten.",
+          "Bankene kan ha forskjellige etableringsgebyrer, forsikringskrav og ordninger for renterabatter. To lån med relativt like renter kan derfor ha forskjellige totalkostnader."
+        ]
+      },
+      {
+        "heading": "TIN og TAE – nominell og effektiv rente",
+        "headingLevel": 3,
+        "body": [
+          "Når du mottar et spansk boliglånstilbud, vil du ofte møte begrepene TIN og TAE."
+        ],
+        "table": {
+          "headers": [
+            "Begrep",
+            "Betydning"
+          ],
+          "rows": [
+            [
+              "TIN – Tipo de Interés Nominal",
+              "Den nominelle renten på lånet"
+            ],
+            [
+              "TAE – Tasa Anual Equivalente",
+              "Effektiv årlig rente, inkludert relevante lånekostnader"
+            ]
+          ]
+        },
+        "tableNote": "TAE gir et bedre grunnlag for å sammenligne kostnadene ved forskjellige lån enn TIN alene. Det er likevel viktig å undersøke hvilke kostnader og forutsetninger som inngår i beregningen. Dette gjelder særlig lån med flytende rente og lån hvor enkelte bankprodukter gir renterabatt."
+      },
+      {
+        "heading": "Gebyrer og etableringskostnader",
+        "headingLevel": 3,
+        "body": [
+          "Etter innføringen av den spanske boliglånsloven i 2019 ble fordelingen av flere kostnader ved etablering av boliglån endret.",
+          "For lån som omfattes av loven, er hovedregelen følgende:"
+        ],
+        "table": {
+          "headers": [
+            "Kostnad ved etablering av pantelånet",
+            "Betales normalt av"
+          ],
+          "rows": [
+            [
+              "Taksering av boligen",
+              "Låntaker"
+            ],
+            [
+              "Notarkostnader for låneavtalen",
+              "Banken"
+            ],
+            [
+              "Registrering av pantelånet",
+              "Banken"
+            ],
+            [
+              "Administrativ behandling – gestoría",
+              "Banken"
+            ],
+            [
+              "Dokumentavgift på pantelånet – AJD",
+              "Banken"
+            ],
+            [
+              "Eventuelt etableringsgebyr",
+              "Avhenger av låneavtalen"
+            ],
+            [
+              "Forsikringer",
+              "Avhenger av låneavtalen"
+            ]
+          ]
+        },
+        "tableNote": "Kilde: [[Banco de España – kostnader ved boliglån|https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Gastos_asociados_a_la_hipoteca.html]]. Denne fordelingen gjelder kostnadene ved etableringen av selve pantelånet. Skatter, notarutgifter og andre omkostninger knyttet til boligkjøpet er separate kostnader."
+      },
+      {
+        "heading": "Forsikringer og renterabatter",
+        "headingLevel": 3,
+        "body": [
+          "Spanske banker tilbyr ofte renterabatter dersom du benytter andre produkter eller tjenester gjennom banken.",
+          "Dette kan blant annet være:"
+        ],
+        "bullets": [
+          "Boligforsikring.",
+          "Livsforsikring.",
+          "Bankkort og betalingskonto.",
+          "Fast innbetaling av lønn eller pensjon.",
+          "Alarm- og sikkerhetstjenester."
+        ],
+        "afterBullets": [
+          "En slik renterabatt kalles gjerne bonificación.",
+          "Det er imidlertid ikke nødvendigvis økonomisk fordelaktig å godta alle produktene banken tilbyr. Du må undersøke hvor mye du sparer i renter sammenlignet med hva de øvrige produktene koster."
+        ]
+      },
+      {
+        "heading": "Må du kjøpe forsikring gjennom banken?",
+        "headingLevel": 4,
+        "body": [
+          "Banken kan i visse tilfeller kreve at du har forsikringer som oppfyller bestemte vilkår.",
+          "Dette betyr imidlertid ikke at du nødvendigvis må kjøpe forsikringen gjennom banken selv.",
+          "For boliglån som omfattes av den spanske boliglånsloven, skal banken ved slike forsikringskrav akseptere alternative forsikringer med tilsvarende dekning, uten å ilegge ekstra kostnader eller forverre lånevilkårene på grunn av dette.",
+          "Det er viktig å skille mellom et obligatorisk forsikringskrav og en frivillig produktpakke som gir renterabatt.",
+          "Du kan lese mer om reglene hos [[Banco de España|https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Productos_vincu_68ea24e53ab1d51.html]]."
+        ]
+      },
+      {
+        "heading": "Sammenlign to boliglånstilbud",
+        "headingLevel": 3,
+        "body": [
+          "La oss si at du mottar to tilbud på et boliglån på 200 000 euro med 25 års nedbetalingstid.",
+          "Bank A tilbyr lavere nominell rente, men har dyrere tilleggsprodukter. Bank B har litt høyere rente, men færre tilleggskostnader."
+        ],
+        "table": {
+          "headers": [
+            "Kostnad",
+            "Bank A",
+            "Bank B"
+          ],
+          "rows": [
+            [
+              "Lånebeløp",
+              "€200 000",
+              "€200 000"
+            ],
+            [
+              "Nedbetalingstid",
+              "25 år",
+              "25 år"
+            ],
+            [
+              "Nominell rente",
+              "3,00 %",
+              "3,30 %"
+            ],
+            [
+              "Månedlige renter og avdrag",
+              "€948",
+              "€980"
+            ],
+            [
+              "Årlige tilleggskostnader",
+              "€900",
+              "€300"
+            ],
+            [
+              "Månedlige tilleggskostnader",
+              "€75",
+              "€25"
+            ],
+            [
+              "Samlet månedlig utbetaling",
+              "€1023",
+              "€1005"
+            ]
+          ]
+        },
+        "tableNote": "Selv om Bank A tilbyr lavere rente, har Bank B lavere samlet månedlig utbetaling i dette eksempelet. Dette er et hypotetisk regneeksempel med annuitetslån, uendret rente og forenklede tilleggskostnader. Det er ikke en beregning av effektiv rente eller en fullstendig sammenligning av kostnadene gjennom hele låneperioden."
+      },
+      {
+        "heading": "Min sjekkliste for sammenligning av banker",
+        "headingLevel": 4,
+        "body": [
+          "Når du mottar boliglånstilbud fra flere spanske banker, bør du sammenligne følgende på samme grunnlag:"
+        ],
+        "table": {
+          "headers": [
+            "Lånevilkår",
+            "Bank A",
+            "Bank B"
+          ],
+          "rows": [
+            [
+              "Lånebeløp",
+              "",
+              ""
+            ],
+            [
+              "Nedbetalingstid",
+              "",
+              ""
+            ],
+            [
+              "Nominell rente – TIN",
+              "",
+              ""
+            ],
+            [
+              "Effektiv rente – TAE",
+              "",
+              ""
+            ],
+            [
+              "Månedlig terminbeløp",
+              "",
+              ""
+            ],
+            [
+              "Etableringsgebyr",
+              "",
+              ""
+            ],
+            [
+              "Konto- og kortkostnader",
+              "",
+              ""
+            ],
+            [
+              "Forsikringskostnader",
+              "",
+              ""
+            ],
+            [
+              "Andre produktkostnader",
+              "",
+              ""
+            ],
+            [
+              "Kostnad ved førtidig nedbetaling",
+              "",
+              ""
+            ],
+            [
+              "Samlet årlig utbetaling",
+              "",
+              ""
+            ]
+          ]
+        },
+        "tableNote": "Ved å fylle inn denne oversikten får du et bedre grunnlag for å sammenligne og forhandle om bankenes tilbud."
+      },
+      {
+        "heading": "Dette bør du kontrollere i den spanske låneavtalen",
+        "headingLevel": 2,
+        "body": [
+          "En spansk låneavtale kan inneholde begreper og vilkår som er uvante for norske boligkjøpere.",
+          "Det er derfor viktig å forstå hvilke forpliktelser du påtar deg, og hvilke muligheter du har dersom du senere ønsker å endre, nedbetale eller refinansiere boliglånet."
+        ]
+      },
+      {
+        "heading": "FEIN og FiAE",
+        "headingLevel": 3,
+        "body": [
+          "FEIN står for Ficha Europea de Información Normalizada. Dette er et standardisert dokument som inneholder sentrale opplysninger om det konkrete boliglånstilbudet.",
+          "Dokumentet fungerer som et bindende tilbud fra banken i den angitte gyldighetsperioden.",
+          "FiAE står for Ficha de Advertencias Estandarizadas og inneholder informasjon om viktige avtalevilkår og risikoer."
+        ],
+        "table": {
+          "headers": [
+            "Dokument",
+            "Hva bør du kontrollere?"
+          ],
+          "rows": [
+            [
+              "FEIN",
+              "Rente, lånebeløp, nedbetalingstid, terminbeløp og kostnader"
+            ],
+            [
+              "FiAE",
+              "Viktige avtalevilkår, risikoer og konsekvenser ved mislighold"
+            ],
+            [
+              "Utkast til låneavtalen",
+              "De fullstendige juridiske og økonomiske vilkårene"
+            ],
+            [
+              "Informasjon om forsikringer",
+              "Krav til dekning og eventuelle tilleggsprodukter"
+            ]
+          ]
+        },
+        "tableNote": "For lån som omfattes av den spanske boliglånsloven, skal dokumentasjonen etter hovedregelen gjøres tilgjengelig minst ti kalenderdager før låneavtalen signeres. Bruk denne perioden til å undersøke eventuelle uklarheter og stille spørsmål til banken."
+      },
+      {
+        "heading": "Førtidig nedbetaling og innfrielse av boliglånet",
+        "headingLevel": 3,
+        "body": [
+          "Dersom du ønsker å betale ekstra på boliglånet, eller innfri hele lånet før den avtalte nedbetalingstiden er over, kan banken i enkelte tilfeller kreve kompensasjon.",
+          "Dette kalles gjerne comisión por amortización anticipada.",
+          "For boliglån som omfattes av Ley 5/2019, er det lovbestemte begrensninger på hvor mye banken kan kreve."
+        ],
+        "table": {
+          "headers": [
+            "Rentetype",
+            "Lovbestemt øvre grense"
+          ],
+          "rows": [
+            [
+              "Flytende rente – alternativ 1",
+              "0,25 % de første tre årene, deretter 0 %"
+            ],
+            [
+              "Flytende rente – alternativ 2",
+              "0,15 % de første fem årene, deretter 0 %"
+            ],
+            [
+              "Fast rente",
+              "2 % de første ti årene"
+            ],
+            [
+              "Fast rente etter ti år",
+              "1,5 %"
+            ]
+          ]
+        },
+        "tableNote": "De to alternativene for flytende rente er gjensidig utelukkende og avhenger av hva som er avtalt. Eventuell kompensasjon beregnes ut fra beløpet som nedbetales før tiden, og kan ikke overstige bankens beregnede økonomiske tap eller de lovbestemte grensene. Banken kan også tilby lavere gebyrer eller gebyrfri nedbetaling. Reglene følger av [[artikkel 23 i den spanske boliglånsloven|https://www.boe.es/eli/es/l/2019/03/15/5]]. Eldre låneavtaler kan være underlagt andre regler."
+      },
+      {
+        "heading": "Refinansiering og bytte av bank",
+        "headingLevel": 3,
+        "body": [
+          "Dersom økonomien din endrer seg eller du får tilbud om bedre lånevilkår fra en annen bank, kan det være aktuelt å undersøke muligheten for refinansiering.",
+          "I Spania brukes blant annet begrepene novación og subrogación."
+        ],
+        "bullets": [
+          "**Novación:** Endring av vilkårene i en eksisterende låneavtale med samme bank.",
+          "**Subrogación de acreedor:** Overføring av låneforholdet til en annen bank gjennom en særskilt juridisk prosess."
+        ],
+        "afterBullets": [
+          "Du kan blant annet undersøke muligheten for å endre nedbetalingstid, rentetype eller andre lånevilkår.",
+          "Før du refinansierer, bør du sammenligne kostnadene ved å endre lånet med den forventede besparelsen. Den nye banken må også være villig til å overta finansieringen."
+        ]
+      },
+      {
+        "heading": "Låneavtaler og valutarisiko",
+        "headingLevel": 3,
+        "body": [
+          "Dersom du har boliglån i euro og inntekt i norske kroner, kan en svakere norsk krone gjøre lånet dyrere å betjene, selv om renten er uendret.",
+          "Undersøk derfor hvordan banken klassifiserer lånet ditt, hvilke valutaklausuler avtalen inneholder, og om det finnes muligheter for å endre lånevalutaen.",
+          "Den spanske boliglånsloven inneholder særskilte regler om lån i utenlandsk valuta. For låneavtaler som omfattes av disse reglene, kan låntakeren ha rett til å konvertere lånet til en annen kvalifiserende valuta.",
+          "Reglene fremgår av [[artikkel 20 i boliglånsloven|https://www.boe.es/eli/es/l/2019/03/15/5]].",
+          "Dette betyr ikke at alle norske låntakere automatisk kan endre et spansk eurolån til norske kroner uten kostnader eller andre konsekvenser. Avklar hvordan reglene gjelder for ditt konkrete lån."
+        ]
+      },
+      {
+        "heading": "Nyttige spanske bankbegreper",
+        "headingLevel": 3,
+        "body": [],
+        "table": {
+          "headers": [
+            "Spansk begrep",
+            "Norsk forklaring"
+          ],
+          "rows": [
+            [
+              "Hipoteca",
+              "Boliglån med pant i eiendom"
+            ],
+            [
+              "Tasación",
+              "Taksering"
+            ],
+            [
+              "TIN",
+              "Nominell rente"
+            ],
+            [
+              "TAE",
+              "Effektiv årlig rente"
+            ],
+            [
+              "Cuota mensual",
+              "Månedlig terminbeløp"
+            ],
+            [
+              "Plazo de amortización",
+              "Nedbetalingstid"
+            ],
+            [
+              "Comisión de apertura",
+              "Etableringsgebyr"
+            ],
+            [
+              "Bonificación",
+              "Rabatt knyttet til avtalte produkter eller vilkår"
+            ],
+            [
+              "Amortización anticipada",
+              "Førtidig nedbetaling"
+            ],
+            [
+              "Novación",
+              "Endring av eksisterende låneavtale"
+            ],
+            [
+              "Subrogación de acreedor",
+              "Overføring av låneforholdet til en annen bank"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Hvorfor får noen avslag på boliglån i Spania?",
+        "headingLevel": 2,
+        "body": [
+          "Selv om du har god økonomi etter norske forhold, er det ikke gitt at en spansk bank vil godkjenne lånesøknaden din.",
+          "Et avslag kan skyldes bankens interne kredittregler, dokumentasjonen din eller forhold ved eiendommen som skal finansieres."
+        ]
+      },
+      {
+        "heading": "Manglende eller utilstrekkelig dokumentasjon",
+        "headingLevel": 3,
+        "body": [
+          "Banken må kunne forstå og kontrollere økonomien din.",
+          "Dersom inntekten din ikke er godt nok dokumentert, eller det er uklart hvor tilgjengelige midler kommer fra, kan banken avslå søknaden eller be om ytterligere opplysninger.",
+          "Dette kan være særlig relevant dersom du har inntekter fra flere land, driver eget selskap eller nylig har endret arbeidssituasjon."
+        ]
+      },
+      {
+        "heading": "Utilstrekkelig betalingsevne",
+        "headingLevel": 3,
+        "body": [
+          "Har du høy eksisterende gjeld eller begrenset disponibel inntekt, kan banken vurdere risikoen ved å innvilge et nytt boliglån som for høy.",
+          "Det samme kan gjelde dersom den ønskede nedbetalingstiden ikke er forenlig med bankens aldersgrenser eller dersom inntekten vurderes som ustabil."
+        ]
+      },
+      {
+        "heading": "Problemer med eiendommen eller bankens takst",
+        "headingLevel": 3,
+        "body": [
+          "I enkelte tilfeller kan banken være tilfreds med økonomien din, men likevel ikke godkjenne eiendommen som sikkerhet.",
+          "Det kan blant annet skyldes uklarheter i eiendomsdokumentasjonen, manglende tillatelser eller at bankens takst er betydelig lavere enn kjøpesummen.",
+          "Dette er også en av grunnene til at det er viktig å gjennomføre nødvendige juridiske kontroller.",
+          "Les mer i vår guide til [[juridiske fallgruver ved boligkjøp i Spania|/guide/juridiske-fallgruver-boligkjop-spania]]."
+        ]
+      },
+      {
+        "heading": "Hva kan du gjøre dersom banken avslår søknaden?",
+        "headingLevel": 3,
+        "body": [
+          "Start med å undersøke hvorfor lånesøknaden ble avslått.",
+          "Dersom årsaken er manglende dokumentasjon, kan det være mulig å supplere søknaden. Hvis problemet er betalingsevne, kan et lavere lånebeløp eller en annen bolig være mer realistisk.",
+          "Et avslag fra én bank betyr heller ikke nødvendigvis at alle andre banker vil avslå søknaden. Kredittreglene og vurderingen av utenlandske kunder kan variere."
+        ]
+      },
+      {
+        "heading": "Mine erfaringer med boliglån i Spania",
+        "headingLevel": 2,
+        "body": [
+          "Jeg har selv spansk boliglån og har erfaring med boligkjøp i landet både som privat kjøper og som eiendomsrådgiver.",
+          "Noe av det viktigste jeg vil trekke frem, er betydningen av å se på hele låneavtalen fremfor å fokusere utelukkende på renten.",
+          "En lav nominell rente kan se attraktiv ut, men dersom lånet innebærer dyre forsikringer eller andre kostbare bankprodukter, er det ikke nødvendigvis det beste tilbudet."
+        ]
+      },
+      {
+        "heading": "Slik ville jeg sammenlignet og forhandlet om lånetilbud",
+        "headingLevel": 3,
+        "body": [
+          "Jeg ville startet med å innhente skriftlige tilbud fra minst to banker.",
+          "Dersom den ene banken gir deg bedre betingelser, kan du vise de relevante vilkårene til den andre banken og undersøke om den er villig til å forbedre tilbudet.",
+          "Du trenger heller ikke bare å forhandle om renten. Etableringsgebyrer, rentepåslag, forsikringskostnader og betingelser for ekstra nedbetaling kan også ha stor betydning for hva lånet koster.",
+          "Sammenlign derfor tilbudene grundig før du tar en avgjørelse."
+        ]
+      },
+      {
+        "heading": "Mine råd til norske lånesøkere",
+        "headingLevel": 3,
+        "body": [
+          "Jeg mener det er en stor fordel å starte dialogen med bankene tidlig i boligjakten. Da får du bedre oversikt over hvilken finansiering du kan få, og hvilke boliger som faktisk er innenfor budsjettet ditt.",
+          "Jeg ville også vært forsiktig med å låne maksimalt av det banken er villig til å tilby.",
+          "At banken mener du kan betjene et bestemt lånebeløp, betyr ikke nødvendigvis at det er det mest komfortable alternativet for deg.",
+          "Ta høyde for at renter, valutakurser og [[kostnadene ved å eie bolig i Spania|/guide/lopende-kostnader-eie-bolig-spania]] kan endre seg over tid.",
+          "Boligen skal helst være en kilde til glede, ikke en økonomisk belastning som gjør at du må begrense alt annet du ønsker å gjøre."
+        ]
+      },
+      {
+        "heading": "Skal du kjøpe bolig med finansiering i Spania?",
+        "headingLevel": 3,
+        "body": [
+          "Hos Zen Eco Homes hjelper vi deg med å finne boliger innenfor en realistisk økonomisk ramme og forklare hvordan bankfinansieringen passer inn i den øvrige [[kjøpsprosessen|/kjopsprosessen]].",
+          "Selve kredittvurderingen og lånetilbudet får du fra banken. Vi tilbyr eiendomsrådgivning, ikke lånetilsagn eller uavhengig finansiell rådgivning."
+        ],
+        "showCta": true
+      }
     ],
-    nextSteps: [
-      "Få en tidlig finansieringsvurdering før du setter endelig boligbudsjett.",
-      "Be minst to banker om sammenlignbare tilbud og vurder TAE, totalpris og tilleggsprodukter.",
-      "Regn ut nødvendig egenkapital inkludert skatter og øvrige kjøpskostnader.",
-      "Avklar bankens takst, finansieringsgrad og eventuelle vilkår før du binder deg til boligen.",
+    "nextSteps": [],
+    "faq": [
+      {
+        "question": "Kan nordmenn få boliglån i Spania uten å bo der?",
+        "answer": "Ja, flere spanske banker tilbyr boliglån til personer som ikke er fast bosatt i Spania. Som norsk lånesøker må du normalt dokumentere inntekt, eksisterende gjeld, tilgjengelig egenkapital og økonomisk situasjon. Banken vurderer også eiendommen som skal stilles som sikkerhet, før den avgjør om lånet kan innvilges."
+      },
+      {
+        "question": "Hvor mye kan nordmenn få i boliglån i Spania?",
+        "answer": "Spanske banker tilbyr ofte ikke-residenter finansiering på mellom 50 og 70 prosent av boligens verdi. Fastboende som kjøper primærbolig, kan i enkelte tilfeller få opptil 80 prosent finansiering. Hvor mye du faktisk får låne, avhenger av bankens kredittvurdering, betalingsevnen din og taksten på eiendommen."
+      },
+      {
+        "question": "Hvilke spanske banker tilbyr boliglån til nordmenn?",
+        "answer": "Banco Sabadell og CaixaBank er eksempler på spanske banker med finansieringstilbud rettet mot utenlandske boligkjøpere. Bankinter har også tjenester for ikke-residenter, men enkelte låneprodukter har særskilte valutakrav. Undersøk alltid om banken aksepterer din bostedsstatus og inntektsvaluta før du starter søknadsprosessen."
+      },
+      {
+        "question": "Kan jeg få boliglån i Spania med norsk inntekt?",
+        "answer": "Ja, enkelte spanske banker aksepterer inntekt i norske kroner. Du må normalt dokumentere inntekten gjennom lønnsslipper, skattemeldinger og annen relevant dokumentasjon. Banken kan også ta høyde for valutarisiko ved vurderingen av betalingsevnen din. Ikke alle banker eller låneprodukter godtar nødvendigvis inntekt i norske kroner."
+      },
+      {
+        "question": "Hva er renten på boliglån i Spania?",
+        "answer": "Renten varierer mellom banker og låneprodukter. I oktober 2026 var gjennomsnittlig rente på nye boliglån til bolig i Spania 3,03 prosent, ifølge INE. Renten du får tilbud om, avhenger blant annet av belåningsgrad, betalingsevne, bostedsstatus, nedbetalingstid og om du velger fast eller flytende rente."
+      },
+      {
+        "question": "Må jeg møte fysisk i banken for å få boliglån?",
+        "answer": "Ikke nødvendigvis. Enkelte spanske banker tilbyr digital søknad og elektronisk innsending av dokumentasjon, mens andre kan kreve fysisk oppmøte. Boliglånsprosessen innebærer imidlertid også notarial behandling. Du eller en representant med tilstrekkelig fullmakt må oppfylle kravene til fremmøte og rådgivning i forbindelse med denne prosessen."
+      },
+      {
+        "question": "Kan norske pensjonister få boliglån i Spania?",
+        "answer": "Ja, norske pensjonister kan søke om boliglån i spanske banker. Banken vurderer blant annet størrelsen og stabiliteten på pensjonsinntekten, eksisterende gjeld og egenkapital. Alderen din kan også påvirke hvor lang nedbetalingstid banken er villig til å tilby, og dermed hvor mye du kan låne."
+      },
+      {
+        "question": "Hvem betaler for taksering ved spansk boliglån?",
+        "answer": "Låntakeren betaler normalt for takseringen av eiendommen. For boliglån som omfattes av den spanske boliglånsloven fra 2019, dekker banken blant annet kostnader til notar, registrering, administrativ behandling og dokumentavgift knyttet til etableringen av pantelånet. Andre kostnader avhenger av bankens lånevilkår."
+      },
+      {
+        "question": "Kan jeg betale ned et spansk boliglån før tiden?",
+        "answer": "Ja, du kan normalt foreta ekstra nedbetalinger eller innfri boliglånet før den avtalte nedbetalingstiden er over. Banken kan i enkelte tilfeller kreve kompensasjon, men den spanske boliglånsloven setter grenser for hvor mye banken kan kreve. De konkrete vilkårene avhenger av rentetype, låneavtale og når lånet ble inngått."
+      }
     ],
-    faq: [
-      {
-        question: "Kan nordmenn få boliglån i Spania?",
-        answer:
-          "Ja. Norske kjøpere kan søke om boliglån hos spanske banker selv om de ikke er residenter i Spania. Banken vurderer blant annet inntekt, gjeld, egenkapital, alder og eiendommen som skal stilles som sikkerhet.",
-      },
-      {
-        question: "Hvor mye kan en ikke-resident låne i Spania?",
-        answer:
-          "Enkelte banker tilbyr ikke-residenter finansiering på opptil 70 prosent av boligens verdi. Den faktiske belåningsgraden bestemmes etter bankens individuelle kredittvurdering og eiendommens verdi.",
-      },
-      {
-        question: "Kan jeg få 80 prosent boliglån i Spania?",
-        answer:
-          "Det finnes banker som tilbyr opptil 80 prosent ved kjøp av primærbolig, mens andreboliger ofte begrenses til rundt 70 prosent. Boligtype og bankens vurdering er avgjørende, ikke bare om du er resident.",
-      },
-      {
-        question: "Hva er renten på boliglån i Spania?",
-        answer:
-          "Det finnes ingen felles boliglånsrente. Renten avhenger av bank, økonomi, belåningsgrad, løpetid og om du velger fast, variabel eller blandet rente. For variable lån brukes 12-måneders Euribor ofte som referanse.",
-      },
-      {
-        question: "Hva er Euribor?",
-        answer:
-          "Euribor er en markedsbasert referanserente for euroområdet. For mange spanske boliglån med variabel rente består renten av Euribor pluss en avtalt margin til banken.",
-      },
-      {
-        question: "Hva betyr TAE?",
-        answer:
-          "TAE står for Tasa Anual Equivalente og kan sammenlignes med effektiv rente i Norge. Den gjør det lettere å sammenligne lånetilbud fordi relevante kostnader og gebyrer tas med i beregningen, ikke bare den nominelle renten.",
-      },
-      {
-        question: "Bør jeg spørre flere spanske banker?",
-        answer:
-          "Ja. Jeg anbefaler å innhente minst to tilbud og sammenligne TAE, månedlig betaling, forsikringer, kontoavgifter, øvrige produkter og betingelser for førtidig nedbetaling. Bruk gjerne det beste tilbudet som utgangspunkt når du forhandler med den andre banken.",
-      },
-      {
-        question: "Må jeg møte fysisk i banken i Spania?",
-        answer:
-          "Ikke nødvendigvis. Enkelte banker tilbyr digital søknad og elektronisk innsending av dokumentasjon til utenlandske kjøpere. Boliglånsprosessen innebærer imidlertid notarial behandling, og låntaker eller behørig representant må oppfylle kravene til fremmøte og rådgivning hos notaren.",
-      },
-      {
-        question: "Hvor mye egenkapital trenger jeg til bolig i Spania?",
-        answer:
-          "Dersom banken finansierer 70 prosent, må du dekke minst de resterende 30 prosentene selv. I tillegg kommer skatter og andre kjøpskostnader. Et generelt ikke-residenteksempel fra CaixaBank legger til grunn ytterligere rundt 12–15 prosent, altså samlet kapital på omtrent 42–45 prosent av boligverdien.",
-      },
-      {
-        question: "Hvem betaler taksten ved spansk boliglån?",
-        answer:
-          "Låntakeren betaler normalt taksten. Banken betaler etter gjeldende regler blant annet notar, register, gestoría og skatten knyttet til etableringen av selve pantelånet.",
-      },
-      {
-        question: "Bør jeg ta boliglån i Norge eller Spania?",
-        answer:
-          "Det finnes ikke ett riktig svar. Sammenlign renten, total kostnad, valuta, hvilken eiendom som stilles som sikkerhet, hvor mye fleksibilitet du ønsker og hvordan inntekten din er fordelt mellom NOK og EUR.",
-      },
-      {
-        question: "Når bør jeg begynne låneprosessen?",
-        answer:
-          "Helst før du har bundet deg til en bestemt bolig. En tidlig finansieringsvurdering gir et mer realistisk boligbudsjett og gjør det enklere å handle når du finner riktig eiendom.",
-      },
-    ],
-    cta: { label: "Få rådgivning om boligbudsjett og kjøpsprosess", href: "/booking" },
+    "cta": {
+      "label": "Book en uforpliktende boligprat",
+      "href": "/booking"
+    }
   }
 ];
 
