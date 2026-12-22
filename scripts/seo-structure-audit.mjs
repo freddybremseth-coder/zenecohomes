@@ -36,6 +36,8 @@ const cornerstoneLinks = [
   "/booking",
 ];
 for (const href of cornerstoneLinks) {
+  // Preserve the buying-guide conversion attribution while checking the booking destination.
+  if (href === "/booking" && read(cornerstone).includes('href="/booking?guide_origin=buying_guide"')) continue;
   requireText(cornerstone, `href="${href}"`, "Erlend cornerstone internal link");
 }
 
