@@ -13,9 +13,11 @@ export function SiteHeader({
   languageLinks,
   homepage = false,
   breadcrumbCurrentLabel,
+  showBreadcrumbs = true,
 }: {
   homepage?: boolean;
   breadcrumbCurrentLabel?: string;
+  showBreadcrumbs?: boolean;
   locale?: SiteLocale;
   languageLinks?: LanguageLink[];
 } = {}) {
@@ -198,7 +200,7 @@ export function SiteHeader({
         ) : <span className="language-switcher">{languageOptions}</span>)}
       </nav>
       </header>
-      <Breadcrumbs locale={locale} currentLabel={breadcrumbCurrentLabel} />
+      {showBreadcrumbs ? <Breadcrumbs locale={locale} currentLabel={breadcrumbCurrentLabel} /> : null}
     </>
   );
 }

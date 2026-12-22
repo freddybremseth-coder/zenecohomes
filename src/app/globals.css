@@ -7316,7 +7316,14 @@ footer {
   padding: clamp(32px, 5vw, 58px) 0;
   text-align: left;
 }
-.buying-guide-refined > .buying-guide-intro { padding-top: 24px; padding-bottom: 12px; }
+.buying-guide-refined > .buying-guide-intro {
+  /* Fixed site header is outside document flow; reserve its height plus breathing room. */
+  padding-top: calc(84px + 40px);
+  padding-bottom: 12px;
+}
+@media (max-width: 760px) {
+  .buying-guide-refined > .buying-guide-intro { padding-top: calc(74px + 24px); }
+}
 .buying-guide-refined > .cornerstone-section > .section-heading {
   width: 100%; max-width: none; margin: 0; text-align: left;
 }
