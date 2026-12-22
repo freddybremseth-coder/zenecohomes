@@ -7527,3 +7527,10 @@ main.buying-guide-refined.cornerstone-guide > section.cornerstone-section.buying
 .refined-editorial-guide .table-wrap { max-width:100%; }
 .refined-editorial-guide .mortgage-calc { width:100%; max-width:100%; box-sizing:border-box; }
 .refined-editorial-guide .mortgage-row { flex-wrap:wrap; gap:8px; }
+
+/* Mortgage guide interactive tools and deep links. */
+.refined-editorial-guide .refined-guide-content[id] { scroll-margin-top:110px; }
+.refined-editorial-guide .affordability-calc input[type="number"] { display:block; width:100%; max-width:260px; box-sizing:border-box; font:inherit; padding:8px; margin-top:6px; border:1px solid #c8d8d1; border-radius:6px; }
+.refined-editorial-guide .affordability-bar { display:flex; height:16px; border-radius:5px; overflow:hidden; margin:16px 0 8px; }
+.refined-editorial-guide .affordability-legend { display:flex; flex-wrap:wrap; gap:8px 16px; font-size:.85rem; }
+.refined-editorial-guide .affordability-calc .mortgage-result { flex-wrap:wrap; gap:16px; }
