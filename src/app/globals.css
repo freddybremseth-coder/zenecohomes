@@ -7515,3 +7515,15 @@ main.buying-guide-refined.cornerstone-guide > section.cornerstone-section.buying
   text-underline-offset: 3px;
   color: var(--ze-sea, #084a4e);
 }
+
+/* Refined editorial guide: opt-in, same visual system as the buying guide. */
+.refined-editorial-guide .refined-guide-content { width:100%; min-width:0; max-width:100%; }
+.refined-editorial-guide .refined-guide-content > :is(h2,h3,h4,p,ul) { max-width:780px; }
+.refined-editorial-guide .refined-guide-content > h3 { font-family:var(--display); font-weight:500; font-size:clamp(1.45rem,2.4vw,1.75rem); line-height:1.25; margin:28px 0 14px; }
+.refined-editorial-guide .refined-guide-content > h4 { font-family:var(--sans); font-weight:650; font-size:clamp(1.125rem,1.8vw,1.25rem); line-height:1.4; margin:26px 0 10px; }
+.refined-editorial-guide .refined-guide-content > p { margin:0 0 16px; line-height:1.8; }
+.refined-editorial-guide > .cornerstone-section[id] { scroll-margin-top:110px; }
+.refined-editorial-guide .buying-guide-person p { margin:0 0 8px; }
+.refined-editorial-guide .table-wrap { max-width:100%; }
+.refined-editorial-guide .mortgage-calc { width:100%; max-width:100%; box-sizing:border-box; }
+.refined-editorial-guide .mortgage-row { flex-wrap:wrap; gap:8px; }
