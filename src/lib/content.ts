@@ -3589,11 +3589,11 @@ export const articles: Article[] = [
         "calculator": "mortgage"
       },
       {
-        "heading": "Beregn betalingsevnen din",
+        "heading": "Hvor mye kan du låne i en spansk bank?",
         "headingLevel": 3,
         "body": [
           "Selv om du har tilstrekkelig egenkapital, må du også ha nok inntekt til å betjene lånet.",
-          "Kalkulatoren nedenfor hjelper deg med å beregne hvor stor del av den månedlige nettoinntekten din som går til eksisterende gjeld og et eventuelt nytt boliglån."
+          "Kalkulatoren nedenfor viser et illustrativt lånebeløp basert på månedlig inntekt etter skatt, betalinger på eksisterende lån, rente og nedbetalingstid. Den regner på to scenarioer der samlede månedlige gjeldsbetalinger utgjør 30 eller 40 prosent av nettoinntekten."
         ],
         "calculator": "affordability",
         "calculatorNote": "Ønsker du å beregne hvor mye egenkapital du trenger inkludert kjøpsomkostningene, finner du en mer omfattende budsjettberegning i vår guide til [[finansiering av bolig i Spania|/guide/finansiere-bolig-i-spania]]."
