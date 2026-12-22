@@ -264,6 +264,12 @@ for (const text of [
 }
 
 requireText("src/components/SiteHeader.tsx", "<Breadcrumbs locale={locale}", "shared visible breadcrumbs");
+requireText("src/components/Breadcrumbs.tsx", 'path === "kjopsprosess" ? "kjopsprosessen"', "canonical buying-process breadcrumb parent");
+requireText("src/app/properties-v2.css", "Preserve every hierarchy level on narrow screens", "mobile breadcrumb hierarchy");
+if (/\.global-breadcrumbs\s+li[^{}]*\{[^}]*display\s*:\s*none\b/.test(read("src/app/properties-v2.css"))) {
+  errors.push("src/app/properties-v2.css: breadcrumb levels must not be hidden on mobile");
+}
+requireText("src/components/SeoLandingView.tsx", 'name: "Guide", item:', "guide landing breadcrumb schema parent");
 requireText(properties, '"@type": "CollectionPage"', "CollectionPage schema on /eiendommer");
 requireText(properties, '"@type": "BreadcrumbList"', "BreadcrumbList schema on /eiendommer");
 

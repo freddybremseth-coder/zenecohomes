@@ -56,7 +56,10 @@ export function SeoLandingView({ page, locale, eq, guideMeta }: Props) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: t.home, item: `${BASE}${withLocale(locale, "/")}` },
-      { "@type": "ListItem", position: 2, name: page.title, item: selfUrl },
+      ...(locale === "no" && page.slug.startsWith("guide/")
+        ? [{ "@type": "ListItem", position: 2, name: "Guide", item: `${BASE}/guide` }]
+        : []),
+      { "@type": "ListItem", position: locale === "no" && page.slug.startsWith("guide/") ? 3 : 2, name: page.title, item: selfUrl },
     ],
   };
 

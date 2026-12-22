@@ -34,6 +34,7 @@
   min-width: 0;
 }
 .global-breadcrumbs a {
+  pointer-events: auto;
   color: var(--ze-ink, #1f2e35);
   text-decoration: none;
 }
@@ -363,8 +364,18 @@
     max-width: 100%;
     font-size: 12px;
   }
-  .global-breadcrumbs li:not(:last-child):not(:first-child) {
-    display: none;
+  /* Preserve every hierarchy level on narrow screens. Wrap instead of hiding parents. */
+  .global-breadcrumbs li {
+    display: inline-flex;
+    max-width: 100%;
+  }
+  .global-breadcrumbs a,
+  .global-breadcrumbs [aria-current="page"] {
+    max-width: 100%;
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
   }
   .quiz-choice-grid,
   .property-next-grid {
