@@ -6,6 +6,10 @@ export type ArticleTable = {
 
 export type ArticleSection = {
   heading: string;
+  headingLevel?: 2 | 3 | 4;
+  calculator?: "mortgage";
+  extraBullets?: string[];
+  showCta?: boolean;
   body?: string[];
   bullets?: string[];
   afterBullets?: string[];
@@ -619,110 +623,768 @@ export const articles: Article[] = [
   },
   {
     "slug": "finansiere-bolig-i-spania",
-    "title": "Hvordan finansiere kjøp av bolig i Spania?",
-    "excerpt": "Få oversikt over fire måter å finansiere boligkjøp i Spania på, og hva du bør vurdere om egenkapital, valuta og tidspunkt for finansiering.",
+    "title": "Finansiere bolig i Spania – lån, egenkapital og finansieringsalternativer",
+    "excerpt": "Sammenlign finansieringsalternativer i Norge og Spania, beregn egenkapital og lånekostnader, og les Andreas erfaring fra en spansk bank.",
     "date": "2026-05-10",
-    "updated": "2026-11-12",
+    "updated": "2026-12-22",
     "category": "Kjøpsprosess",
-    "readingTime": "6 min lesing",
+    "readingTime": "20 min lesing",
     "image": "/assets/magasin-covers/finansiering.svg",
     "imageAlt": "Finansieringsplan for boligkjøp i Spania med euro, lånevalg og totalbudsjett",
-    "seoTitle": "Hvordan finansiere bolig i Spania? | Fire lånemuligheter",
-    "seoDescription": "Finansiere bolig i Spania: Se fire alternativer og få oversikt over egenkapital, valutarisiko og når finansieringen bør være på plass før du binder deg.",
+    "seoTitle": "Finansiere bolig i Spania – lån, rente og egenkapital",
+    "seoDescription": "Hvordan finansiere bolig i Spania? Sammenlign lån i Norge og Spania, se krav til egenkapital og beregn kostnadene ved finansiering av boligkjøpet.",
     "keywords": [
       "finansiere bolig i Spania",
-      "finansiering boligkjøp Spania",
-      "lån med pant i spansk bolig",
-      "egenkapital Spania",
-      "lån Norge eller Spania"
+      "finansiering av bolig i Spania",
+      "lån til bolig i Spania",
+      "hvordan finansiere boligkjøp i Spania",
+      "egenkapital ved boligkjøp i Spania",
+      "låne penger i Norge til bolig i Spania"
     ],
+    "author": {
+      "name": "Andrea Thorsnes Karlsen",
+      "href": "/om-oss/andrea"
+    },
     "intro": [
-      "Nordmenn finansierer normalt boligkjøp i Spania med egne midler, lån med sikkerhet i norsk bolig, boliglån med pant i Spania eller en kombinasjon. Denne guiden hjelper deg å velge finansieringsmodell ut fra sikkerhet, egenkapital, valuta og kostnader før du binder deg til et kjøp."
+      "Det er flere måter å finansiere bolig i Spania på. Du kan bruke oppsparte midler, øke boliglånet på boligen din i Norge eller søke om lån med pant i eiendommen du kjøper i Spania. Det er også mulig å kombinere flere finansieringsalternativer.",
+      "I forbindelse med at jeg skal flytte til Spania, har jeg selv vært gjennom prosessen med å søke om boliglån i en spansk bank. Selv om låneprosessen på enkelte områder skiller seg fra det vi er vant til i Norge, opplevde jeg at det gikk relativt greit å få innvilget boliglån.",
+      "Her ser vi nærmere på de ulike finansieringsmulighetene, hvor mye egenkapital du trenger ved boligkjøp i Spania, og hvilke kostnader og risikoer du bør ta høyde for."
     ],
     "sections": [
       {
-        "heading": "4 måter å finansiere boligkjøpet i Spania",
+        "heading": "Hvordan finansiere boligkjøp i Spania?",
+        "headingLevel": 2,
         "body": [
-          "Ved [[boligkjøp i Spania|/guide/kjope-bolig-i-spania]] kan du finansiere hele eller deler av kjøpet på fire måter:",
-          "**Egne midler:** Bruk oppsparte midler, og sett av penger til kjøpsomkostninger og buffer.",
-          "**Spansk boliglån:** Lån med pant i boligen du kjøper i Spania.",
-          "**Lån med pant i norsk bolig:** Øk boliglånet, refinansier eller bruk rammelån med sikkerhet i norsk bolig.",
-          "**Norsk bank med pant i bolig i Spania:** DNB Luxembourg tilbyr finansiering med sikkerhet i spansk eiendom.",
-          "Hvilken løsning som passer best, avhenger av økonomien din, tilgjengelig sikkerhet, lånevilkår og valutarisiko. Når du sammenligner tilbud, bør du se på samlet kostnad, løpetid, etableringskostnader og hvor mye kapital du må ha tilgjengelig – ikke bare nominell rente."
+          "Når du skal [[kjøpe bolig i Spania|/guide/kjope-bolig-i-spania]], har du i hovedsak fire finansieringsalternativer. Hvilken løsning som passer best, avhenger av din økonomiske situasjon, hvor mye egenkapital du har, og hvilke eiendeler du eventuelt kan stille som sikkerhet.",
+          "Tabellen nedenfor gir en oversikt over de ulike alternativene."
+        ],
+        "table": {
+          "headers": [
+            "Finansiering",
+            "Sikkerhet",
+            "Lånevaluta"
+          ],
+          "rows": [
+            [
+              "Oppsparte midler",
+              "Ingen",
+              "–"
+            ],
+            [
+              "Lån i spansk bank",
+              "Bolig i Spania",
+              "Normalt EUR"
+            ],
+            [
+              "Lån i norsk bank",
+              "Bolig i Norge",
+              "Normalt NOK"
+            ],
+            [
+              "DNB Luxembourg",
+              "Bolig i Spania",
+              "Avhenger av låneavtalen"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Finansiere boligkjøpet med egne midler",
+        "headingLevel": 3,
+        "body": [
+          "Har du nok oppsparte midler, kan du kjøpe bolig i Spania uten å ta opp lån. Du slipper dermed rentekostnader og månedlige avdrag, samtidig som kjøpsprosessen kan bli enklere fordi du ikke er avhengig av bankens behandling av en lånesøknad.",
+          "Ulempen er at du binder en betydelig del av kapitalen din i eiendom. Dersom du senere trenger pengene til andre formål, kan det være vanskeligere å frigjøre dem.",
+          "Selv om du har nok penger til å dekke hele kjøpesummen, bør du vurdere hvor mye kapital du ønsker å ha tilgjengelig etter boligkjøpet. Det kommer både kjøpsomkostninger og løpende utgifter i tillegg til boligprisen."
         ]
       },
       {
-        "heading": "Boliglån i spansk bank",
+        "heading": "Lån til bolig i Spania gjennom spansk bank",
+        "headingLevel": 3,
         "body": [
-          "Et spansk boliglån innebærer at banken tar pant i boligen du kjøper i Spania. Banken vurderer blant annet inntekten din, eksisterende gjeld og betalingsevne før den avgjør hvor mye den kan tilby å låne.",
-          "Lånevilkår og krav varierer mellom bankene og ut fra den enkelte kjøpers økonomiske situasjon. Dersom du vurderer å søke om boliglån i Spania, kan du lese mer om bankenes krav, belåningsgrad, dokumentasjon og søknadsprosessen i vår [[guide til boliglån i spansk bank for nordmenn|/guide/boliglan-spansk-bank-nordmenn]]."
+          "Du trenger ikke være fast bosatt i Spania for å få boliglån i en spansk bank. Flere banker tilbyr finansiering til utenlandske boligkjøpere, deriblant Banco Sabadell, som jeg selv benyttet.",
+          "Banken tar normalt pant i eiendommen du kjøper. Hvor mye du får låne, avhenger blant annet av inntekt, eksisterende gjeld, alder, betalingsevne og boligens verdi.",
+          "Ifølge [[Banco Sabadell|https://www.bancsabadell.com/bsnacional/es/blog/hipoteca-para-no-residentes-en-espana-como-comprar-vivienda-siendo-extranjero/]] ligger belåningsgraden for kjøpere som ikke er bosatt i Spania, vanligvis mellom 50 og 70 prosent. For fastboende som kjøper primærbolig, kan belåningsgraden komme opp mot 80 prosent.",
+          "Det betyr at nordmenn som kjøper feriebolig i Spania, ofte må stille med mer egenkapital enn ved boligkjøp i Norge."
         ]
       },
       {
-        "heading": "Lån med pant i norsk bolig",
+        "heading": "Hvilke krav stiller spanske banker til låntakere?",
+        "headingLevel": 4,
         "body": [
-          "Du kan undersøke muligheten for å finansiere hele eller deler av boligkjøpet i Spania ved å øke boliglånet, refinansiere eller ta opp et rammelån med sikkerhet i boligen din i Norge. Lånet vil normalt være i norske kroner, og banken tar pant i den norske boligen – ikke i eiendommen du kjøper i Spania.",
-          "Dette kan være en aktuell løsning dersom du har ledig sikkerhet i boligen hjemme og ønsker å beholde finansieringen i en norsk bank. Samtidig øker du gjelden med sikkerhet i boligen din i Norge. Banken vil derfor vurdere både eksisterende gjeld, inntekt og samlet betalingsevne.",
-          "Husk også at valutakursen påvirker hvor mye boligkjøpet i euro faktisk koster deg i norske kroner. Vi ser nærmere på dette under «Valuta og betaling»."
+          "Banken ønsker først og fremst å forsikre seg om at du har tilstrekkelig inntekt til å betjene lånet over tid.",
+          "Da jeg selv søkte om boliglån hos Sabadell i Aspe, måtte jeg møte fysisk opp på bankkontoret og legge frem blant annet lønnsslipper og skatteoppgjør. For min del var det en fordel at jeg kunne dokumentere fremtidig inntekt.",
+          "Eksempler på dokumentasjon banken kan be om:"
+        ],
+        "bullets": [
+          "Pass og identifikasjonsdokumenter.",
+          "Lønnsslipper eller dokumentasjon på pensjonsinntekt.",
+          "Skattemelding og skatteoppgjør.",
+          "Arbeidskontrakt eller annen dokumentasjon på fremtidig inntekt.",
+          "Oversikt over eksisterende gjeld.",
+          "Kontoutskrifter og dokumentasjon på tilgjengelige midler."
+        ],
+        "afterBullets": [
+          "Kravene varierer mellom bankene og etter hvilken inntekts- og arbeidssituasjon du har.",
+          "Du kan lese mer om dokumentasjonskrav, lånevilkår og søknadsprosessen i vår guide til [[boliglån i spansk bank for nordmenn|/guide/boliglan-spansk-bank-nordmenn]]."
         ]
       },
       {
-        "heading": "Norsk bank med pant i bolig i Spania",
+        "heading": "Låne penger i Norge til bolig i Spania",
+        "headingLevel": 3,
         "body": [
-          "DNB Luxembourg tilbyr finansiering med pant i eiendom i Spania. Det betyr at banken tar sikkerhet i boligen du kjøper, i stedet for å belaste boligen din i Norge.",
-          "En slik finansieringsløsning kan være aktuell dersom du ønsker å benytte en norsk bankforbindelse ved kjøp av bolig i Spania. Vær imidlertid oppmerksom på at renten ofte kan være høyere enn ved finansiering gjennom en ordinær norsk eller spansk bank. Lånebeløp og øvrige vilkår avhenger av bankens vurdering og må avklares direkte med banken."
+          "Eier du allerede bolig i Norge, kan det være mulig å finansiere hele eller deler av boligkjøpet i Spania ved å øke det eksisterende boliglånet ditt.",
+          "Dette kan være særlig aktuelt dersom boligen din har steget i verdi, eller dersom du har betalt ned en betydelig del av boliglånet.",
+          "I motsetning til et spansk boliglån tar banken sikkerhet i eiendommen din i Norge. Dersom hele kjøpesummen finansieres på denne måten, kan du kjøpe boligen i Spania uten å pantsette den."
         ]
       },
       {
-        "heading": "Egenkapital og kostnader",
+        "heading": "Hvor mye kan du låne med sikkerhet i norsk bolig?",
+        "headingLevel": 4,
         "body": [
-          "Når du kjøper bolig i Spania, må du ha nok disponible midler til å dekke den delen av kjøpesummen som ikke finansieres gjennom lån. I tillegg kommer skatter og andre kjøpsomkostninger, som må inngå i det samlede boligbudsjettet.",
-          "Det er også lurt å sette av en økonomisk reserve, slik at du ikke bruker alle tilgjengelige midler på selve boligkjøpet. Hvor mye kapital du trenger, avhenger blant annet av boligpris, boligtype, region og hvilken finansiering banken eventuelt tilbyr. Husk at det også følger [[løpende kostnader med å eie bolig i Spania|/guide/lopende-kostnader-eie-bolig-spania]], som du bør ta høyde for i budsjettet.",
+          "Etter den norske utlånsforskriften kan et ordinært nedbetalingslån med pant i bolig som hovedregel utgjøre inntil 90 prosent av boligens forsvarlige verdigrunnlag.",
+          "Samlet gjeld kan normalt ikke overstige fem ganger brutto årsinntekt. Banken må i tillegg vurdere betalingsevnen din og om du tåler en renteøkning.",
+          "Se gjeldende regler hos [[Finanstilsynet|https://www.finanstilsynet.no/publikasjoner-og-analyser/boliglansundersokelser/2025/boliglansundersokelsen-2025/informasjon-om-utlansforskriften/]].",
+          "La oss si at du eier en bolig i Norge til fem millioner kroner og har et eksisterende boliglån på to millioner kroner."
+        ],
+        "table": {
+          "headers": [
+            "Beskrivelse",
+            "Beløp"
+          ],
+          "rows": [
+            [
+              "Boligens verdi",
+              "5 000 000 kr"
+            ],
+            [
+              "Eksisterende boliglån",
+              "2 000 000 kr"
+            ],
+            [
+              "Egenkapital i boligen",
+              "3 000 000 kr"
+            ],
+            [
+              "Maksimal belåning ved 90 %",
+              "4 500 000 kr"
+            ],
+            [
+              "Teoretisk tilgjengelig tilleggslån",
+              "2 500 000 kr"
+            ]
+          ]
+        },
+        "tableNote": "I dette eksempelet kan du i teorien frigjøre opptil 2,5 millioner kroner gjennom et ordinært boliglån med sikkerhet i den norske boligen. Hvor mye banken faktisk vil låne deg, avhenger imidlertid av blant annet inntekt, gjeld og betalingsevne. Tilgjengelig sikkerhet er ikke det samme som et godkjent lånebeløp."
+      },
+      {
+        "heading": "Finansiere boligkjøpet med rammelån",
+        "headingLevel": 4,
+        "body": [
+          "Et rammelån kan være et alternativ dersom du har tilstrekkelig sikkerhet i boligen din. Med denne lånetypen får du tilgang til en kredittramme som du kan benytte etter behov, innenfor vilkårene i låneavtalen.",
+          "Dette kan være praktisk dersom du kjøper en bolig under oppføring og skal betale kjøpesummen i flere omganger.",
+          "Rentene beregnes normalt på den delen av kredittrammen du faktisk benytter, men det kan også påløpe andre gebyrer.",
+          "Vær oppmerksom på at belåningsgrensen for rammekreditt med pant i bolig som hovedregel er 60 prosent, mot 90 prosent for ordinære nedbetalingslån."
         ]
       },
       {
-        "heading": "Valuta og betaling",
+        "heading": "Lån i norsk bank med pant i bolig i Spania",
+        "headingLevel": 3,
         "body": [
-          "Når du kjøper bolig i Spania, betaler du i euro. Dersom sparepengene eller inntekten din er i norske kroner, vil valutakursen påvirke hvor mye boligkjøpet faktisk koster deg. Det samme gjelder dersom du har boliglån i euro og inntekt i norske kroner, siden terminbeløpene kan variere målt i NOK.",
-          "Det er derfor viktig å ta høyde for valutarisiko når du planlegger finansieringen, og ikke bare se på kjøpesummen eller lånebeløpet isolert.",
-          "Når du skal veksle penger og gjennomføre betalinger til Spania, bør du også sammenligne valutakostnader og planlegge overføringene i god tid. I vår [[guide til spansk bankkonto og valutaveksling|/guide/spansk-bankkonto-valutaveksling]] kan du lese mer om betalingsprosessen, overføringer og hva du bør kontrollere før du sender pengene."
+          "Et alternativ til finansiering gjennom en spansk bank er DNB Luxembourg, som tilbyr boliglån med pant i spansk eiendom.",
+          "Dette kan være aktuelt dersom du ønsker å forholde deg til en norskspråklig bankforbindelse, men ikke ønsker å pantsette eller øke belåningen på boligen din i Norge.",
+          "[[DNB Luxembourg|https://www.dnb.no/lu/boliglan-utland/boliglan-spania]] oppgir en maksimal belåningsgrad på 70 prosent for sitt finansieringstilbud i Spania.",
+          "Undersøk hvilke krav banken stiller til lånebeløp, kundeforhold og betalingsevne. Det er også viktig å sammenligne den effektive renten og øvrige lånevilkår med tilbud fra spanske banker."
         ]
+      },
+      {
+        "heading": "Kombinere flere finansieringsalternativer",
+        "headingLevel": 3,
+        "body": [
+          "Du trenger ikke nødvendigvis å velge mellom lån i Norge, lån i Spania og egne midler. Det kan også være mulig å kombinere flere finansieringsløsninger.",
+          "Dersom du kjøper en bolig til 300 000 euro, kan finansieringen eksempelvis fordeles slik:"
+        ],
+        "table": {
+          "headers": [
+            "Finansiering",
+            "Beløp"
+          ],
+          "rows": [
+            [
+              "Oppsparte midler",
+              "€50 000"
+            ],
+            [
+              "Lån med pant i norsk bolig",
+              "Tilsvarende €70 000"
+            ],
+            [
+              "Spansk boliglån",
+              "€180 000"
+            ],
+            [
+              "Samlet finansiering",
+              "€300 000"
+            ]
+          ]
+        },
+        "tableNote": "I tillegg kommer kjøpsomkostningene. Ved en slik løsning er det viktig at bankene kjenner til den samlede gjelden din. Pengene du låner i Norge, regnes fortsatt som gjeld selv om de brukes til å dekke den delen av kjøpesummen den spanske banken ikke finansierer."
+      },
+      {
+        "heading": "Hvor mye egenkapital trenger du ved boligkjøp i Spania?",
+        "headingLevel": 2,
+        "body": [
+          "Egenkapitalkravet ved boligkjøp i Spania varierer etter hvor du finansierer kjøpet, hvorvidt du er bosatt i landet og hvor mye banken er villig til å låne deg.",
+          "Får du et spansk boliglån som dekker 70 prosent av kjøpesummen, må du finansiere de resterende 30 prosentene på annen måte. I tillegg må du normalt dekke kjøpsskatter og andre omkostninger.",
+          "Det samlede kapitalbehovet er derfor høyere enn egenkapitalkravet til selve boligen."
+        ]
+      },
+      {
+        "heading": "Finansiering av feriebolig kontra helårsbolig",
+        "headingLevel": 3,
+        "body": [
+          "Skal du kjøpe feriebolig i Spania eller flytte permanent til landet? Dette kan ha betydning for hvilke finansieringsvilkår banken tilbyr deg.",
+          "Spanske banker skiller gjerne mellom kjøpere som er bosatt i landet, og kjøpere som er bosatt i utlandet. Fastboende som kjøper primærbolig, kan i enkelte tilfeller få høyere belåningsgrad enn personer som kjøper feriebolig.",
+          "Dersom du planlegger å flytte til Spania, bør du undersøke hvordan banken vurderer bostedsstatusen din på søknadstidspunktet, og hvilken dokumentasjon den krever.",
+          "Det er ikke nødvendigvis tilstrekkelig å ha planer om å bosette seg i landet for å få samme lånevilkår som personer som allerede er fastboende.",
+          "Skal du [[flytte til Spania|/guide/flytte-til-spania]], er det også viktig å ta høyde for eventuelle endringer i inntekt, arbeidssituasjon og levekostnader når du planlegger finansieringen."
+        ]
+      },
+      {
+        "heading": "Regneeksempel: Egenkapital ved kjøp av bolig til 300 000 euro",
+        "headingLevel": 3,
+        "body": [
+          "Tabellen viser hvor mye kapital du trenger dersom du kjøper en bolig til 300 000 euro med forskjellige belåningsgrader.",
+          "Vi bruker 12 prosent av kjøpesummen som et illustrativt anslag på kjøpsomkostningene. De faktiske omkostningene avhenger blant annet av boligtype, region og hvilke tjenester du benytter."
+        ],
+        "table": {
+          "headers": [
+            "Kostnad",
+            "50 % belåning",
+            "60 % belåning",
+            "70 % belåning"
+          ],
+          "rows": [
+            [
+              "Kjøpesum",
+              "€300 000",
+              "€300 000",
+              "€300 000"
+            ],
+            [
+              "Boliglån",
+              "€150 000",
+              "€180 000",
+              "€210 000"
+            ],
+            [
+              "Egne midler til kjøpesum",
+              "€150 000",
+              "€120 000",
+              "€90 000"
+            ],
+            [
+              "Anslåtte omkostninger",
+              "€36 000",
+              "€36 000",
+              "€36 000"
+            ],
+            [
+              "Samlet kapitalbehov utover lånet",
+              "€186 000",
+              "€156 000",
+              "€126 000"
+            ]
+          ]
+        },
+        "tableNote": "Selv med en belåningsgrad på 70 prosent må du altså ha 126 000 euro tilgjengelig utover det spanske boliglånet i dette eksempelet. I vår [[guide til boligkjøp i Spania|/guide/kjope-bolig-i-spania]] finner du en mer detaljert oversikt over kjøpskostnader og en kalkulator som hjelper deg med å beregne det samlede boligbudsjettet."
+      },
+      {
+        "heading": "Hva skjer dersom bankens takst er lavere enn kjøpesummen?",
+        "headingLevel": 3,
+        "body": [
+          "En detalj det er viktig å være oppmerksom på, er at bankens lånetilbud ikke nødvendigvis beregnes ut fra den avtalte kjøpesummen.",
+          "Ved boliglån i Spania benyttes ofte den laveste verdien av kjøpesummen og taksten som grunnlag for maksimal finansiering.",
+          "Dersom du kjøper en bolig til 300 000 euro, men banken legger en takst på 280 000 euro til grunn, blir regnestykket annerledes."
+        ],
+        "table": {
+          "headers": [
+            "Beskrivelse",
+            "Beløp"
+          ],
+          "rows": [
+            [
+              "Avtalt kjøpesum",
+              "€300 000"
+            ],
+            [
+              "Bankens takst",
+              "€280 000"
+            ],
+            [
+              "Boliglån ved 70 % belåning",
+              "€196 000"
+            ],
+            [
+              "Kapitalbehov til kjøpesum",
+              "€104 000"
+            ],
+            [
+              "Anslåtte kjøpsomkostninger",
+              "€36 000"
+            ],
+            [
+              "Samlet kapitalbehov",
+              "€140 000"
+            ]
+          ]
+        },
+        "tableNote": "I dette eksempelet trenger du 14 000 euro mer enn dersom banken hadde lagt hele kjøpesummen til grunn. Du kan lese mer om betydningen av taksering hos [[Banco Sabadell|https://www.bancsabadell.com/bsnacional/es/blog/tasacion-hipotecaria-que-mira-el-tasador-y-como-influye-en-la-hipoteca/]]."
+      },
+      {
+        "heading": "Sett av penger til utgifter etter boligkjøpet",
+        "headingLevel": 3,
+        "body": [
+          "Det er lett å fokusere på hvor mye penger du trenger for å gjennomføre selve boligkjøpet. Minst like viktig er det å ha nok penger tilgjengelig etter overtakelsen.",
+          "Du bør blant annet ta høyde for utgifter til møbler, forsikring, kommunale avgifter, strøm, vann, vedlikehold og eventuelle felleskostnader.",
+          "Planlegger du å bosette deg permanent i Spania, bør du også sette av penger til selve flyttingen og andre etableringskostnader som kan oppstå i forbindelse med overgangen til et nytt land.",
+          "Hvor store utgiftene blir, avhenger blant annet av boligtype, størrelse og hvordan du bruker eiendommen.",
+          "Les mer i vår guide til [[hva det koster å eie bolig i Spania|/guide/lopende-kostnader-eie-bolig-spania]]."
+        ]
+      },
+      {
+        "heading": "Hva koster det å låne til bolig i Spania?",
+        "headingLevel": 2,
+        "body": [
+          "Renten du får tilbud om, har naturligvis stor betydning for hvor mye boliglånet vil koste. Det er likevel flere faktorer du må ta hensyn til når du sammenligner finansiering av bolig i Spania.",
+          "Nedbetalingstid, gebyrer, forsikringer og valuta kan ha betydelig innvirkning på de samlede lånekostnadene."
+        ]
+      },
+      {
+        "heading": "Nominell og effektiv rente",
+        "headingLevel": 3,
+        "body": [
+          "Når du mottar et boliglånstilbud fra en spansk bank, vil du ofte møte begrepene TIN og TAE."
+        ],
+        "bullets": [
+          "**TIN (Tipo de Interés Nominal):** Den nominelle renten banken beregner på lånet.",
+          "**TAE (Tasa Anual Equivalente):** Den effektive årlige renten, som også tar hensyn til relevante gebyrer og kostnader."
+        ],
+        "afterBullets": [
+          "Den effektive renten gir et bedre grunnlag for å sammenligne lånetilbud enn den nominelle renten alene.",
+          "Enkelte banker tilbyr også en lavere rente dersom du kjøper forsikringer eller benytter andre bankprodukter. Undersøk derfor hva disse produktene koster, og om rentefordelen veier opp for utgiftene."
+        ]
+      },
+      {
+        "heading": "Fast, flytende eller kombinert rente",
+        "headingLevel": 3,
+        "body": [
+          "Spanske banker tilbyr vanligvis flere rentemodeller."
+        ],
+        "table": {
+          "headers": [
+            "Rentetype",
+            "Hvordan fungerer den?",
+            "Viktig å vurdere"
+          ],
+          "rows": [
+            [
+              "Fast rente",
+              "Renten er bundet i en avtalt periode",
+              "Forutsigbare rentekostnader"
+            ],
+            [
+              "Flytende rente",
+              "Renten justeres etter vilkårene i avtalen, ofte med utgangspunkt i Euribor",
+              "Terminbeløpet kan stige eller falle"
+            ],
+            [
+              "Kombinert rente",
+              "Innledende fastrenteperiode, deretter flytende rente",
+              "Kostnadene etter at fastrenteperioden utløper"
+            ]
+          ]
+        },
+        "tableNote": "Et lån med lavest rente på søknadstidspunktet er ikke nødvendigvis det billigste alternativet over hele nedbetalingstiden. Undersøk også vilkårene for ekstraordinære innbetalinger, refinansiering og innfrielse av lånet dersom du senere selger boligen."
+      },
+      {
+        "heading": "Regneeksempel: Månedlige kostnader på et boliglån",
+        "headingLevel": 3,
+        "body": [
+          "La oss ta utgangspunkt i et annuitetslån på 210 000 euro med 25 års nedbetalingstid."
+        ],
+        "table": {
+          "headers": [
+            "Nominell rente",
+            "Månedlig terminbeløp"
+          ],
+          "rows": [
+            [
+              "3 %",
+              "€996"
+            ],
+            [
+              "4 %",
+              "€1 108"
+            ],
+            [
+              "5 %",
+              "€1 228"
+            ],
+            [
+              "6 %",
+              "€1 353"
+            ]
+          ]
+        },
+        "tableNote": "Forskjellen mellom en rente på tre og fem prosent utgjør rundt 232 euro i måneden, eller omtrent 2 800 euro i året. Beregningene forutsetter uendret rente og inkluderer ikke gebyrer, forsikringer eller andre tilleggskostnader. Rentene er illustrative og representerer ikke konkrete banktilbud."
+      },
+      {
+        "heading": "Hvordan påvirker nedbetalingstiden kostnadene?",
+        "headingLevel": 4,
+        "body": [
+          "En lengre nedbetalingstid gir lavere månedlige terminbeløp, men innebærer normalt at du betaler mer i renter totalt.",
+          "I følgende eksempel bruker vi samme lånebeløp på 210 000 euro og en nominell rente på fire prosent."
+        ],
+        "table": {
+          "headers": [
+            "Nedbetalingstid",
+            "Månedlig terminbeløp",
+            "Omtrentlige samlede rentekostnader"
+          ],
+          "rows": [
+            [
+              "15 år",
+              "€1 553",
+              "€70 000"
+            ],
+            [
+              "20 år",
+              "€1 273",
+              "€95 000"
+            ],
+            [
+              "25 år",
+              "€1 108",
+              "€123 000"
+            ],
+            [
+              "30 år",
+              "€1 003",
+              "€151 000"
+            ]
+          ]
+        },
+        "tableNote": "En nedbetalingstid på 30 år gir lavere månedlige utgifter enn 15 år, men de samlede rentekostnadene blir betydelig høyere. Avrundede beregninger for annuitetslån med uendret rente, uten gebyrer."
+      },
+      {
+        "heading": "Beregn kostnadene på ditt boliglån",
+        "headingLevel": 3,
+        "body": [
+          "Bruk lånekalkulatoren til å undersøke hvordan boligpris, egenkapital, rente og nedbetalingstid påvirker de månedlige lånekostnadene."
+        ],
+        "calculator": "mortgage"
+      },
+      {
+        "heading": "Hvilke kostnader følger med etablering av spansk boliglån?",
+        "headingLevel": 3,
+        "body": [
+          "Det er viktig å skille mellom kostnadene ved selve boligkjøpet og utgiftene knyttet til etableringen av pantelånet.",
+          "Ved lån som omfattes av den spanske boliglånsloven fra 2019, skal flere av etableringskostnadene dekkes av banken.",
+          "Ifølge [[Banco de España|https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Gastos_asociados_a_la_hipoteca.html]] fordeles kostnadene normalt slik:"
+        ],
+        "table": {
+          "headers": [
+            "Kostnad knyttet til pantelånet",
+            "Betales normalt av"
+          ],
+          "rows": [
+            [
+              "Taksering av eiendommen",
+              "Låntaker"
+            ],
+            [
+              "Notarkostnader for lånedokumentet",
+              "Banken"
+            ],
+            [
+              "Registrering av pantelånet",
+              "Banken"
+            ],
+            [
+              "Dokumentavgift for pantelånet",
+              "Banken"
+            ],
+            [
+              "Administrativ behandling av lånedokumentene",
+              "Banken"
+            ]
+          ]
+        },
+        "tableNote": "Andre kostnader, som eventuelle etableringsgebyrer og forsikringspremier, avhenger av vilkårene i lånetilbudet. Bankens dekning av kostnader knyttet til pantelånet innebærer ikke at banken også dekker notar, registrering og skatter ved selve boligkjøpet."
+      },
+      {
+        "heading": "Bør du finansiere boligkjøpet i Norge eller Spania?",
+        "headingLevel": 2,
+        "body": [
+          "Det finnes ikke én finansieringsmodell som passer for alle norske boligkjøpere. Noen har mye tilgjengelig sikkerhet i boligen sin i Norge, mens andre foretrekker å knytte finansieringen til eiendommen de kjøper i Spania.",
+          "I tillegg til å sammenligne renter bør du vurdere hvilken eiendom du ønsker å pantsette, hvor mye egenkapital du trenger, og hvilken valuta du ønsker å ha gjelden din i.",
+          "Skal du flytte permanent til Spania, bør du også ta hensyn til hvilken valuta du forventer å motta inntekten din i fremover, og om du skal beholde eller selge boligen din i Norge."
+        ]
+      },
+      {
+        "heading": "Fordeler og ulemper med lån i Norge",
+        "headingLevel": 3,
+        "body": [
+          "Finansiering gjennom en norsk bank kan være praktisk dersom du allerede har et godt etablert bankforhold og tilstrekkelig sikkerhet i en norsk eiendom."
+        ],
+        "bullets": [
+          "**Fordeler:** Du kan forholde deg til en bank og et banksystem du kjenner.",
+          "Lånet og inntekten din kan være i samme valuta.",
+          "Du kan kjøpe den spanske boligen uten pant dersom hele kjøpet finansieres i Norge.",
+          "Du slipper å gjennomføre en separat spansk låneprosess."
+        ],
+        "afterBullets": [
+          "**Ulemper:**"
+        ],
+        "extraBullets": [
+          "Du øker belåningen på boligen din i Norge.",
+          "Finansieringen kan begrense fremtidige lånemuligheter.",
+          "Du må ta høyde for valutakursen når kjøpesummen overføres.",
+          "Du er avhengig av tilgjengelig sikkerhet og betalingsevne."
+        ]
+      },
+      {
+        "heading": "Fordeler og ulemper med lån i Spania",
+        "headingLevel": 3,
+        "body": [
+          "Et spansk boliglån kan være aktuelt dersom du ønsker at gjelden skal være knyttet til eiendommen du kjøper, fremfor boligen din i Norge."
+        ],
+        "bullets": [
+          "**Fordeler:** Du kan bevare tilgjengelig sikkerhet i norsk bolig.",
+          "Lånet og den spanske boligens pris er normalt i samme valuta.",
+          "Du har mulighet til å sammenligne tilbud fra flere spanske banker.",
+          "Finansiering i euro kan være praktisk dersom du har inntekt i euro."
+        ],
+        "afterBullets": [
+          "**Ulemper:**"
+        ],
+        "extraBullets": [
+          "Du må ofte stille med mer egenkapital enn ved ordinært boligkjøp i Norge.",
+          "Låneprosessen og dokumentasjonskravene kan være uvante.",
+          "Gjeld i euro innebærer valutarisiko dersom du har inntekt i norske kroner.",
+          "Bankens takst kan påvirke hvor mye du får låne."
+        ]
+      },
+      {
+        "heading": "Hvordan påvirker valutakursen finansieringen?",
+        "headingLevel": 3,
+        "body": [
+          "Valutakursen påvirker ikke bare hvor mye boligen koster deg i norske kroner. Den har også betydning for de løpende lånekostnadene dersom du finansierer boligkjøpet i euro."
+        ]
+      },
+      {
+        "heading": "Valutarisiko før boligkjøpet",
+        "headingLevel": 4,
+        "body": [
+          "Dersom du skal finansiere hele kjøpesummen på 300 000 euro med norske kroner, vil forskjellige valutakurser gi følgende utslag:"
+        ],
+        "table": {
+          "headers": [
+            "EUR/NOK",
+            "Kjøpesum i NOK"
+          ],
+          "rows": [
+            [
+              "11,00",
+              "3 300 000 kr"
+            ],
+            [
+              "11,50",
+              "3 450 000 kr"
+            ],
+            [
+              "12,00",
+              "3 600 000 kr"
+            ],
+            [
+              "12,50",
+              "3 750 000 kr"
+            ]
+          ]
+        },
+        "tableNote": "En svekkelse av kronen fra 11 til 12 kroner per euro øker kjøpesummen med 300 000 kroner, selv om prisen på boligen i Spania er uendret. Dette er særlig relevant dersom det går lang tid mellom reservasjon og overtakelse."
+      },
+      {
+        "heading": "Valutarisiko etter boligkjøpet",
+        "headingLevel": 4,
+        "body": [
+          "Har du et boliglån i euro, men mottar lønn eller pensjon i norske kroner, vil også de månedlige lånekostnadene påvirkes av valutakursen.",
+          "Med et terminbeløp på 1 100 euro får du følgende utslag:"
+        ],
+        "table": {
+          "headers": [
+            "EUR/NOK",
+            "Månedlig terminbeløp"
+          ],
+          "rows": [
+            [
+              "11,00",
+              "12 100 kr"
+            ],
+            [
+              "11,50",
+              "12 650 kr"
+            ],
+            [
+              "12,00",
+              "13 200 kr"
+            ],
+            [
+              "12,50",
+              "13 750 kr"
+            ]
+          ]
+        },
+        "tableNote": "Selv om du har fast rente på boliglånet, kan altså de månedlige utgiftene målt i norske kroner variere. I vår guide til [[spansk bankkonto og valutaveksling|/guide/spansk-bankkonto-valutaveksling]] ser vi nærmere på pengeoverføringer, valutagebyrer og praktiske betalingsløsninger."
       },
       {
         "heading": "Når bør finansieringen være på plass?",
+        "headingLevel": 2,
         "body": [
-          "Finansieringsrammen bør være avklart før du reserverer eller binder deg til en konkret bolig. Et foreløpig banksignal er ikke det samme som et endelig lånetilsagn. Du kan se aktuelle [[boliger til salgs i Spania|/eiendommer]] og få en bedre oversikt over hvilke boliger som kan være aktuelle for ditt budsjett.",
-          "Reservasjonsbeløp, privat kjøpekontrakt og overtakelse kan ha korte frister. Uten finansieringsavklaring risikerer du at takst, bankbehandling eller dokumentkrav forsinker oppgjøret. La en uavhengig advokat vurdere nødvendige finansieringsforbehold før du undertegner."
+          "Du bør ha en realistisk finansieringsramme før du begynner å lete etter [[boliger til salgs i Spania|/eiendommer]]. Da får du et bedre grunnlag for å vurdere hvilke områder og boligtyper som passer budsjettet ditt.",
+          "Samtidig reduserer du risikoen for å reservere en bolig du senere ikke får finansiert."
         ]
       },
       {
-        "heading": "Slik finansierte jeg mitt boligkjøp",
+        "heading": "Avklar finansieringsrammen før visning",
+        "headingLevel": 3,
         "body": [
-          "Da jeg kjøpte bolig i Spania, valgte jeg finansiering i spansk bank. En viktig årsak var at renten jeg fikk tilbud om den gangen var lavere enn alternativene jeg vurderte. Jeg fikk ikke tilbud om lån med pant i den spanske boligen fra banken min i Norge.",
-          "Erfaringen lærte meg hvor viktig det er å skille mellom bankenes foreløpige vurdering og en ferdig prosess med dokumentasjon og takst. Skulle jeg planlagt kjøpet på nytt i dag, ville jeg sammenlignet flere tilbud tidligere og beregnet hele finansieringskostnaden, inkludert valutarisiko og kontantbehov ved overtakelse.",
-          "Dette beskriver mitt valg og mine vurderinger, ikke en garanti for hva som lønner seg for andre. Det finnes nå også norsktilknyttede tilbud med pant i spansk eiendom, som DNB Luxembourg; derfor bør alternativer undersøkes konkret."
+          "Ta gjerne kontakt med banken før du bestiller en [[visningstur til Spania|/visningstur]].",
+          "Selv om du ennå ikke har valgt en konkret eiendom, kan banken foreta en foreløpig vurdering av hvor mye du kan få låne.",
+          "Det er likevel viktig å skille mellom en innledende finansieringsvurdering og et endelig, bindende lånetilbud. Banken kan blant annet kreve ytterligere dokumentasjon og taksering av boligen før finansieringen godkjennes."
         ]
       },
       {
-        "heading": "Usikker på hvilken finansieringsløsning som passer deg?",
+        "heading": "Skaff nødvendig dokumentasjon i god tid",
+        "headingLevel": 3,
         "body": [
-          "Riktig løsning avhenger av disponible egne midler, eventuell ledig sikkerhet i norsk bolig, inntekt, gjeld, lånebehov og valuta. I en uforpliktende boligprat kan vi se på hvordan ønsket bolig, område og budsjett henger sammen, før du tar lånespørsmålene videre til banken.",
-          "ZenEcoHomes gir eiendomsveiledning, ikke personlige lånetilsagn eller uavhengig finansiell rådgivning."
+          "Be banken om en oversikt over hvilke dokumenter du må levere. Dette er særlig viktig dersom du skal søke om finansiering i Spania og dokumentasjonen din kommer fra norske arbeidsgivere, banker og skattemyndigheter.",
+          "Undersøk også om dokumentene må oversettes, og om banken stiller krav til hvordan oversettelsene skal utføres.",
+          "Et [[spansk NIE-nummer|/guide/nie-skattenummer-spania]] vil normalt også være nødvendig for å gjennomføre boligkjøpet.",
+          "Dersom du skal flytte permanent til Spania, og flyttingen innebærer endringer i arbeidssituasjonen din, bør du undersøke hvilken dokumentasjon banken trenger på inntekten du skal leve av etter flyttingen. Det kan eksempelvis være en arbeidskontrakt eller dokumentasjon på pensjon."
         ]
+      },
+      {
+        "heading": "Fra foreløpig finansiering til bindende lånetilbud",
+        "headingLevel": 3,
+        "body": [
+          "Når banken har vurdert lånesøknaden og eiendommen, får du informasjon om de konkrete lånevilkårene.",
+          "For spanske boliglån som omfattes av de aktuelle reglene, skal banken utlevere et standardisert informasjonsdokument kalt FEIN (Ficha Europea de Información Normalizada).",
+          "Dette er et bindende lånetilbud fra banken i den angitte gyldighetsperioden, med opplysninger om blant annet rente, lånebeløp, løpetid og kostnader.",
+          "Dokumentet skal etter hovedregelen utleveres minst ti dager før du forplikter deg ved å undertegne låneavtalen.",
+          "Denne fristen må tas med i planleggingen av sluttoppgjøret og overtakelsen. Du finner mer informasjon om prosessen hos [[Banco de España|https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Contratacion_de_la_hipoteca.html]]."
+        ]
+      },
+      {
+        "heading": "Finansieringsforbehold ved reservasjon av bolig",
+        "headingLevel": 3,
+        "body": [
+          "Når du finner en bolig du ønsker å kjøpe, kan du bli bedt om å signere en reservasjonsavtale og betale et reservasjonsbeløp.",
+          "Dersom finansieringen ikke er endelig godkjent, er det viktig å undersøke hvilke konsekvenser det får dersom banken avslår søknaden eller tilbyr et lavere lånebeløp enn forventet.",
+          "Du kan ikke automatisk regne med å få reservasjonsbeløpet tilbake hvis finansieringen ikke kommer på plass.",
+          "[[Banco de España anbefaler|https://clientebancario.bde.es/pcb/es/blog/compra-de-una-vivienda--no-pierdas-las-arras.html]] at kjøpere vurderer å avtale uttrykkelig at depositumet kan tilbakebetales dersom lånesøknaden avslås.",
+          "La en uavhengig advokat gjennomgå avtalen og vurdere et finansieringsforbehold før du signerer.",
+          "Les også vår guide til [[juridiske fallgruver ved boligkjøp i Spania|/guide/juridiske-fallgruver-boligkjop-spania]]."
+        ]
+      },
+      {
+        "heading": "Finansiering ved kjøp av nybygg",
+        "headingLevel": 3,
+        "body": [
+          "Kjøper du en bolig som fortsatt er under oppføring, betales kjøpesummen ofte i flere omganger.",
+          "Du kan måtte betale et reservasjonsbeløp, en større andel ved inngåelse av kjøpekontrakten og eventuelle delbetalinger underveis i byggeperioden. Det resterende beløpet betales normalt ved ferdigstillelse.",
+          "Et boliglån med pant i den ferdige eiendommen blir ofte utbetalt i forbindelse med sluttoppgjøret. Du må derfor undersøke hvordan betalingene før overtakelsen skal finansieres.",
+          "Det er også viktig å avklare hvor lenge bankens forhåndsvurdering gjelder. Dersom det går ett eller to år før boligen ferdigstilles, kan både inntekten din, rentenivået og bankens utlånsvilkår ha endret seg.",
+          "Du kan lese mer om betalingsplaner og bankgarantier i vår [[guide til kjøp av nybygg i Spania|/guide/nybygg-i-spania]]."
+        ]
+      },
+      {
+        "heading": "Mine erfaringer med finansiering av bolig i Spania",
+        "headingLevel": 2,
+        "body": [
+          "I forbindelse med min kommende flytting til Spania har jeg selv vært gjennom prosessen med å finansiere boligkjøp i landet. Jeg valgte å benytte Banco Sabadell og oppsøkte bankens kontor i Aspe, en by i innlandet i Alicante-provinsen.",
+          "Noe av det som skilte seg fra en vanlig norsk låneprosess, var at jeg måtte møte fysisk opp på bankkontoret og legge frem dokumentasjon på økonomien min."
+        ]
+      },
+      {
+        "heading": "Slik opplevde jeg låneprosessen hos Sabadell",
+        "headingLevel": 3,
+        "body": [
+          "Det første jeg merket meg, var hvor lang ventetiden på bankkontoret var. Da jeg først kom i kontakt med rådgiveren, gikk det imidlertid relativt raskt.",
+          "Jeg måtte blant annet legge frem lønnsslipper, skatteoppgjør og andre relevante dokumenter som banken brukte til å vurdere økonomien min.",
+          "For min del var det ingen store problemer med å få boliglån i Spania. En viktig årsak til dette var at jeg kunne dokumentere fremtidig inntekt.",
+          "Når man skal flytte til et annet land, er det ikke nødvendigvis slik at den økonomiske situasjonen man har i dag, er den samme som etter flyttingen. Derfor er det viktig å kunne vise banken hvordan man skal betjene lånet også fremover.",
+          "At låneprosessen gikk greit for meg, betyr naturligvis ikke at alle vil få samme resultat. Banken foretar en individuell vurdering, og dokumentert betalingsevne har stor betydning for om lånet innvilges."
+        ]
+      },
+      {
+        "heading": "Mine råd til deg som skal søke om lån i Spania",
+        "headingLevel": 3,
+        "body": [
+          "Basert på min egen erfaring er det særlig tre ting jeg ville prioritert før et møte med banken.",
+          "For det første bør du ha dokumentasjonen klar på forhånd. Be om en liste over hva rådgiveren trenger, slik at du slipper unødvendige forsinkelser.",
+          "For det andre bør du kunne dokumentere hvordan du skal betjene lånet fremover. Det er ikke bare inntekten du har hatt tidligere som er relevant, men også den økonomiske situasjonen din i årene som kommer. Dette er spesielt viktig dersom du, i likhet med meg, planlegger å flytte til Spania.",
+          "Til slutt bør du sette av god tid dersom du skal møte fysisk i banken. Selv om selve samtalen med rådgiveren kan gå relativt raskt, kan ventetiden på bankkontoret være betydelig."
+        ]
+      },
+      {
+        "heading": "Vi hjelper deg med å planlegge boligkjøpet",
+        "headingLevel": 2,
+        "body": [
+          "Boligprisene i Spania varierer betydelig mellom områder og boligtyper. Valutakurs, finansieringsmodell og kjøpsomkostninger påvirker også hvilke boliger som passer innenfor budsjettet ditt.",
+          "Hos Zen Eco Homes hjelper vi deg med å finne aktuelle boliger og områder ut fra dine ønsker, behov og økonomiske rammer, enten du er på utkikk etter en feriebolig eller planlegger å bosette deg permanent i Spania.",
+          "Vi kan også forklare hvordan finansieringen passer inn i [[kjøpsprosessen|/kjopsprosessen]], slik at du vet hvilke avklaringer som bør være på plass før du reserverer en bolig.",
+          "Selve kredittvurderingen og lånetilbudet må du få fra banken. Vi tilbyr eiendomsrådgivning, ikke lånetilsagn eller uavhengig finansiell rådgivning."
+        ],
+        "showCta": true
       }
     ],
-        "nextSteps": [
-      "Fastsett total kjøpsramme inkludert omkostninger og buffer.",
-      "Be om konkrete lånetilbud og sammenlign sikkerhet, valuta og totalkostnad.",
-      "Avklar finansiering og betalingsfrister før du reserverer bolig.",
-      "La uavhengig advokat vurdere eventuelle finansieringsforbehold."
+    "nextSteps": [],
+    "faq": [
+      {
+        "question": "Kan nordmenn få lån til bolig i Spania?",
+        "answer": "Ja, norske statsborgere kan søke om boliglån i spanske banker, også dersom de ikke er fast bosatt i landet. Banken vurderer blant annet inntekt, egenkapital, eksisterende gjeld og boligens verdi. Kjøpere som ikke er bosatt i Spania, får ofte tilbud om lavere belåningsgrad enn fastboende."
+      },
+      {
+        "question": "Hvor mye egenkapital trenger man ved boligkjøp i Spania?",
+        "answer": "Dersom en spansk bank finansierer mellom 50 og 70 prosent av boligens verdi, må du selv finansiere de resterende 30–50 prosentene. I tillegg kommer kjøpsomkostninger. Det samlede kapitalbehovet avhenger av bankens lånetilbud, boligens takst, boligtype og hvilken region du kjøper i."
+      },
+      {
+        "question": "Kan jeg låne penger i Norge til bolig i Spania?",
+        "answer": "Ja, dersom du har tilstrekkelig sikkerhet i en norsk eiendom, kan banken vurdere å øke det eksisterende boliglånet ditt. Pengene kan brukes til boligkjøp i Spania. Hvor mye du får låne, avhenger av blant annet inntekt, eksisterende gjeld, betalingsevne og gjeldende utlånsregler."
+      },
+      {
+        "question": "Er det billigere å ta opp boliglån i Spania enn i Norge?",
+        "answer": "Ikke nødvendigvis. Renten varierer mellom bankene og over tid. Du bør sammenligne effektiv rente, gebyrer, nedbetalingstid og eventuelle tilleggskrav. Dersom du har boliglån i euro og inntekt i norske kroner, må du også ta høyde for valutarisiko når du sammenligner finansieringsalternativene."
+      },
+      {
+        "question": "Kan jeg få bedre lånevilkår dersom jeg skal flytte til Spania?",
+        "answer": "Fastboende som kjøper primærbolig i Spania, kan i enkelte tilfeller få høyere belåningsgrad enn utenlandske kjøpere som ikke er bosatt i landet. En planlagt flytting gir imidlertid ikke automatisk samme vilkår som fastboende. Undersøk hvordan banken vurderer bostedsstatusen din, og hvilke krav den stiller til dokumentasjon og fremtidig inntekt."
+      },
+      {
+        "question": "Kan jeg finansiere kjøpsomkostningene med boliglån?",
+        "answer": "Ved ordinær finansiering gjennom en spansk bank beregnes lånebeløpet normalt ut fra boligens verdi. Du bør derfor regne med å dekke kjøpsskatter og øvrige omkostninger med egne midler eller separat finansiering. Avklar med banken hvilke kostnader som eventuelt kan inngå i lånet."
+      },
+      {
+        "question": "Må jeg ha finansieringen godkjent før jeg reserverer bolig?",
+        "answer": "Du bør ha avklart finansieringsrammen før du reserverer en bolig. Dersom finansieringen ikke er endelig godkjent, bør du undersøke muligheten for et finansieringsforbehold i reservasjonsavtalen. La en uavhengig advokat kontrollere vilkårene, slik at du kjenner konsekvensene dersom lånesøknaden blir avslått."
+      }
     ],
-    "faq": [],
     "cta": {
-      "label": "Bestill en uforpliktende boligprat",
+      "label": "Book en uforpliktende boligprat",
       "href": "/booking"
     }
-  },
+  }, 
   {
     slug: "omkostninger-nybygg-spania",
     title: "Omkostninger ved kjøp av nybygg i Spania: skatter og gebyrer",
