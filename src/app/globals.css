@@ -7316,13 +7316,16 @@ footer {
   padding: clamp(32px, 5vw, 58px) 0;
   text-align: left;
 }
-.buying-guide-refined > .buying-guide-intro {
-  /* Fixed site header is outside document flow; reserve its height plus breathing room. */
-  padding-top: calc(84px + 40px);
+/* More specific than the later signature/mobile cornerstone section rules.
+   The fixed header is outside normal flow, so reserve its height plus clearance. */
+main.buying-guide-refined.cornerstone-guide > section.cornerstone-section.buying-guide-intro {
+  padding-top: calc(84px + 40px) !important;
   padding-bottom: 12px;
 }
 @media (max-width: 760px) {
-  .buying-guide-refined > .buying-guide-intro { padding-top: calc(74px + 24px); }
+  main.buying-guide-refined.cornerstone-guide > section.cornerstone-section.buying-guide-intro {
+    padding-top: calc(74px + 24px) !important;
+  }
 }
 .buying-guide-refined > .cornerstone-section > .section-heading {
   width: 100%; max-width: none; margin: 0; text-align: left;
