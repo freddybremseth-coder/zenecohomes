@@ -50,7 +50,8 @@ function fmt(n: number, locale: Locale) {
 export function MortgageCalculator({ price, locale = "no", editablePrice = false, showPurchaseCosts = false, editableEquity = false }: { price?: number; locale?: Locale; editablePrice?: boolean; showPurchaseCosts?: boolean; editableEquity?: boolean }) {
   const t = T[locale];
   const [customPrice, setCustomPrice] = useState(price && price > 0 ? price : 400000);
-  const base = editablePrice ? customPrice : (price && price > 0 ? price : 400000);
+  const [priceInput, setPriceInput] = useState(String(price && price > 0 ? price : 400000));
+  const base = editablePrice ? (editableEquity ? Math.min(100000000, Math.max(0, Number(priceInput) || 0)) : customPrice) : (price && price > 0 ? price : 400000);
   const [depositPct, setDepositPct] = useState(30);
   const [equityInput, setEquityInput] = useState(String(Math.round((price && price > 0 ? price : 400000) * 0.3)));
   const equity = editableEquity ? Math.min(base, Math.max(0, Number(equityInput) || 0)) : base * depositPct / 100;
@@ -75,10 +76,10 @@ export function MortgageCalculator({ price, locale = "no", editablePrice = false
       </p>
       <div className="mortgage-row">
         <span>{t.price}</span>
-        {editablePrice ? <label style={{ display: "flex", alignItems: "center", gap: 6 }}>€ <input aria-label={t.price} type="number" min={0} max={100000000} step={1000} value={customPrice} onChange={(e) => setCustomPrice(Math.min(100000000, Math.max(0, Number(e.target.value) || 0)))} style={{ width: "min(140px, 100%)", font: "inherit", padding: "8px" }} /></label> : <strong>{fmt(base, locale)}</strong>}
+        {editablePrice ? <label style={{ display: "flex", alignItems: "center", gap: 6 }}>€ <input aria-label={t.price} type="number" min={0} max={100000000} step={editableEquity ? 1 : 1000} value={editableEquity ? priceInput : (customPrice || "")} onChange={(e) => { if (editableEquity) setPriceInput(e.target.value === "" ? "" : String(Math.min(100000000, Math.max(0, Number(e.target.value) || 0)))); else setCustomPrice(Math.min(100000000, Math.max(0, Number(e.target.value) || 0))); }} style={{ width: "min(140px, 100%)", font: "inherit", padding: "8px" }} /></label> : <strong>{fmt(base, locale)}</strong>}
       </div>
       {editableEquity ? <>
-        <div className="mortgage-row"><span>Egenkapital (€)</span><input aria-label="Egenkapital i euro" type="number" min={0} max={base} step={1} value={equityInput} aria-invalid={equityInvalid} onChange={e => setEquityInput(e.target.value === "" ? "" : String(Math.min(100000000, Math.max(0, Number(e.target.value) || 0))))} onBlur={() => setEquityInput(String(Math.round(equity)))} style={{width:"min(140px, 100%)",font:"inherit",padding:"8px"}} /></div>
+        <div className="mortgage-row"><span>Egenkapital (€)</span><input aria-label="Egenkapital i euro" type="number" min={0} max={base} step={1} value={equityInput} aria-invalid={equityInvalid} onChange={e => setEquityInput(e.target.value === "" ? "" : String(Math.min(100000000, Math.max(0, Number(e.target.value) || 0))))} onBlur={() => { if (equityInvalid) setEquityInput(String(equity)); }} style={{width:"min(140px, 100%)",font:"inherit",padding:"8px"}} /></div>
         {equityInvalid && <p role="status" className="mortgage-note">Egenkapitalen kan ikke overstige kjøpesummen. Beregningen bruker maksimalt kjøpesummen.</p>}
         <label>Belåningsgrad: <strong>{ltv.toLocaleString("nb-NO",{maximumFractionDigits:1})}%</strong><input type="range" min={0} max={100} step={1} value={Math.round(ltv)} disabled={base===0} onChange={e=>setEquityInput(String(Math.round(base*(100-Number(e.target.value))/100)))} /></label>
         <p className="mortgage-note">Spanske banker tilbyr vanligvis 50–70 % finansiering til ikke-residenter. Høyere belåningsgrad her er kun et regneeksempel.</p>
