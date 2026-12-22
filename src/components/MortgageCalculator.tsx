@@ -47,12 +47,13 @@ function fmt(n: number, locale: Locale) {
   return `€${Math.round(n).toLocaleString(locale === "de" ? "de-DE" : locale === "en" ? "en-GB" : "nb-NO")}`;
 }
 
-export function MortgageCalculator({ price, locale = "no", editablePrice = false }: { price?: number; locale?: Locale; editablePrice?: boolean }) {
+export function MortgageCalculator({ price, locale = "no", editablePrice = false, showPurchaseCosts = false }: { price?: number; locale?: Locale; editablePrice?: boolean; showPurchaseCosts?: boolean }) {
   const t = T[locale];
   const [customPrice, setCustomPrice] = useState(price && price > 0 ? price : 400000);
   const base = editablePrice ? customPrice : (price && price > 0 ? price : 400000);
   const [depositPct, setDepositPct] = useState(30);
-  const [rate, setRate] = useState(3.5);
+  const [rate, setRate] = useState(showPurchaseCosts ? 4 : 3.5);
+  const [costPct, setCostPct] = useState(12);
   const [term, setTerm] = useState(25);
 
   const { loan, monthly, total } = useMemo(() => {
@@ -84,6 +85,7 @@ export function MortgageCalculator({ price, locale = "no", editablePrice = false
         {t.term}: <strong>{term} {t.years}</strong>
         <input type="range" min={5} max={35} step={1} value={term} onChange={(e) => setTerm(Number(e.target.value))} />
       </label>
+      {showPurchaseCosts && <label>Anslåtte kjøpsomkostninger: <strong>{costPct}%</strong> ({fmt(base * costPct / 100, locale)})<input type="range" min={0} max={20} step={0.5} value={costPct} onChange={e => setCostPct(Number(e.target.value))}/></label>}
       <div className="mortgage-result">
         <div>
           <span>{t.monthly}</span>
@@ -98,7 +100,8 @@ export function MortgageCalculator({ price, locale = "no", editablePrice = false
           </span>
         </div>
       </div>
-      <p className="mortgage-note">{t.note}</p>
+      {showPurchaseCosts && <div className="mortgage-row"><span>Kapitalbehov utover boliglånet (inkl. anslåtte kjøpsomkostninger)</span><strong>{fmt(base - loan + base * costPct / 100, locale)}</strong></div>}
+      <p className="mortgage-note">{showPurchaseCosts ? "Illustrativ beregning, ikke et lånetilbud. Faktisk belåningsgrad og omkostninger varierer." : t.note}</p>
     </div>
   );
 }
