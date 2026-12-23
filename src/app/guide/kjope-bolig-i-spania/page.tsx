@@ -62,6 +62,14 @@ const faq = [
   {
     "q": "Kan man kjøpe bolig i Spania uten å reise dit?",
     "a": "Ja, det er mulig å gjennomføre et boligkjøp i Spania ved å gi en advokat eller annen representant tilstrekkelig fullmakt til å handle på dine vegne. Vi anbefaler likevel at du besøker boligen og området før du bestemmer deg, slik at du får et best mulig beslutningsgrunnlag."
+  },
+  {
+    "q": "Hva bør du sjekke før du skal kjøpe hus i Spania?",
+    "a": "Før du kjøper hus i Spania, bør du undersøke boligens tekniske tilstand, tomtegrenser og vedlikeholdsbehov. Kontroller også at basseng, garasje og eventuelle tilbygg er lovlig oppført og registrert. Undersøk om eiendommen er tilknyttet offentlige forsyningsnett, og om den har felleskostnader."
+  },
+  {
+    "q": "Hva bør du tenke på før du skal kjøpe leilighet i Spania?",
+    "a": "Skal du kjøpe leilighet i Spania, bør du undersøke sameiets økonomi, felleskostnader, vedlikeholdsplaner og eventuelle utleiebegrensninger. Kontroller også om parkering, bod og terrasse følger leiligheten juridisk. Beliggenhet, solforhold og støynivå er andre viktige faktorer, særlig dersom boligen skal brukes hele året."
   }
 ] as const;
 function PropertyShowcase({
@@ -106,6 +114,7 @@ export default async function BuyInSpainGuidePage(){
  const inventory=await getProperties(0,"zeneco");
  const apartments=inventory.filter(p=>propertyMatchesType(p,"Leilighet")).slice(0,3);
  const villas=inventory.filter(p=>propertyMatchesType(p,"Villa")).slice(0,3);
+ const townhouses=inventory.filter(p=>propertyMatchesType(p,"Rekkehus")).slice(0,3);
  const articleJsonLd={"@context":"https://schema.org","@type":"Article",headline:"Kjøpe bolig i Spania – komplett guide for nordmenn",mainEntityOfPage:"https://www.zenecohomes.com/guide/kjope-bolig-i-spania",author:{"@type":"Person",name:"Freddy Bremseth",url:"https://www.zenecohomes.com/om-oss/freddy"},dateModified:"2026-12-22",publisher:{"@type":"Organization",name:"Zen Eco Homes"}};
  return <main id="main-content" className="cornerstone-guide buying-guide-typography buying-guide-refined" style={{textAlign:"left"}}><SiteHeader languageLinks={languageLinks} showBreadcrumbs={false}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(articleJsonLd)}}/>
  <section className="section cornerstone-section buying-guide-intro"><div className="buying-guide-breadcrumb"><Breadcrumbs locale="no" currentLabel="Kjøpe bolig i Spania" /></div><div className="section-heading" style={{textAlign:"left",alignItems:"flex-start"}}><h1 style={{position:"static",transform:"none",marginTop:0}}>Kjøpe bolig i Spania – komplett guide for nordmenn</h1><div className="buying-guide-byline"><Image src="/assets/freddy-bremseth.jpg" alt="" width={44} height={44} style={{borderRadius:"50%",objectFit:"cover"}}/><div>Av <Link href="/om-oss/freddy">Freddy Bremseth</Link> · Eiendomsrådgiver<br/><small>Oppdatert 22. desember 2026</small></div></div>
@@ -113,7 +122,7 @@ export default async function BuyInSpainGuidePage(){
             Å kjøpe bolig i Spania skal være både inspirerende og oversiktlig. Underveis møter du gjerne mange boliger, områder og annonser – noen ganger vises den samme boligen hos flere aktører med forskjellige opplysninger. Vi hjelper deg å sortere alternativene og finne ut hva som faktisk passer.
           </p>
           <p>
-            Jeg har fulgt boligkjøp tett fra begge sider, både som selger og privat kjøper. Her viser jeg deg hvordan du kan gå fra boligdrøm til et gjennomtenkt kjøp – med råd om områder, budsjett, boliger og kontrollene som bør gjøres før du kjøper hus, leilighet eller annen eiendom i Spania.
+            Jeg har fulgt boligkjøp tett fra begge sider, både som selger og privat kjøper. Enten du ønsker å kjøpe hus i Spania eller leilighet, viser jeg deg hvordan du går fra boligdrøm til et gjennomtenkt kjøp – med råd om områder, budsjett og kjøpsprosessen.
           </p>
           <div className="hero-actions buying-guide-actions"><Link className="contact-button" href="/eiendommer">Se boliger til salgs i Spania</Link><Link className="text-button" href="/booking?guide_origin=buying_guide">Book en uforpliktende boligprat <ArrowRight size={16}/></Link></div>
         </div>
@@ -159,7 +168,7 @@ export default async function BuyInSpainGuidePage(){
           <p>En privat kjøpekontrakt kan være juridisk bindende selv om den ikke er signert hos notar. Det er derfor viktig at advokaten gjennomgår kontrakten før du signerer.</p>
           <p>Ved kjøp av bruktbolig betales normalt den resterende kjøpesummen ved sluttoppgjøret, mens kjøp av bolig under oppføring gjerne innebærer flere delbetalinger i henhold til utbyggerens betalingsplan.</p>
           <h4>Skaff NIE-nummer så tidlig som mulig</h4>
-          <p>Som utenlandsk boligkjøper trenger du et NIE-nummer (<em>Número de Identificación de Extranjero</em>) for å gjennomføre boligkjøpet og håndtere tilhørende skatteforpliktelser.</p>
+          <p>Skal du kjøpe eiendom i Spania som utlending, trenger du et NIE-nummer (<em>Número de Identificación de Extranjero</em>) for å gjennomføre boligkjøpet og håndtere tilhørende skatteforpliktelser.</p>
           <p>Du kan søke om NIE hos spanske myndigheter i Spania eller gjennom <a href="https://www.exteriores.gob.es/Embajadas/oslo/en/ServiciosConsulares/Paginas/Consular/NIE.aspx" target="_blank" rel="noopener noreferrer">den spanske ambassaden i Oslo</a>. Det er også mulig å søke gjennom en representant med nødvendig fullmakt.</p>
           <p>Et NIE-nummer innebærer ikke at du blir skattemessig bosatt i Spania. Jeg anbefaler at du starter søknadsprosessen allerede før du har funnet boligen du ønsker å kjøpe.</p>
           <p>I vår guide om <Link href="/guide/nie-skattenummer-spania">NIE-nummer i Spania</Link> forklarer vi hvordan du søker, og hvilken dokumentasjon du trenger.</p>
@@ -173,7 +182,7 @@ export default async function BuyInSpainGuidePage(){
           <p>Du trenger ikke nødvendigvis å være fysisk til stede hos notaren. Dersom du har gitt advokaten eller en annen representant tilstrekkelig fullmakt (<em>poder notarial</em>), kan vedkommende signere på dine vegne.</p>
           <p>Når kjøpsdokumentet er signert og sluttoppgjøret gjennomført, får du normalt nøklene til boligen, med mindre annet er avtalt.</p>
           <p>Du kan lese mer om notarens rolle ved boligkjøp hos <a href="https://www.notariado.org/portal/web/guest/viviendas-e-inmuebles" target="_blank" rel="noopener noreferrer">det spanske notarialrådet</a>.</p></div><div id="kjopssteg-6" style={{scrollMarginTop:100,marginTop:32}}><h3>6. Registrering og overtakelse</h3><p>Etter signering hos notar skal kjøpsdokumentet registreres i det spanske eiendomsregisteret (<em>Registro de la Propiedad</em>). Registreringen gir deg som kjøper rettslig beskyttelse overfor tredjeparter. Før registreringen kan fullføres, må relevante kjøpsskatter være innbetalt og nødvendig dokumentasjon være levert.</p>
-          <p>Advokaten din eller en <em>gestor</em> (administrativ rådgiver) kan håndtere disse oppgavene på dine vegne.</p></div><div className="buying-guide-callout buying-guide-info-meeting"><p><strong>Har du spørsmål om boligkjøp i Spania?</strong></p><p>På våre digitale informasjonsmøter går vi gjennom kjøpsprosessen, kostnader og viktige forhold du bør kjenne til før du kjøper bolig i Spania. Du får også muligheten til å stille spørsmål direkte til oss.</p><Link className="contact-button" href="/informasjonsmote">Meld deg på informasjonsmøte</Link></div></div></section><section className="section cornerstone-section" id="etter-kjopet"><div className="section-heading" style={{textAlign:"left",alignItems:"flex-start"}}><h2>Hva skjer etter boligkjøpet i Spania?</h2><p>Etter at du har overtatt boligen, er det flere praktiske forhold du må få på plass. Strøm- og vannavtaler må overføres til ditt navn, boligforsikring bør være på plass, og du må sørge for at eiendomsskatt, eventuelle felleskostnader og andre løpende avgifter blir betalt.</p>
+          <p>Advokaten din eller en <em>gestor</em> (administrativ rådgiver) kan håndtere disse oppgavene på dine vegne.</p></div><div className="buying-guide-callout buying-guide-info-meeting"><p><strong>Har du spørsmål om å kjøpe bolig i Spania?</strong></p><p>På våre digitale informasjonsmøter går vi gjennom kjøpsprosessen, kostnader og viktige forhold du bør kjenne til før du kjøper bolig i Spania. Du får også muligheten til å stille spørsmål direkte til oss.</p><Link className="contact-button" href="/informasjonsmote">Meld deg på informasjonsmøte</Link></div></div></section><section className="section cornerstone-section" id="etter-kjopet"><div className="section-heading" style={{textAlign:"left",alignItems:"flex-start"}}><h2>Hva skjer etter boligkjøpet i Spania?</h2><p>Etter at du har overtatt boligen, er det flere praktiske forhold du må få på plass. Strøm- og vannavtaler må overføres til ditt navn, boligforsikring bør være på plass, og du må sørge for at eiendomsskatt, eventuelle felleskostnader og andre løpende avgifter blir betalt.</p>
           <p>Vi har utarbeidet en egen guide om <Link href="/magasin/etter-boligkjop-spania-skjote-strom-vann-avgifter">hva du må ordne etter boligkjøpet i Spania</Link>, hvor vi går nærmere inn på de praktiske oppgavene.</p>
           <p>Skal boligen brukes som feriebolig, bør du også vurdere hvem som skal føre tilsyn med den når du ikke er i Spania. Gjennom <a href="https://care.zenecohomes.com/" target="_blank" rel="noopener noreferrer">Zen Eco Homes Care</a> tilbyr vi nøkkeloppbevaring, boligtilsyn og praktisk oppfølging av eiendommen.</p>
           <p>Hos Zen Eco Homes avsluttes ikke kundeforholdet når du får nøklene. Vi bistår deg også med praktiske spørsmål og utfordringer som kan oppstå i tiden etter boligkjøpet.</p></div></section><section className="section cornerstone-section" id="for-du-kjoper"><div className="section-heading" style={{textAlign:"left",alignItems:"flex-start"}}><h2>Viktig å vite når du kjøper eiendom i Spania</h2><p>Det spanske boligmarkedet skiller seg fra det norske på flere områder, blant annet når det gjelder boligannonser, formidling av eiendommer og dokumentasjon av boligens tekniske tilstand.</p>
@@ -249,13 +258,13 @@ export default async function BuyInSpainGuidePage(){
         <div className="section-heading">
           <h2>Hus, leilighet eller villa – hva passer deg?</h2>
           <p>
-            Hva du bør kjøpe av hus, leilighet eller villa i Spania handler om langt mer enn bare pris og størrelse. Forskjellene ligger også i hvor mye vedlikehold du ønsker, hvor mye privatliv du trenger, hvilke felleskostnader du er komfortabel med og hvordan du faktisk skal bruke boligen.
+            Om du bør kjøpe hus i Spania eller velge en leilighet, handler om langt mer enn bare pris og størrelse. Forskjellene ligger også i hvor mye vedlikehold du ønsker, hvor mye privatliv du trenger, hvilke felleskostnader du er komfortabel med og hvordan du faktisk skal bruke boligen.
           </p>
         </div>
         <div className="section-heading" style={{ marginTop: 34 }}>
           <h3>Kjøpe hus i Spania</h3>
           <p>
-            Når du kjøper hus i Spania får du noen opplagte fordeler som mer privatliv og mindre avhengighet av fellesarealer og sameieregler. Det er også vanlig at hus har lavere fellesutgifter.
+            Å kjøpe hus i Spania gir ofte fordeler som mer privatliv og mindre avhengighet av fellesarealer og sameieregler. Det er også vanlig at hus har lavere fellesutgifter.
           </p>
           <p>
             Samtidig innebærer et hus ofte større ansvar enn en leilighet. Du må selv sørge for vedlikehold av blant annet tak, fasade, uteområder og tekniske installasjoner. Har boligen privat basseng, kommer også rengjøring og vedlikehold av dette i tillegg. Før du kjøper et spansk hus, bør du undersøke:
@@ -268,15 +277,23 @@ export default async function BuyInSpainGuidePage(){
           </ul>
         </div>
 
+        <PropertyShowcase
+          eyebrow="Utvalgte rekkehus"
+          title="Tre rekkehus fra boligoversikten"
+          properties={townhouses}
+          href="/eiendommer?q=&type=Rekkehus&minPrice=&maxPrice=&bedrooms=&bathrooms=&lifestyle=&minSize="
+          linkLabel="Se alle rekkehus"
+        />
+
         <div className="section-heading" style={{ marginTop: 50 }}>
           <h3>Kjøpe leilighet i Spania</h3>
           <p>
-            Et leilighetskjøp er ypperlig om du ønsker noe lettstelt og ikke ønsker ansvar for utvendig vedlikehold. Mange leilighetsbygg har også felles basseng, grøntområder og andre fasiliteter som kan være kostbare å ha alene.
+            Å kjøpe leilighet i Spania kan være et godt alternativ dersom du ønsker en lettstelt bolig med mindre ansvar for utvendig vedlikehold. Mange leilighetsbygg har også felles basseng, grøntområder og andre fasiliteter som kan være kostbare å ha alene.
           </p>
           <p>
-            Men en viktig nyanse er sameiets økonomi. Felleskostnadene kan være høye, spesielt hos bygg med mange fasiliteter. Det er også verdt å undersøke hvorvidt bygget har planlagte rehabiliteringer, som i så fall kan føre til ekstra innbetalinger utover de vanlige felleskostnadene.
+            Før du bestemmer deg for å kjøpe leilighet i Spania, bør du imidlertid undersøke sameiets økonomi og hvilke regler som gjelder for bruk av boligen. Felleskostnadene kan være høye, spesielt i bygg med mange fasiliteter. Det er også verdt å undersøke hvorvidt bygget har planlagte rehabiliteringer, som i så fall kan føre til ekstra innbetalinger utover de vanlige felleskostnadene.
           </p>
-          <p>Hvis det er leilighet du vil kjøpe i Spania, bør du sjekke følgende i forkant:</p>
+          <p>Ved kjøp av leilighet i Spania bør du sjekke følgende i forkant:</p>
           <ul className="article-bullets">
             {apartmentChecks.map((item) => <li key={item}>{item}</li>)}
           </ul>
